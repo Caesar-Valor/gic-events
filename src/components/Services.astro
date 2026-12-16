@@ -1,0 +1,100 @@
+---
+/** Three service cards with an oval photo that sticks out above each card. */
+import type {ImageMetadata} from 'astro';
+import {Image} from 'astro:assets';
+import {SECTIONS, useTranslations, type Locale} from '../i18n/utils';
+import decoracion from '../assets/fotos/servicio-decoracion.jpg';
+import logistica from '../assets/fotos/servicio-logistica.png';
+import catering from '../assets/fotos/servicio-catering.jpg';
+import Ornament from './Ornament.astro';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const PHOTOS: Record<string, ImageMetadata> = {decoracion, logistica, catering};
+---
+
+<section class="section services" id={SECTIONS.services[locale]}>
+	<Ornament variant="branch" class="services__branch" />
+	<div class="container">
+		<SectionTitle subtitle={t.services.subtitle} title={t.services.title} align="center" />
+		<div class="services__grid">
+			{
+				t.services.items.map((s) => (
+					<article class="service-card fade-left">
+						<Image class="service-card__img" src={PHOTOS[s.id]} alt={s.alt} widths={[138, 276]} sizes="138px" />
+						<h3 class="service-card__title">{s.title}</h3>
+						<ul class="service-card__list">
+							{s.points.map((p) => <li>{p}</li>)}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.services {
+		position: relative;
+		padding-top: 0;
+	}
+	.services :global(.services__branch) {
+		position: absolute;
+		left: -40px;
+		top: -20px;
+		width: 300px;
+		transform: scaleX(-1) rotate(10deg);
+	}
+	.services__grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 380px));
+		justify-content: space-between;
+		align-items: start;
+		gap: 40px;
+		margin-top: 109px;
+	}
+	.service-card {
+		background: var(--color-card);
+		padding: 0 75px 80px;
+		text-align: center;
+	}
+	.service-card :global(.service-card__img) {
+		width: 138px;
+		height: 200px;
+		margin: -49px auto 0;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+	.service-card__title {
+		margin: 34px 0 14px;
+		font-size: var(--fs-h4);
+		line-height: 1.3;
+		color: var(--color-heading);
+	}
+	.service-card__list li {
+		font-size: 16px;
+		line-height: 26px;
+	}
+	@media (max-width: 1199px) {
+		.service-card {
+			padding: 0 40px 60px;
+		}
+	}
+	@media (max-width: 991px) {
+		.services__grid {
+			grid-template-columns: 1fr;
+			gap: 100px;
+			margin-top: 90px;
+		}
+		.service-card {
+			padding: 0 54px 50px;
+		}
+		.services :global(.services__branch) {
+			width: 180px;
+		}
+	}
+</style>

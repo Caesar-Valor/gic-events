@@ -1,0 +1,92 @@
+---
+/**
+ * Lightbox for the promo video. Accepts a YouTube link or an MP4 (VIDEO_URL in src/config.ts).
+ * Nothing is loaded until the user clicks: the player is injected on open and removed on close.
+ */
+import {parseVideoUrl, VIDEO_URL} from '../config';
+import {useTranslations, type Locale} from '../i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props {
+	locale: Locale;
+	url?: string;
+}
+const {locale, url = VIDEO_URL} = Astro.props;
+const t = useTranslations(locale);
+const source = parseVideoUrl(url);
+---
+
+<dialog class="video-lightbox" id="video-lightbox" aria-label={t.video.title} data-video={JSON.stringify(source)}>
+	<button type="button" class="video-lightbox__close" data-video-close aria-label={t.video.close}><Icon name="close" size={26} /></button>
+	<div class="video-lightbox__frame" data-video-frame></div>
+</dialog>
+
+<script>
+	import type {VideoSource} from '../config';
+	const dialog = document.getElementById('video-lightbox') as HTMLDialogElement | null;
+	if (dialog) {
+		const frame = dialog.querySelector<HTMLElement>('[data-video-frame]')!;
+		const source = JSON.parse(dialog.dataset.video ?? '{"kind":"none"}') as VideoSource;
+		const open = () => {
+			if (source.kind === 'youtube') {
+				const iframe = document.createElement('iframe');
+				iframe.src = source.embedUrl;
+				iframe.title = dialog.getAttribute('aria-label') ?? 'Video';
+				iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+				iframe.allowFullscreen = true;
+				frame.replaceChildren(iframe);
+			} else if (source.kind === 'mp4') {
+				const video = document.createElement('video');
+				video.src = source.src;
+				video.controls = true;
+				video.autoplay = true;
+				video.playsInline = true;
+				frame.replaceChildren(video);
+			}
+			dialog.showModal();
+		};
+		const close = () => {
+			dialog.close();
+		};
+		dialog.addEventListener('close', () => frame.replaceChildren());
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog) close();
+		});
+		dialog.querySelector('[data-video-close]')?.addEventListener('click', close);
+		document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', open));
+	}
+</script>
+
+<style>
+	.video-lightbox {
+		width: min(1100px, 92vw);
+		max-width: none;
+		padding: 0;
+		border: 0;
+		background: #000;
+		overflow: visible;
+	}
+	.video-lightbox::backdrop {
+		background: rgb(0 0 0 / 0.85);
+	}
+	.video-lightbox__frame {
+		aspect-ratio: 16 / 9;
+	}
+	.video-lightbox__frame :global(iframe),
+	.video-lightbox__frame :global(video) {
+		width: 100%;
+		height: 100%;
+		border: 0;
+		display: block;
+	}
+	.video-lightbox__close {
+		position: absolute;
+		right: 0;
+		top: -52px;
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		color: #fff;
+	}
+</style>

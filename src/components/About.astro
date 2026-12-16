@@ -1,0 +1,69 @@
+---
+/** "Nosotros": title + text + button on the left, team photo with curtain reveal on the right. */
+import {Image} from 'astro:assets';
+import {routePath, SECTIONS, useTranslations, type Locale} from '../i18n/utils';
+import teamPhoto from '../assets/fotos/nosotros-equipo.jpg';
+import Button from './Button.astro';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="section about" id={SECTIONS.about[locale]}>
+	<div class="container about__grid">
+		<div class="about__content">
+			<SectionTitle subtitle={t.about.subtitle} title={t.about.title} />
+			<p class="about__text fade-left">{t.about.text}</p>
+			<div class="fade-left">
+				<Button href={routePath('request', locale)} class="about__btn">{t.about.button}</Button>
+			</div>
+		</div>
+		<div class="about__media img-anim">
+			<Image src={teamPhoto} alt="" widths={[480, 760, 1140]} sizes="(max-width: 991px) 100vw, 760px" />
+		</div>
+	</div>
+</section>
+
+<style>
+	.about__grid {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		align-items: center;
+		gap: 48px;
+	}
+	.about__content :global(.section-title__title) {
+		max-width: 450px;
+	}
+	.about__text {
+		margin-top: 30px;
+		max-width: 420px;
+	}
+	.about :global(.about__btn) {
+		margin-top: 40px;
+	}
+	.about__media {
+		justify-self: end;
+		width: 100%;
+		max-width: 760px;
+	}
+	.about__media :global(img) {
+		width: 100%;
+		aspect-ratio: 760 / 507;
+		object-fit: cover;
+	}
+	@media (max-width: 991px) {
+		.about__grid {
+			grid-template-columns: 1fr;
+		}
+		.about__media {
+			order: -1;
+		}
+		.about__text {
+			margin-top: 0;
+		}
+	}
+</style>

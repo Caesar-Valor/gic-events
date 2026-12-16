@@ -1,0 +1,90 @@
+---
+/** One team profile: oval photo + name, role and bio. `reverse` puts the photo on the right. */
+import type {ImageMetadata} from 'astro';
+import {Image} from 'astro:assets';
+import {fill, useTranslations, type Locale} from '../i18n/utils';
+
+interface Props {
+	locale: Locale;
+	member: {id: string; name: string; role: string; bio: string[]};
+	photo: ImageMetadata;
+	reverse?: boolean;
+}
+const {locale, member, photo, reverse = false} = Astro.props;
+const t = useTranslations(locale);
+---
+
+<article class:list={['member', reverse && 'member--reverse']} aria-labelledby={`member-${member.id}`}>
+	<div class="member__photo img-anim">
+		<Image
+			src={photo}
+			alt={fill(t.team.photoAlt, {name: member.name, role: member.role.toLowerCase()})}
+			widths={[340, 380, 760]}
+			sizes="(max-width: 991px) 90vw, 380px"
+		/>
+	</div>
+	<div class="member__body">
+		<h2 class="member__name fade-left" id={`member-${member.id}`}>{member.name}</h2>
+		<p class="member__role fade-left">{member.role}</p>
+		{member.bio.map((p) => <p class="member__text fade-left">{p}</p>)}
+	</div>
+</article>
+
+<style>
+	.member {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: 24px;
+	}
+	.member + .member {
+		margin-top: 60px;
+	}
+	.member__photo {
+		justify-self: center;
+		width: 380px;
+		border-radius: 50%;
+		overflow: hidden;
+	}
+	.member__photo :global(img) {
+		width: 100%;
+		aspect-ratio: 380 / 518;
+		object-fit: cover;
+	}
+	.member--reverse .member__photo {
+		order: 2;
+	}
+	.member__name {
+		font-size: 36px;
+		line-height: 1.2;
+		color: var(--color-highlight);
+	}
+	.member__role {
+		margin-top: 6px;
+		font-size: 14px;
+		letter-spacing: 0.5px;
+		text-transform: uppercase;
+	}
+	.member__text {
+		margin-top: 22px;
+		text-align: justify;
+		hyphens: auto;
+	}
+	.member__role + .member__text {
+		margin-top: 28px;
+	}
+	@media (max-width: 991px) {
+		.member {
+			grid-template-columns: 1fr;
+		}
+		.member--reverse .member__photo {
+			order: 0;
+		}
+		.member__photo {
+			width: min(380px, 100%);
+		}
+		.member__name {
+			font-size: 28px;
+		}
+	}
+</style>

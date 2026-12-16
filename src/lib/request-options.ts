@@ -1,0 +1,28 @@
+/**
+ * Option values of the request form. Shared by the browser form (phase 3) and the server
+ * validation in POST /api/solicitudes (phase 5). Labels live in the dictionaries (request.*).
+ */
+export const EVENT_TYPES = ['boda', 'cumpleanos', 'bautizo', 'corporativo', 'propuesta', 'baby-shower', 'fiestas-corporativas', 'otros'] as const;
+export type EventType = (typeof EVENT_TYPES)[number];
+
+export const CURRENCIES = ['DOP', 'USD'] as const;
+export type Currency = (typeof CURRENCIES)[number];
+
+/** Country calling codes offered next to the WhatsApp field; +1 (Dominican Republic) first. */
+export const COUNTRY_CODES = ['+1', '+34', '+52', '+57', '+58', '+507', '+506', '+51', '+54', '+56', '+44'] as const;
+
+/** Budget ranges per currency. USD ranges are provisional equivalents: TODO(cliente). */
+export const BUDGETS: Record<Currency, readonly string[]> = {
+	DOP: ['0-500000', '500000-1000000', '1000000-2000000', '2000000-3000000', '3000000+'],
+	USD: ['0-8000', '8000-16000', '16000-33000', '33000-50000', '50000+'],
+};
+
+/** "500000-1000000" + DOP → "500,000 - 1,000,000 DOP" (same format as the current site). */
+export const budgetLabel = (value: string, currency: Currency) => {
+	const fmt = (n: string) => Number(n).toLocaleString('en-US');
+	const label = value.endsWith('+') ? `${fmt(value.slice(0, -1))}+` : value.split('-').map(fmt).join(' - ');
+	return `${label} ${currency}`;
+};
+
+/** Field limits (the server applies the same ones). */
+export const LIMITS = {name: 80, email: 120, venue: 160, message: 2000, phoneDigits: [7, 15], guests: [1, 5000]} as const;

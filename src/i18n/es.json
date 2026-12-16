@@ -1,0 +1,360 @@
+{
+  "meta": {
+    "siteName": "GIC Events & Weddings",
+    "defaultTitle": "GIC Events | Events & Wedding Planners · República Dominicana",
+    "defaultDescription": "Wedding & event planners en República Dominicana. Diseño y decoración, logística y catering para bodas y eventos sociales y corporativos."
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "mainNav": "Navegación principal",
+    "quickNav": "Acceso rápido",
+    "languageSwitcher": "Cambiar idioma",
+    "home": "GIC Events, ir al inicio",
+    "instagram": "Instagram de GIC Events",
+    "email": "Escribir a GIC Events por correo"
+  },
+  "topbar": {
+    "schedule": "Horario: 8:00 a.m. - 5:00 p.m.",
+    "visit": "Visítanos:"
+  },
+  "nav": {
+    "about": "NOSOTROS",
+    "team": "NUESTRO EQUIPO",
+    "services": "SERVICIOS",
+    "contact": "CONTACTO",
+    "cta": "¡CONTÁCTANOS!",
+    "menu": "MENU",
+    "quickAccess": "Acceso rápido",
+    "login": "Login"
+  },
+  "footer": {
+    "contactTitle": "Información de Contacto",
+    "whatsappLabel": "WhatsApp:",
+    "emailLabel": "E-mail:",
+    "addressLabel": "Dirección:",
+    "address": "República Dominicana",
+    "infoTitle": "Información",
+    "linkTeam": "Nuestro Equipo",
+    "linkContact": "Contacto",
+    "linkAbout": "Nosotros",
+    "linkServices": "Servicios",
+    "ctaTitle": "¡CONTÁCTANOS!",
+    "cta": "¡CONTÁCTANOS!",
+    "copyright": "Copyright © 2024 - {year} GIC Events. All Rights Reserved."
+  },
+  "about": {
+    "subtitle": "NOSOTROS",
+    "title": "CREANDO MOMENTOS MEMORABLES",
+    "text": "Creamos tu evento soñado, proporcionándote soluciones para ir más allá de tus necesidades y expectativas.",
+    "button": "¡Contáctanos y conócenos!"
+  },
+  "hero": {
+    "brand": "GIC EVENTS",
+    "line1": "Events & Wedding",
+    "line2": "Planners",
+    "place": "Dominican Republic",
+    "button": "¡CONTÁCTANOS!",
+    "photoAlt": "Mesa de boda decorada con velas y flores blancas"
+  },
+  "services": {
+    "subtitle": "FIND YOUR SPOT",
+    "title": "CONOCE NUESTROS SERVICIOS",
+    "items": [
+      {
+        "id": "decoracion",
+        "title": "Diseño y Decoración",
+        "alt": "Arco floral en una boda al aire libre",
+        "points": [
+          "Entrada y salida de proveedores.",
+          "Diseño, planeación y ejecución.",
+          "Elaboración de planos.",
+          "Montaje y desmontaje del evento."
+        ]
+      },
+      {
+        "id": "logistica",
+        "title": "Logística",
+        "alt": "Montaje de un evento con mesas decoradas",
+        "points": [
+          "Dirección y producción de diseños impresos.",
+          "Coordinación de proveedores.",
+          "Seguimiento al cliente.",
+          "Logística previa y el día del evento.",
+          "Producción, ejecución y ensayo del programa.",
+          "Seguimiento directo de novios o anfitriones."
+        ]
+      },
+      {
+        "id": "catering",
+        "title": "Catering & Coctelería",
+        "alt": "Detalle de una mesa de postres",
+        "points": [
+          "Servicios de postres.",
+          "Servicios de camarería y bar.",
+          "Elaboración de brunch y desayunos.",
+          "Montajes de mesa."
+        ]
+      }
+    ]
+  },
+  "video": {
+    "subtitle": "ENJOY YOUR MOMENTS",
+    "title": "CONVERTIMOS TUS SUEÑOS EN REALIDAD",
+    "play": "Reproducir el video de GIC Events",
+    "close": "Cerrar el video",
+    "previewAlt": "Novios junto al pastel en una recepción decorada con flores"
+  },
+  "counters": {
+    "items": [
+      {
+        "value": 25,
+        "label": "Bodas por año"
+      },
+      {
+        "value": 28,
+        "label": "Bautizos"
+      },
+      {
+        "value": 150,
+        "label": "Baby Shower"
+      },
+      {
+        "value": 100,
+        "label": "Cumpleaños"
+      }
+    ],
+    "prefix": "+"
+  },
+  "marquee": {
+    "text": "GIC EVENTS & WEDDINGS"
+  },
+  "gallery": {
+    "subtitle": "THERE IS SOMETHING FOR EVERYONE",
+    "title": "¡MOMENTOS INOLVIDABLES!",
+    "filtersLabel": "Filtrar la galería por tipo de evento",
+    "filters": {
+      "todas": "Todas",
+      "bodas": "Bodas",
+      "sociales": "Eventos sociales",
+      "corporativos": "Corporativos"
+    },
+    "empty": "Pronto agregaremos fotos de esta categoría.",
+    "open": "Ampliar: {title}",
+    "playVideo": "Ver video: {title}",
+    "lightboxLabel": "Galería de fotos",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "close": "Cerrar",
+    "counter": "{current} de {total}"
+  },
+  "cta": {
+    "subtitle": "LET US KNOW IF YOU COMING",
+    "title": "¡CONTÁCTATE CON NOSOTROS!",
+    "button": "¡CONTÁCTANOS!"
+  },
+  "testimonials": {
+    "subtitle": "FEEDBACKS",
+    "title": "Testimonios",
+    "items": [
+      {
+        "id": "daviana-manuel",
+        "name": "Daviana & Manuel",
+        "text": "“Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes.Ojalá todas las parejas se dejan llevar por tu confianza y la de tu equipazo.”"
+      },
+      {
+        "id": "glory-andres",
+        "name": "Glory & Andrés",
+        "text": "“Fue un sueño hecho realidad, la decoración estaba preciosa, la organización en su punto, tu paciencia conmigo y el presupuesto, el trato con el dueño del local, la fiesta fue lo que yo y cualquier mujer siempre soñaría. Estamos tan felices que no podemos describirlo con palabras, todo salió perfecto y no hay nada de lo que nos podamos quejar. La mejor elección fue elegirlos a ustedes para la organización de nuestro día tan especial.”"
+      }
+    ],
+    "photoAlt": "Foto de {name}",
+    "prev": "Testimonio anterior",
+    "next": "Testimonio siguiente"
+  },
+  "faq": {
+    "subtitle": "FAQ",
+    "title": "Preguntas frecuentes",
+    "draftLabel": "Borrador",
+    "items": [
+      {
+        "q": "¿Con cuánta anticipación debo contactarlos para mi evento?",
+        "a": "Respuesta pendiente de confirmar con GIC Events.",
+        "draft": true
+      },
+      {
+        "q": "¿Trabajan en todo el país o solo en algunas ciudades?",
+        "a": "Respuesta pendiente de confirmar con GIC Events.",
+        "draft": true
+      },
+      {
+        "q": "¿Puedo contratar solo uno de sus servicios?",
+        "a": "Respuesta pendiente de confirmar con GIC Events.",
+        "draft": true
+      },
+      {
+        "q": "¿Cómo se define el presupuesto de mi evento?",
+        "a": "Respuesta pendiente de confirmar con GIC Events.",
+        "draft": true
+      }
+    ]
+  },
+  "common": {
+    "home": "Inicio",
+    "breadcrumb": "Migas de pan",
+    "required": "obligatorio"
+  },
+  "floating": {
+    "whatsapp": "Escríbenos por WhatsApp",
+    "scrollTop": "Volver arriba"
+  },
+  "team": {
+    "metaTitle": "Nuestro Equipo",
+    "metaDescription": "Conoce a Gabriela y Lissann, el equipo detrás de GIC Events & Weddings en República Dominicana.",
+    "title": "Nuestro Equipo",
+    "photoAlt": "Foto de {name}, {role}",
+    "members": [
+      {
+        "id": "gabriela",
+        "name": "Gabriela",
+        "role": "FUNDADORA Y CREADORA",
+        "bio": [
+          "Es la principal planificadora de eventos fundada en el 2020. Dios ha estado presente en cada momento.",
+          "Su mayor pasión es la ejecución de eventos, ver los sueños cumplidos y disfrutar el proceso resolviendo las adversidades que puedan ocurrir con tranquilidad, seguridad y paz. Pocas cosas llenan a Gabriela de estrés o preocupación, aún así, siempre pendiente de que todo el equipo pueda desarrollarse con excelencia, ser feliz en lo que hace, pensar con optimismo y siempre aspirar y creer en la excelencia. Su entrega y amor se ve representada en cada uno de los que complementan esta maravillosa familia. ¡Gabriela ama comer y probar lugares nuevos de comida!"
+        ]
+      },
+      {
+        "id": "lissann",
+        "name": "Lissann",
+        "role": "DIRECTORA DE LOGÍSTICA",
+        "bio": [
+          "Lissann es la mayor prueba de organización y planificación.",
+          "Desde sus inicios al team GIC ha sabido ser el complemento ideal para Gabriela de cómo hacer que los procesos funcionen y se logren con el más alto estándar. Se encarga de que el programa se cumpla de principio a fin, que los suplidores siempre estén presentes y que los horarios tengan el valor que requieren. Es quien se preocupa por cualquier cosa que pueda fallar en el equipo jajajaja, pero con sus medidas de precaución, previene cualquier imprevisto. Su responsabilidad es notable donde quiera que llega. ¡Lissann ama los perros!"
+        ]
+      }
+    ]
+  },
+  "request": {
+    "metaTitle": "Contacto",
+    "metaDescription": "Cuéntanos sobre tu boda o evento en República Dominicana y te contactaremos con una propuesta.",
+    "homeLink": "Ir al inicio de GIC Events",
+    "heading": [
+      "¿Te interesa uno de",
+      "nuestros servicios?",
+      "¡Contáctanos!"
+    ],
+    "phrase": "¡Cuidar cada detalle es, sin duda, la clave para hacer de tus días especiales experiencias inolvidables!",
+    "requiredNote": "Los datos obligatorios están indicados con este símbolo:",
+    "formLabel": "Formulario de solicitud",
+    "fields": {
+      "nombre": {
+        "label": "Nombre(s):",
+        "placeholder": "Ingrese su nombre"
+      },
+      "apellido": {
+        "label": "Apellido(s):",
+        "placeholder": "Ingrese su apellido"
+      },
+      "celular": {
+        "label": "WhatsApp:",
+        "placeholder": "Ingrese su número",
+        "countryLabel": "Código de país"
+      },
+      "correo": {
+        "label": "Correo electrónico:",
+        "placeholder": "Ingrese su correo electrónico"
+      },
+      "tipoEvento": {
+        "label": "Tipo de evento:",
+        "placeholder": "Seleccione un tipo de evento..."
+      },
+      "lugar": {
+        "label": "Venue/lugar:",
+        "placeholder": "Ingrese el lugar del evento"
+      },
+      "fecha": {
+        "label": "Fecha estimada:"
+      },
+      "hora": {
+        "label": "Hora estimada:"
+      },
+      "invitados": {
+        "label": "Cantidad invitados:"
+      },
+      "moneda": {
+        "label": "Moneda:"
+      },
+      "presupuesto": {
+        "label": "Presupuesto Estimado:"
+      },
+      "mensaje": {
+        "label": "Mensaje:"
+      }
+    },
+    "countries": {
+      "+1": "República Dominicana / EE. UU. (+1)",
+      "+34": "España (+34)",
+      "+52": "México (+52)",
+      "+57": "Colombia (+57)",
+      "+58": "Venezuela (+58)",
+      "+507": "Panamá (+507)",
+      "+506": "Costa Rica (+506)",
+      "+51": "Perú (+51)",
+      "+54": "Argentina (+54)",
+      "+56": "Chile (+56)",
+      "+44": "Reino Unido (+44)"
+    },
+    "eventTypes": {
+      "boda": "Boda",
+      "cumpleanos": "Cumpleaños",
+      "bautizo": "Bautizo",
+      "corporativo": "Corporativo",
+      "propuesta": "Propuesta de Matrimonio",
+      "baby-shower": "Baby Shower/Gender Reveal",
+      "fiestas-corporativas": "Fiestas corporativas",
+      "otros": "Otros"
+    },
+    "currencies": {
+      "DOP": "Peso dominicano",
+      "USD": "Dólar estadounidense"
+    },
+    "submit": "Enviar solicitud",
+    "sending": "Enviando…",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "email": "Escribe un correo válido, por ejemplo nombre@correo.com.",
+      "phone": "Escribe un número válido (solo números, de 7 a 15 dígitos).",
+      "guests": "Escribe una cantidad entre 1 y 5000.",
+      "date": "La fecha no puede ser anterior a hoy.",
+      "tooLong": "El texto es demasiado largo.",
+      "summary": "Revisa los campos marcados."
+    },
+    "success": {
+      "title": "¡Gracias! Recibimos tu solicitud.",
+      "text": "Te contactaremos muy pronto. Si quieres, también puedes enviárnosla por WhatsApp."
+    },
+    "failure": {
+      "title": "No pudimos enviar tu solicitud.",
+      "text": "Inténtalo de nuevo en unos minutos o envíanosla por WhatsApp: tus datos ya están escritos."
+    },
+    "whatsappButton": "Enviar también por WhatsApp",
+    "whatsappFallback": "Enviar por WhatsApp",
+    "whatsapp": {
+      "intro": "Hola, GIC Events. Quiero solicitar información para un evento:",
+      "lines": {
+        "nombre": "Nombre",
+        "celular": "WhatsApp",
+        "correo": "Correo",
+        "tipoEvento": "Tipo de evento",
+        "lugar": "Lugar",
+        "fecha": "Fecha",
+        "hora": "Hora",
+        "invitados": "Invitados",
+        "presupuesto": "Presupuesto",
+        "mensaje": "Mensaje"
+      }
+    }
+  },
+  "copyrightShort": "Copyright © {year} GIC Events. Todos los derechos reservados."
+}

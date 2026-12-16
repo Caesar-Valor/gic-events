@@ -1,0 +1,164 @@
+---
+/** Site header: logo, centered menu, CTA, ES|EN and MENU button. Becomes fixed with a shadow after scrolling. */
+import {routePath, sectionHref, useTranslations, type Locale} from '../i18n/utils';
+import Button from './Button.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+// Pages (not home anchors) are marked as current when visited.
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+	{href: sectionHref('about', locale), label: t.nav.about},
+	{href: routePath('team', locale), label: t.nav.team},
+	{href: sectionHref('services', locale), label: t.nav.services},
+	{href: routePath('request', locale), label: t.nav.contact},
+];
+---
+
+<header class="header" data-header>
+		<div class="header__inner">
+			<a href={routePath('home', locale)} class="header__logo"><Logo label={t.a11y.home} /></a>
+			<nav class="header__nav" aria-label={t.a11y.mainNav}>
+				<ul>
+					{links.map((l) => <li><a href={l.href} aria-current={l.href === here ? 'page' : undefined}>{l.label}</a></li>)}
+				</ul>
+			</nav>
+			<div class="header__actions">
+				<LanguageSwitcher locale={locale} class="header__lang" />
+				<Button href={routePath('request', locale)} class="header__cta">{t.nav.cta}</Button>
+				<button type="button" class="header__menu" data-menu-open aria-haspopup="dialog" aria-controls="side-menu" aria-expanded="false">
+					<span class="header__menu-label">{t.nav.menu}</span>
+					<span class="header__menu-lines" aria-hidden="true"><span></span><span></span></span>
+					<span class="visually-hidden">{t.a11y.openMenu}</span>
+				</button>
+			</div>
+		</div>
+	</header>
+
+<style>
+	/* Lives outside the smooth-scroll wrapper (see BaseLayout); the sticky state is set by animations.ts. */
+	.header {
+		position: absolute;
+		inset: var(--topbar-height) 0 auto;
+		z-index: var(--z-header);
+		height: var(--header-height);
+		background: var(--color-bg);
+	}
+	.header.is-sticky {
+		position: fixed;
+		inset: 0 0 auto;
+		top: 0;
+		height: 90px;
+		box-shadow: var(--shadow-header);
+		animation: header-in 0.45s var(--ease-out);
+	}
+	@keyframes header-in {
+		from {
+			transform: translateY(-100%);
+		}
+	}
+	.header__inner {
+		height: 100%;
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		padding-inline: calc(var(--header-pad-x) + var(--gutter));
+	}
+	.header__logo {
+		flex: none;
+		width: 120px;
+	}
+	.header__nav {
+		flex: 1;
+		display: flex;
+		justify-content: center;
+	}
+	.header__nav ul {
+		display: flex;
+		gap: 42px;
+	}
+	.header__nav a {
+		display: block;
+		padding: 10px 0;
+		font-size: var(--fs-menu);
+		line-height: 26px;
+		letter-spacing: var(--ls-menu);
+		text-transform: uppercase;
+		color: var(--color-heading);
+	}
+	.header__nav a:hover {
+		color: var(--color-accent);
+	}
+	.header__nav a[aria-current='page'] {
+		color: var(--color-highlight);
+	}
+	.header__actions {
+		display: flex;
+		align-items: center;
+		gap: 30px;
+		margin-left: auto;
+	}
+	.header__menu {
+		display: inline-flex;
+		align-items: center;
+		gap: 16px;
+		font-size: var(--fs-menu);
+		letter-spacing: 2px;
+		color: var(--color-heading);
+	}
+	.header__menu-lines {
+		display: grid;
+		gap: 6px;
+		width: 38px;
+	}
+	.header__menu-lines span {
+		height: 1px;
+		background: currentColor;
+		transition: transform 0.3s ease;
+	}
+	.header__menu-lines span:last-child {
+		transform: scaleX(0.75);
+		transform-origin: right;
+	}
+	.header__menu:hover .header__menu-lines span:last-child {
+		transform: none;
+	}
+
+	@media (max-width: 1199px) {
+		.header__nav,
+		.header__actions :global(.header__lang) {
+			display: none;
+		}
+	}
+	@media (max-width: 991px) {
+		.header__actions :global(.header__cta),
+		.header__menu-label {
+			display: none;
+		}
+		.header__inner {
+			justify-content: space-between;
+		}
+		.header__menu {
+			width: 44px;
+			height: 44px;
+			justify-content: center;
+			background: var(--color-accent);
+			color: var(--color-accent-contrast);
+		}
+		.header__menu-lines {
+			width: 18px;
+			gap: 5px;
+		}
+		.header__menu-lines span {
+			height: 2px;
+		}
+		.header__menu-lines span:last-child {
+			transform: none;
+		}
+	}
+</style>

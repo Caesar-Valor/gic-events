@@ -1,0 +1,34 @@
+---
+/**
+ * GIC logos as inline SVG (vectorized by scripts/vectorize-logo.mjs). The color comes from CSS (`color`),
+ * so the same file serves the brown header logo and the white logo over photos.
+ * TODO(cliente): replace the provisional sources with the official material when it arrives (npm run logo).
+ */
+import wordmark from '../assets/logo/gic-wordmark.svg?raw';
+import laurel from '../assets/logo/gic-laurel.svg?raw';
+
+interface Props {
+	variant?: 'wordmark' | 'laurel';
+	label?: string;
+	class?: string;
+}
+const {variant = 'wordmark', label, class: className} = Astro.props;
+const svg = (variant === 'laurel' ? laurel : wordmark).replace(
+	'<svg ',
+	label ? `<svg role="img" aria-label="${label.replace(/"/g, '&quot;')}" ` : '<svg aria-hidden="true" focusable="false" ',
+);
+---
+
+<span class:list={['logo', `logo--${variant}`, className]} set:html={svg} />
+
+<style>
+	.logo {
+		display: inline-block;
+		color: var(--color-logo);
+		line-height: 0;
+	}
+	.logo :global(svg) {
+		width: 100%;
+		height: auto;
+	}
+</style>

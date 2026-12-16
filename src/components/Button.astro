@@ -1,0 +1,81 @@
+---
+/** Square-cornered button/link. `solid` = accent background, `outline` = accent border (hero). */
+interface Props {
+	href?: string;
+	variant?: 'solid' | 'outline' | 'light';
+	block?: boolean;
+	type?: 'button' | 'submit';
+	class?: string;
+	[key: string]: unknown;
+}
+const {href, variant = 'solid', block = false, type = 'button', class: className, ...rest} = Astro.props;
+const classes = ['btn', `btn--${variant}`, block && 'btn--block', className];
+---
+
+{
+	href ? (
+		<a href={href} class:list={classes} {...rest}>
+			<slot />
+		</a>
+	) : (
+		<button type={type} class:list={classes} {...rest}>
+			<slot />
+		</button>
+	)
+}
+
+<style>
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5em;
+		padding: 18.5px 31px;
+		border: 1px solid var(--color-accent);
+		border-radius: 0;
+		font-family: var(--font-body);
+		font-size: var(--fs-btn);
+		font-weight: 600;
+		line-height: 1;
+		text-align: center;
+		white-space: nowrap;
+		transition:
+			background-color 0.35s ease,
+			color 0.35s ease,
+			border-color 0.35s ease;
+	}
+	.btn--solid {
+		background: var(--color-accent);
+		color: var(--color-accent-contrast);
+	}
+	.btn--solid:hover {
+		background: var(--color-heading);
+		border-color: var(--color-heading);
+	}
+	.btn--outline {
+		background: transparent;
+		color: var(--color-accent);
+	}
+	.btn--outline:hover {
+		background: var(--color-accent);
+		color: var(--color-accent-contrast);
+	}
+	.btn--light {
+		background: var(--color-accent);
+		color: var(--color-accent-contrast);
+	}
+	.btn--light:hover {
+		background: var(--white);
+		border-color: var(--white);
+		color: var(--color-accent);
+	}
+	.btn--block {
+		display: flex;
+		width: 100%;
+	}
+	@media (max-width: 991px) {
+		.btn {
+			padding: 17px 25px;
+		}
+	}
+</style>

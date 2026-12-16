@@ -1,0 +1,232 @@
+---
+import {BUSINESS} from '../config';
+import {fill, routePath, sectionHref, useTranslations, type Locale} from '../i18n/utils';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import Ornament from './Ornament.astro';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const year = new Date().getFullYear();
+const infoLinks = [
+	{href: routePath('team', locale), label: t.footer.linkTeam},
+	{href: sectionHref('about', locale), label: t.footer.linkAbout},
+	{href: routePath('request', locale), label: t.footer.linkContact},
+	{href: sectionHref('services', locale), label: t.footer.linkServices},
+];
+const bottomLinks = [
+	{href: sectionHref('about', locale), label: t.nav.about},
+	{href: routePath('team', locale), label: t.nav.team},
+	{href: sectionHref('services', locale), label: t.nav.services},
+	{href: routePath('request', locale), label: t.nav.contact},
+];
+---
+
+<footer class="footer">
+	<Ornament variant="branch" class="footer__ornament footer__ornament--left" />
+	<Ornament variant="corner" class="footer__ornament footer__ornament--right" />
+	<div class="container footer__container">
+		<div class="footer__top">
+			<a href={routePath('home', locale)} class="footer__logo"><Logo variant="laurel" label={t.a11y.home} /></a>
+			<div class="footer__social">
+				<a href={BUSINESS.instagramUrl} target="_blank" rel="noopener" aria-label={t.a11y.instagram}><Icon name="instagram" /></a>
+				<a href={`mailto:${BUSINESS.email}`} aria-label={t.a11y.email}><Icon name="mail" /></a>
+			</div>
+		</div>
+
+		<div class="footer__widgets">
+			<div class="footer__widget">
+				<h3 class="footer__title">{t.footer.contactTitle}</h3>
+				<ul class="footer__contact">
+					<li>
+						{t.footer.whatsappLabel}{' '}
+						<a href={`https://wa.me/${BUSINESS.whatsappNumber}`} target="_blank" rel="noopener">{BUSINESS.whatsappDisplay}</a>
+					</li>
+					<li>
+						{t.footer.emailLabel} <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+					</li>
+					<li>{t.footer.addressLabel} {t.footer.address}</li>
+				</ul>
+			</div>
+			<div class="footer__widget">
+				<h3 class="footer__title">{t.footer.infoTitle}</h3>
+				<ul class="footer__links">
+					{infoLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+				</ul>
+			</div>
+			<div class="footer__widget">
+				<h3 class="footer__title">{t.footer.ctaTitle}</h3>
+				<Button href={routePath('request', locale)}>{t.footer.cta}</Button>
+			</div>
+		</div>
+
+		<nav class="footer__bottom-links" aria-label={t.footer.infoTitle}>
+			<ul>
+				{bottomLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+			</ul>
+		</nav>
+		<p class="footer__copy">{fill(t.footer.copyright, {year})}</p>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		position: relative;
+		overflow: hidden;
+		background: var(--color-bg-soft-70);
+	}
+	:global(.footer__ornament) {
+		position: absolute;
+		opacity: 0.55;
+	}
+	:global(.footer__ornament--left) {
+		left: -60px;
+		bottom: -40px;
+		width: 300px;
+	}
+	:global(.footer__ornament--right) {
+		right: -40px;
+		top: 30px;
+		width: 340px;
+		opacity: 0.35;
+	}
+	.footer__container {
+		position: relative;
+	}
+	.footer__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-block: 80px 70px;
+		border-bottom: 1px solid rgb(0 0 0 / 0.08);
+	}
+	.footer__logo {
+		width: 170px;
+		color: var(--color-strong);
+	}
+	.footer__logo :global(.logo) {
+		color: inherit;
+	}
+	.footer__social {
+		display: flex;
+		gap: 10px;
+	}
+	.footer__social a {
+		width: 50px;
+		height: 50px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--color-bg);
+		color: var(--color-strong);
+		border: 1px solid rgb(0 0 0 / 0.06);
+		transition:
+			background-color 0.3s ease,
+			color 0.3s ease;
+	}
+	.footer__social a:hover {
+		background: var(--color-accent);
+		color: var(--color-accent-contrast);
+	}
+	.footer__widgets {
+		display: grid;
+		grid-template-columns: 1.3fr 1.5fr 1fr;
+		gap: 40px;
+		padding-block: 76px 80px;
+	}
+	.footer__title {
+		position: relative;
+		font-size: var(--fs-widget-title);
+		line-height: 1;
+		color: var(--color-heading);
+		padding-bottom: 20px;
+		margin-bottom: 30px;
+	}
+	.footer__title::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 50px;
+		height: 1px;
+		background: currentColor;
+		opacity: 0.6;
+	}
+	.footer__contact li + li {
+		margin-top: 6px;
+	}
+	.footer__contact a:hover,
+	.footer__links a:hover,
+	.footer__bottom-links a:hover {
+		color: var(--color-accent);
+	}
+	.footer__links {
+		display: grid;
+		grid-template-columns: repeat(2, max-content);
+		column-gap: 120px;
+		row-gap: 6px;
+	}
+	.footer__links a {
+		color: var(--color-strong);
+	}
+	.footer__bottom-links {
+		border-block: 1px solid rgb(0 0 0 / 0.08);
+		padding-block: 14px;
+	}
+	.footer__bottom-links ul {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 8px 44px;
+	}
+	.footer__bottom-links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font-size: var(--fs-menu);
+		letter-spacing: var(--ls-menu);
+		text-transform: uppercase;
+		color: var(--color-heading);
+	}
+	.footer__bottom-links a::before {
+		content: '';
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		border: 1px solid currentColor;
+	}
+	.footer__copy {
+		padding-block: 21px;
+		text-align: center;
+		font-size: 14px;
+		line-height: 24.5px;
+		color: var(--color-heading);
+	}
+
+	@media (max-width: 991px) {
+		.footer__widgets {
+			grid-template-columns: 1fr;
+			gap: 50px;
+			padding-block: 60px;
+		}
+		.footer__links {
+			column-gap: 60px;
+		}
+		.footer__top {
+			padding-block: 60px 50px;
+		}
+	}
+	@media (max-width: 575px) {
+		.footer__top {
+			flex-direction: column;
+			gap: 30px;
+		}
+		.footer__bottom-links ul {
+			gap: 8px 22px;
+		}
+	}
+</style>

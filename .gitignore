@@ -1,0 +1,30 @@
+# dependencies & build
+node_modules/
+dist/
+.astro/
+
+# local secrets (Cloudflare / Wrangler)
+.dev.vars
+.env
+.env.*
+!.env.example
+.wrangler/
+
+# heavy references and originals (never in the repo)
+docs/referencia/
+originales/
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+
+# client material (published only after processing)
+material-cliente/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

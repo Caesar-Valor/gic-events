@@ -1,0 +1,32 @@
+---
+/** Home (ES). */
+import About from '../components/About.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import Gallery from '../components/Gallery.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Testimonials from '../components/Testimonials.astro';
+import VideoCounters from '../components/VideoCounters.astro';
+import VideoLightbox from '../components/VideoLightbox.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {useTranslations} from '../i18n/utils';
+import heroGabrielaAbraham from '../assets/fotos/hero-gabriela-abraham.jpg';
+
+const locale = 'es';
+const t = useTranslations(locale);
+// One photo = static hero (as today). Add more here and it becomes a crossfade slider.
+const heroPhotos = [{src: heroGabrielaAbraham, alt: t.hero.photoAlt}];
+---
+
+<BaseLayout>
+	<Hero locale={locale} photos={heroPhotos} />
+	<About locale={locale} />
+	<Services locale={locale} />
+	<VideoCounters locale={locale} />
+	<Gallery locale={locale} />
+	<Cta locale={locale} />
+	<Testimonials locale={locale} />
+	<Faq locale={locale} />
+	<VideoLightbox locale={locale} slot="overlays" />
+</BaseLayout>

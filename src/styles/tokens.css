@@ -1,0 +1,115 @@
+/*
+ * Design tokens. Values measured from the current site (theme "web") and from the brand
+ * manual's digital swatches (theme "marca"). Components only use the semantic tokens
+ * (--color-*, --font-*), so a theme switch is just a different block below.
+ */
+
+:root {
+	/* Raw palette — current website */
+	--gold: #c7ab84;
+	--heading: #666861;
+	--text: #84847c;
+	--black: #000000;
+	--black-soft: #161616;
+	--white: #ffffff;
+	--blush: #fff4ef;
+	--blush-70: rgb(255 244 239 / 0.7);
+	--blush-2: #fff7f4;
+	--card: #f4f2f0;
+	--terracotta: #c78665;
+	--terracotta-10: rgb(199 134 101 / 0.1);
+
+	/* Raw palette — brand manual (Swatches Digital.svg) */
+	--brand-brown: #54483b;
+	--brand-taupe: #837568;
+	--brand-sand: #c4b7a7;
+	--brand-stone: #e2dfd8;
+	--brand-white: #f2f2f2;
+	--brand-logo-light: #cdc9c3;
+
+	/* Layout (measured) */
+	--container: 1344px;
+	--gutter: 12px;
+	--section-space: 120px;
+	--topbar-height: 45px;
+	--header-height: 113px;
+	--header-pad-x: 68px;
+
+	/* Type scale (measured at 1440 px) */
+	--fs-body: 16px;
+	--lh-body: 26px;
+	--fs-h1-hero: 45px;
+	--fs-h2: 60px;
+	--lh-h2: 68px;
+	--fs-h4: 30px;
+	--fs-widget-title: 24px;
+	--fs-menu: 12px;
+	--ls-menu: 3.6px;
+	--fs-btn: 13px;
+	--fs-subtitle: 14px;
+	--ls-subtitle: 1.4px;
+
+	--shadow-header: 0 10px 30px rgb(0 0 0 / 0.06);
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--z-header: 50;
+	--z-overlay: 90;
+	--z-float: 80;
+}
+
+@media (max-width: 991px) {
+	:root {
+		--section-space: 80px;
+		--header-pad-x: 0px;
+		--fs-h2: 34px;
+		--lh-h2: 40.8px;
+		--fs-btn: 14px;
+	}
+}
+
+/* ---------- Theme: web (default, replica of the current site) ---------- */
+:root,
+[data-theme='web'] {
+	--font-heading: 'EB Garamond Variable', 'EB Garamond', Georgia, serif;
+	--font-body: 'Prompt', system-ui, sans-serif;
+	--font-script: 'Playwrite MX', cursive;
+
+	--color-bg: var(--white);
+	--color-bg-soft: var(--blush);
+	--color-bg-soft-70: var(--blush-70);
+	--color-bg-alt: var(--blush-2);
+	--color-bg-topbar: var(--terracotta-10);
+	--color-card: var(--card);
+	--color-heading: var(--heading);
+	--color-text: var(--text);
+	--color-strong: var(--black);
+	--color-accent: var(--gold);
+	--color-accent-contrast: var(--white);
+	--color-dark-box: rgb(22 22 22 / 0.72);
+	--color-ornament: #f1d9cd;
+	--color-ornament-2: var(--gold);
+	--color-logo: var(--brand-brown);
+	--color-highlight: var(--terracotta);
+}
+
+/* ---------- Theme: marca (brand manual) ---------- */
+[data-theme='marca'] {
+	--font-heading: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+	--font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+	--color-bg: var(--white);
+	--color-bg-soft: var(--brand-white);
+	--color-bg-soft-70: rgb(242 242 242 / 0.7);
+	--color-bg-alt: var(--brand-stone);
+	--color-bg-topbar: var(--brand-stone);
+	--color-card: var(--brand-stone);
+	--color-heading: var(--brand-brown);
+	--color-text: var(--brand-taupe);
+	--color-strong: var(--brand-brown);
+	--color-accent: var(--brand-brown);
+	--color-accent-contrast: var(--brand-white);
+	--color-dark-box: rgb(84 72 59 / 0.78);
+	--color-ornament: var(--brand-sand);
+	--color-ornament-2: var(--brand-taupe);
+	--color-logo: var(--brand-brown);
+	--color-highlight: var(--brand-brown);
+}

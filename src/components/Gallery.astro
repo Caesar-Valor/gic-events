@@ -1,0 +1,397 @@
+---
+/**
+ * "¡MOMENTOS INOLVIDABLES!" — mosaic like the current site (one tall photo, two stacked beside it,
+ * repeating every three items), with category filters and a lightbox (keyboard + swipe).
+ * Data: placeholder items shaped like the `galeria` table; phase 5 loads them from GET /api/galeria.
+ */
+import {getImage, Image} from 'astro:assets';
+import {parseVideoUrl} from '../config';
+import {GALLERY_CATEGORIES, PLACEHOLDER_GALLERY, type GalleryItem} from '../data/gallery';
+import {fill, useTranslations, type Locale} from '../i18n/utils';
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+	locale: Locale;
+	items?: GalleryItem[];
+}
+const {locale, items = PLACEHOLDER_GALLERY} = Astro.props;
+const t = useTranslations(locale);
+
+const entries = await Promise.all(
+	items.map(async (item) => {
+		const title = locale === 'es' ? item.titulo_es : item.titulo_en;
+		const alt = locale === 'es' ? item.alt_es : item.alt_en;
+		const video = item.tipo === 'video' && item.youtube_url ? parseVideoUrl(item.youtube_url) : null;
+		const youtubeId = video?.kind === 'youtube' ? video.id : null;
+		const full = item.image ? (await getImage({src: item.image, width: 1600, format: 'webp', quality: 80})).src : null;
+		return {item, title, alt, youtubeId, full};
+	}),
+);
+// What the lightbox needs, serialized once for the client script.
+const lightboxData = entries.map(({item, title, alt, youtubeId, full}) => ({
+	id: item.id,
+	type: youtubeId ? 'video' : 'photo',
+	src: full,
+	embed: youtubeId ? `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0` : null,
+	title,
+	alt,
+}));
+const filters = ['todas', ...GALLERY_CATEGORIES] as const;
+---
+
+<section class="section gallery" data-gallery>
+	<div class="container">
+		<div class="gallery__head">
+			<SectionTitle subtitle={t.gallery.subtitle} title={t.gallery.title} />
+			<div class="gallery__filters" role="group" aria-label={t.gallery.filtersLabel}>
+				{
+					filters.map((f, i) => (
+						<button type="button" class="gallery__filter" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>
+							{t.gallery.filters[f]}
+						</button>
+					))
+				}
+			</div>
+		</div>
+		<ul class="gallery__grid" data-gallery-grid data-count={entries.length}>
+			{
+				entries.map(({item, title, alt, youtubeId}, i) => (
+					<li class:list={['gallery__cell', i % 3 === 0 && 'is-tall']} data-category={item.categoria}>
+						<button
+							type="button"
+							class="gallery__item img-anim"
+							data-open={i}
+							aria-label={fill(youtubeId ? t.gallery.playVideo : t.gallery.open, {title})}
+						>
+							{item.image ? (
+								<Image src={item.image} alt={alt} widths={[400, 536, 760, 1140]} sizes="(max-width: 991px) 100vw, 760px" />
+							) : (
+								youtubeId && <img src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt={alt} loading="lazy" />
+							)}
+							{youtubeId && (
+								<span class="gallery__play" aria-hidden="true">
+									<Icon name="play" size={28} />
+								</span>
+							)}
+						</button>
+					</li>
+				))
+			}
+		</ul>
+		<p class="gallery__empty" data-gallery-empty hidden>{t.gallery.empty}</p>
+	</div>
+
+	<dialog class="glb" aria-label={t.gallery.lightboxLabel} data-gallery-lightbox data-items={JSON.stringify(lightboxData)} data-counter-text={t.gallery.counter}>
+		<div class="glb__stage" data-stage></div>
+		<p class="glb__caption"><span data-caption></span> · <span data-glb-counter></span></p>
+		<button type="button" class="glb__btn glb__btn--prev" data-prev aria-label={t.gallery.prev}><Icon name="chevron-left" size={28} /></button>
+		<button type="button" class="glb__btn glb__btn--next" data-next aria-label={t.gallery.next}><Icon name="chevron-right" size={28} /></button>
+		<button type="button" class="glb__btn glb__btn--close" data-close aria-label={t.gallery.close}><Icon name="close" size={26} /></button>
+	</dialog>
+</section>
+
+<script>
+	type Entry = {id: string; type: 'photo' | 'video'; src: string | null; embed: string | null; title: string; alt: string};
+
+	document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+		const grid = root.querySelector<HTMLElement>('[data-gallery-grid]')!;
+		const cells = [...grid.querySelectorAll<HTMLElement>('.gallery__cell')];
+		const empty = root.querySelector<HTMLElement>('[data-gallery-empty]')!;
+		const dialog = root.querySelector<HTMLDialogElement>('[data-gallery-lightbox]')!;
+		const stage = dialog.querySelector<HTMLElement>('[data-stage]')!;
+		const caption = dialog.querySelector<HTMLElement>('[data-caption]')!;
+		const counter = dialog.querySelector<HTMLElement>('[data-glb-counter]')!;
+		const counterText = dialog.dataset.counterText ?? '{current} / {total}';
+		const data = JSON.parse(dialog.dataset.items ?? '[]') as Entry[];
+
+		// ---- Filters: show matching cells and rebuild the mosaic rhythm (every 3rd visible cell is tall).
+		let visible: number[] = cells.map((_, i) => i);
+		const applyFilter = (filter: string) => {
+			visible = [];
+			cells.forEach((cell, i) => {
+				const show = filter === 'todas' || cell.dataset.category === filter;
+				cell.hidden = !show;
+				if (show) visible.push(i);
+			});
+			visible.forEach((idx, n) => cells[idx].classList.toggle('is-tall', n % 3 === 0));
+			grid.dataset.count = String(visible.length);
+			empty.hidden = visible.length > 0;
+			window.dispatchEvent(new Event('layout:changed')); // animations.ts refreshes ScrollTrigger
+		};
+		root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn, _, all) =>
+			btn.addEventListener('click', () => {
+				all.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+				applyFilter(btn.dataset.filter ?? 'todas');
+			}),
+		);
+
+		// ---- Lightbox: navigates through the currently visible items.
+		let pos = 0;
+		const render = () => {
+			const entry = data[visible[pos]];
+			if (!entry) return;
+			if (entry.type === 'video' && entry.embed) {
+				const iframe = document.createElement('iframe');
+				iframe.src = entry.embed;
+				iframe.title = entry.title;
+				iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+				iframe.allowFullscreen = true;
+				stage.replaceChildren(iframe);
+			} else if (entry.src) {
+				const img = new Image();
+				img.src = entry.src;
+				img.alt = entry.alt;
+				img.decoding = 'async';
+				img.draggable = false;
+				stage.replaceChildren(img);
+			}
+			caption.textContent = entry.title;
+			counter.textContent = counterText.replace('{current}', String(pos + 1)).replace('{total}', String(visible.length));
+			const single = visible.length < 2;
+			dialog.querySelectorAll<HTMLElement>('[data-prev], [data-next]').forEach((b) => (b.hidden = single));
+		};
+		const go = (step: number) => {
+			if (visible.length < 2) return;
+			pos = (pos + step + visible.length) % visible.length;
+			render();
+		};
+		root.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) =>
+			btn.addEventListener('click', () => {
+				pos = Math.max(0, visible.indexOf(Number(btn.dataset.open)));
+				render();
+				dialog.showModal();
+			}),
+		);
+		dialog.querySelector('[data-prev]')?.addEventListener('click', () => go(-1));
+		dialog.querySelector('[data-next]')?.addEventListener('click', () => go(1));
+		dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('close', () => stage.replaceChildren()); // also stops videos
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog || e.target === stage) dialog.close();
+		});
+		dialog.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowLeft') go(-1);
+			if (e.key === 'ArrowRight') go(1);
+		});
+		// Swipe on touch screens (a swipe is not a click, so it does not close the lightbox).
+		let startX = 0;
+		let startY = 0;
+		let swiped = false;
+		stage.addEventListener('pointerdown', (e) => {
+			startX = e.clientX;
+			startY = e.clientY;
+			swiped = false;
+		});
+		stage.addEventListener('pointerup', (e) => {
+			const dx = e.clientX - startX;
+			if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - startY)) {
+				swiped = true;
+				go(dx < 0 ? 1 : -1);
+			}
+		});
+		stage.addEventListener('click', (e) => {
+			if (swiped) e.stopPropagation();
+		}, true);
+	});
+</script>
+
+<style>
+	.gallery {
+		background: var(--color-bg-soft-70);
+	}
+	.gallery__head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 30px;
+		flex-wrap: wrap;
+	}
+	.gallery__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.gallery__filter {
+		min-height: 44px;
+		padding: 10px 20px;
+		border: 1px solid var(--color-accent);
+		font-size: 12px;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+		color: var(--color-heading);
+		transition:
+			background 0.3s ease,
+			color 0.3s ease;
+	}
+	.gallery__filter[aria-pressed='true'],
+	.gallery__filter:hover {
+		background: var(--color-accent);
+		color: var(--color-accent-contrast);
+	}
+	.gallery__grid {
+		display: grid;
+		grid-template-columns: 760fr 536fr;
+		grid-auto-rows: 287px;
+		grid-auto-flow: dense;
+		gap: 30px 24px;
+		margin-top: 60px;
+	}
+	.gallery__cell.is-tall {
+		grid-row: span 2;
+		grid-column: 1;
+	}
+	.gallery__cell:not(.is-tall) {
+		grid-column: 2;
+	}
+	/* A single item takes the full width. */
+	.gallery__grid[data-count='1'] .gallery__cell {
+		grid-column: 1 / -1;
+	}
+	.gallery__item {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		padding: 0;
+		cursor: zoom-in;
+	}
+	.gallery__item :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		/* `scale` (not `transform`): transform belongs to the GSAP reveal. */
+		transition: scale 0.8s var(--ease-out);
+	}
+	.gallery__item:hover :global(img),
+	.gallery__item:focus-visible :global(img) {
+		scale: 1.04;
+	}
+	.gallery__play {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		translate: -50% -50%;
+		width: 70px;
+		height: 70px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--white);
+		color: var(--color-accent);
+	}
+	.gallery__empty {
+		margin-top: 40px;
+		text-align: center;
+	}
+
+	.glb {
+		width: 100vw;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 70px 80px 60px;
+		border: 0;
+		background: rgb(10 10 10 / 0.92);
+		color: var(--white);
+	}
+	.glb::backdrop {
+		background: transparent;
+	}
+	.glb[open] {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+	.glb__stage {
+		flex: 1;
+		width: 100%;
+		min-height: 0;
+		display: grid;
+		place-items: center;
+		touch-action: pan-y;
+	}
+	.glb__stage :global(img) {
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+		user-select: none;
+	}
+	.glb__stage :global(iframe) {
+		width: min(1100px, 100%);
+		aspect-ratio: 16 / 9;
+		border: 0;
+	}
+	.glb__caption {
+		margin-top: 16px;
+		font-size: 14px;
+		letter-spacing: 1px;
+		color: rgb(255 255 255 / 0.85);
+	}
+	.glb__btn {
+		position: absolute;
+		width: 48px;
+		height: 48px;
+		display: grid;
+		place-items: center;
+		color: var(--white);
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.08);
+	}
+	.glb__btn[hidden] {
+		display: none;
+	}
+	.glb__btn:hover {
+		background: rgb(255 255 255 / 0.2);
+	}
+	.glb__btn--prev {
+		left: 20px;
+		top: 50%;
+		translate: 0 -50%;
+	}
+	.glb__btn--next {
+		right: 20px;
+		top: 50%;
+		translate: 0 -50%;
+	}
+	.glb__btn--close {
+		right: 20px;
+		top: 16px;
+	}
+
+	@media (max-width: 991px) {
+		.gallery__grid {
+			grid-template-columns: 1fr;
+			grid-auto-rows: auto;
+			gap: 30px;
+			margin-top: 40px;
+		}
+		.gallery__cell.is-tall,
+		.gallery__cell:not(.is-tall) {
+			grid-column: 1;
+			grid-row: auto;
+			aspect-ratio: 366 / 196;
+		}
+		.gallery__cell.is-tall {
+			aspect-ratio: 366 / 289;
+		}
+		.glb {
+			padding: 70px 12px 80px;
+		}
+		.glb__btn--prev,
+		.glb__btn--next {
+			top: auto;
+			bottom: 16px;
+			translate: none;
+		}
+		.glb__btn--prev {
+			left: calc(50% - 60px);
+		}
+		.glb__btn--next {
+			right: calc(50% - 60px);
+		}
+	}
+</style>

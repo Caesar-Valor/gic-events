@@ -1,0 +1,187 @@
+---
+/**
+ * Hero: photo(s) on the left, brand text on the right.
+ * One photo = static (current site). Two or more = automatic crossfade slider (animations.ts → hero()).
+ * TODO(cliente): more hero photos.
+ */
+import type {ImageMetadata} from 'astro';
+import {Image} from 'astro:assets';
+import {routePath, useTranslations, type Locale} from '../i18n/utils';
+import Button from './Button.astro';
+import Ornament from './Ornament.astro';
+
+interface Props {
+	locale: Locale;
+	photos: {src: ImageMetadata; alt: string}[];
+}
+const {locale, photos} = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="hero" data-hero>
+	<Ornament variant="geometric" class="hero__lines" />
+	<div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+	<div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+	<div class="hero__grid">
+		<div class="hero__photos">
+			{
+				photos.map((p, i) => (
+					<div class="hero__slide" data-hero-slide aria-hidden={i > 0 ? 'true' : undefined}>
+						<Image
+							src={p.src}
+							alt={i === 0 ? p.alt : ''}
+							widths={[400, 768, 1152]}
+							sizes="(max-width: 991px) 100vw, 768px"
+							loading={i === 0 ? 'eager' : 'lazy'}
+							fetchpriority={i === 0 ? 'high' : undefined}
+						/>
+					</div>
+				))
+			}
+		</div>
+		<div class="hero__content">
+			<p class="hero__brand" data-hero-text>{t.hero.brand}</p>
+			<h1 class="hero__title">
+				<span data-hero-text>{t.hero.line1}</span>
+				<span data-hero-text>{t.hero.line2}</span>
+			</h1>
+			<span class="hero__rule" data-hero-text aria-hidden="true"></span>
+			<p class="hero__place" data-hero-text>{t.hero.place}</p>
+			<div data-hero-text>
+				<Button href={routePath('request', locale)} variant="outline">{t.hero.button}</Button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+		height: 655px;
+		background: linear-gradient(120deg, #f6eeeb 0%, var(--color-bg-soft) 55%, #f3e9e6 100%);
+	}
+	:global([data-theme='marca']) .hero {
+		background: var(--color-bg-soft);
+	}
+	.hero :global(.hero__lines) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		color: var(--color-ornament-2);
+		opacity: 0.45;
+	}
+	.hero__blob {
+		position: absolute;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgb(255 255 255 / 0.65), transparent 70%);
+		pointer-events: none;
+	}
+	.hero__blob--1 {
+		width: 420px;
+		height: 420px;
+		right: 18%;
+		top: -120px;
+	}
+	.hero__blob--2 {
+		width: 360px;
+		height: 360px;
+		right: -80px;
+		bottom: -140px;
+	}
+	.hero__grid {
+		position: relative;
+		height: 100%;
+		display: grid;
+		grid-template-columns: 768px 1fr;
+		grid-template-rows: 100%;
+		gap: 0;
+		padding-left: 40px;
+	}
+	.hero__photos {
+		position: relative;
+		margin-top: 20px;
+		height: 1152px;
+	}
+	.hero__slide {
+		position: absolute;
+		inset: 0;
+	}
+	.hero__slide + .hero__slide {
+		opacity: 0;
+	}
+	.hero__slide :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 40px 30px 60px;
+	}
+	.hero__brand {
+		font-family: var(--font-heading);
+		font-size: 50px;
+		line-height: 1;
+		text-transform: uppercase;
+		color: var(--color-accent);
+		margin-bottom: 14px;
+	}
+	.hero__title {
+		font-size: var(--fs-h1-hero);
+		line-height: 70px;
+		letter-spacing: 0.9px;
+		color: var(--color-heading);
+	}
+	.hero__title span {
+		display: block;
+	}
+	.hero__rule {
+		display: block;
+		width: 120px;
+		height: 1px;
+		margin: 14px auto 6px;
+		background: var(--color-accent);
+		opacity: 0.7;
+	}
+	.hero__place {
+		font-family: var(--font-heading);
+		font-size: 25px;
+		line-height: 60px;
+		color: var(--color-heading);
+		margin-bottom: 26px;
+	}
+
+	@media (max-width: 1199px) {
+		.hero__grid {
+			grid-template-columns: 55% 1fr;
+		}
+	}
+	@media (max-width: 991px) {
+		.hero {
+			height: auto;
+		}
+		.hero__grid {
+			grid-template-columns: 1fr;
+			grid-template-rows: auto;
+			padding: 0 var(--gutter);
+		}
+		.hero__content {
+			order: -1;
+			padding: 60px 0 50px;
+		}
+		.hero__title {
+			line-height: normal;
+		}
+		.hero__photos {
+			height: auto;
+			aspect-ratio: 2 / 3;
+			margin-top: 0;
+		}
+	}
+</style>

@@ -1,0 +1,23 @@
+---
+/** Our Team (ES). Same URL as the current site. */
+import PageHeader from '../components/PageHeader.astro';
+import TeamMember from '../components/TeamMember.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {useTranslations} from '../i18n/utils';
+import gabriela from '../assets/fotos/equipo-gabriela.png';
+import lissann from '../assets/fotos/equipo-lissann.png';
+
+const locale = 'es';
+const t = useTranslations(locale);
+// TODO(cliente): confirm the photo of each member.
+const PHOTOS = {gabriela, lissann};
+---
+
+<BaseLayout title={t.team.metaTitle} description={t.team.metaDescription}>
+	<PageHeader locale={locale} title={t.team.title} />
+	<section class="section">
+		<div class="container">
+			{t.team.members.map((m, i) => <TeamMember locale={locale} member={m} photo={PHOTOS[m.id as keyof typeof PHOTOS]} reverse={i % 2 === 1} />)}
+		</div>
+	</section>
+</BaseLayout>

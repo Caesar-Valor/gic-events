@@ -1,0 +1,58 @@
+---
+/** Label + control (slot) + error message, wired for assistive tech (aria-describedby is set by the form script). */
+interface Props {
+	id: string;
+	label: string;
+	required?: boolean;
+	span?: 'full' | 'half' | 'third';
+	labelFor?: string;
+}
+const {id, label, required = false, span = 'half', labelFor = id} = Astro.props;
+---
+
+<div class:list={['field', `field--${span}`]} data-field={id}>
+	<label class="field__label" for={labelFor}>
+		{label}
+		{required && <span class="field__req" aria-hidden="true">*</span>}
+	</label>
+	<slot />
+	<p class="field__error" id={`${id}-error`} hidden></p>
+</div>
+
+<style>
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		grid-column: span 6;
+	}
+	.field--full {
+		grid-column: 1 / -1;
+	}
+	.field--third {
+		grid-column: span 4;
+	}
+	.field__label {
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--color-accent);
+	}
+	:global([data-theme='marca']) .field__label {
+		color: var(--color-heading);
+	}
+	.field__req {
+		margin-left: 4px;
+		color: #c0392b;
+	}
+	.field__error {
+		font-size: 13px;
+		line-height: 1.4;
+		color: #b03a2e;
+	}
+	@media (max-width: 767px) {
+		.field,
+		.field--third {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

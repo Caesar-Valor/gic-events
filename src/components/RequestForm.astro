@@ -1,0 +1,360 @@
+---
+/**
+ * Request form (current fields, all `*` required). Browser validation with dictionary messages;
+ * submits JSON to POST /api/solicitudes (phase 5 adds the endpoint, Turnstile and the e-mail).
+ * On success, or if sending fails, it offers to send the same summary by WhatsApp.
+ */
+import {BUSINESS} from '../config';
+import {useTranslations, type Locale} from '../i18n/utils';
+import {BUDGETS, budgetLabel, COUNTRY_CODES, CURRENCIES, EVENT_TYPES, LIMITS} from '../lib/request-options';
+import Button from './Button.astro';
+import FormField from './FormField.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const f = t.request.fields;
+const budgets = Object.fromEntries(CURRENCIES.map((c) => [c, BUDGETS[c].map((value) => ({value, label: budgetLabel(value, c)}))]));
+const clientConfig = {
+	locale,
+	budgets,
+	errors: t.request.errors,
+	whatsapp: {number: BUSINESS.whatsappNumber, ...t.request.whatsapp},
+	endpoint: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/solicitudes`,
+	sending: t.request.sending,
+	limits: LIMITS,
+};
+---
+
+<div class="request-form" data-request-form data-config={JSON.stringify(clientConfig)}>
+	<p class="request-form__note">{t.request.requiredNote} <span class="request-form__req" aria-hidden="true">*</span></p>
+
+	<form class="request-form__grid" novalidate aria-label={t.request.formLabel}>
+		<FormField id="nombre" label={f.nombre.label} required>
+			<input id="nombre" name="nombre" type="text" autocomplete="given-name" required maxlength={LIMITS.name} placeholder={f.nombre.placeholder} />
+		</FormField>
+		<FormField id="apellido" label={f.apellido.label} required>
+			<input id="apellido" name="apellido" type="text" autocomplete="family-name" required maxlength={LIMITS.name} placeholder={f.apellido.placeholder} />
+		</FormField>
+
+		<FormField id="celular" label={f.celular.label} required>
+			<div class="phone">
+				<select name="pre_celular" aria-label={f.celular.countryLabel} class="phone__code">
+					{COUNTRY_CODES.map((code) => <option value={code} title={t.request.countries[code]}>{code}</option>)}
+				</select>
+				<input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder={f.celular.placeholder} data-check="phone" />
+			</div>
+		</FormField>
+		<FormField id="correo" label={f.correo.label} required>
+			<input id="correo" name="correo" type="email" autocomplete="email" required maxlength={LIMITS.email} placeholder={f.correo.placeholder} />
+		</FormField>
+
+		<FormField id="tipo_evento" label={f.tipoEvento.label} required span="full">
+			<select id="tipo_evento" name="tipo_evento" required>
+				<option value="">{f.tipoEvento.placeholder}</option>
+				{EVENT_TYPES.map((type) => <option value={type}>{t.request.eventTypes[type]}</option>)}
+			</select>
+		</FormField>
+
+		<FormField id="lugar" label={f.lugar.label} span="full">
+			<input id="lugar" name="lugar" type="text" maxlength={LIMITS.venue} placeholder={f.lugar.placeholder} />
+		</FormField>
+
+		<FormField id="fecha" label={f.fecha.label} span="third">
+			<input id="fecha" name="fecha" type="date" data-check="future" />
+		</FormField>
+		<FormField id="hora" label={f.hora.label} span="third">
+			<input id="hora" name="hora" type="time" />
+		</FormField>
+		<FormField id="invitados" label={f.invitados.label} required span="third">
+			<input id="invitados" name="invitados" type="number" inputmode="numeric" required min={LIMITS.guests[0]} max={LIMITS.guests[1]} step="1" data-check="guests" />
+		</FormField>
+
+		<FormField id="moneda" label={f.moneda.label} required>
+			<select id="moneda" name="moneda" required data-currency>
+				{CURRENCIES.map((c) => <option value={c}>{t.request.currencies[c]}</option>)}
+			</select>
+		</FormField>
+		<FormField id="presupuesto" label={f.presupuesto.label} required>
+			<select id="presupuesto" name="presupuesto" required data-budget>
+				{budgets.DOP.map((b) => <option value={b.value}>{b.label}</option>)}
+			</select>
+		</FormField>
+
+		<FormField id="mensaje" label={f.mensaje.label} required span="full">
+			<textarea id="mensaje" name="mensaje" rows="4" required maxlength={LIMITS.message}></textarea>
+		</FormField>
+
+		{/* Honeypot for bots: hidden from people and assistive tech; the server rejects it if filled (phase 5). */}
+		<div class="request-form__trap" aria-hidden="true">
+			<label>Website <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label>
+		</div>
+		{/* Phase 5: Cloudflare Turnstile widget goes here. */}
+
+		<p class="request-form__summary" role="alert" data-summary hidden></p>
+
+		<div class="request-form__submit">
+			<Button type="submit" block data-submit>
+				<Icon name="check" size={16} />
+				<span data-submit-label>{t.request.submit}</span>
+			</Button>
+		</div>
+	</form>
+
+	<div class="request-form__result" data-result hidden tabindex="-1">
+		<h2 class="request-form__result-title" data-result-title></h2>
+		<p data-result-text></p>
+		<a class="request-form__wa" data-wa-link href={`https://wa.me/${BUSINESS.whatsappNumber}`} target="_blank" rel="noopener">
+			<Icon name="whatsapp" size={20} />
+			<span data-wa-label></span>
+		</a>
+	</div>
+	<template data-text-success-title>{t.request.success.title}</template>
+	<template data-text-success-text>{t.request.success.text}</template>
+	<template data-text-success-wa>{t.request.whatsappButton}</template>
+	<template data-text-failure-title>{t.request.failure.title}</template>
+	<template data-text-failure-text>{t.request.failure.text}</template>
+	<template data-text-failure-wa>{t.request.whatsappFallback}</template>
+</div>
+
+<script>
+	type Config = {
+		locale: string;
+		budgets: Record<string, {value: string; label: string}[]>;
+		errors: Record<string, string>;
+		whatsapp: {number: string; intro: string; lines: Record<string, string>};
+		sending: string;
+		endpoint: string;
+		limits: {phoneDigits: [number, number]; guests: [number, number]};
+	};
+
+	document.querySelectorAll<HTMLElement>('[data-request-form]').forEach((root) => {
+		const cfg = JSON.parse(root.dataset.config ?? '{}') as Config;
+		const form = root.querySelector('form')!;
+		const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+		const submit = root.querySelector<HTMLButtonElement>('[data-submit]')!;
+		const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]')!;
+		const result = root.querySelector<HTMLElement>('[data-result]')!;
+		const text = (key: string) => root.querySelector<HTMLTemplateElement>(`[data-text-${key}]`)?.innerHTML ?? '';
+		const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input[id], select[id], textarea[id]')];
+
+		// Dates in the past are not allowed (local "today").
+		const now = new Date();
+		const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+		form.querySelector<HTMLInputElement>('[data-check="future"]')?.setAttribute('min', today);
+
+		// Budget options follow the currency.
+		const currency = form.querySelector<HTMLSelectElement>('[data-currency]')!;
+		const budget = form.querySelector<HTMLSelectElement>('[data-budget]')!;
+		currency.addEventListener('change', () => {
+			budget.replaceChildren(...(cfg.budgets[currency.value] ?? []).map((b) => new Option(b.label, b.value)));
+		});
+
+		const errorFor = (el: (typeof controls)[number]): string => {
+			const v = el.validity;
+			const check = el.dataset.check;
+			if (v.valueMissing || (el.required && !el.value.trim())) return cfg.errors.required;
+			if (check === 'phone') {
+				const digits = el.value.replace(/\D/g, '').length;
+				const [min, max] = cfg.limits.phoneDigits;
+				if (digits < min || digits > max || /[^\d\s()+-]/.test(el.value)) return cfg.errors.phone;
+			}
+			if (v.typeMismatch && el.type === 'email') return cfg.errors.email;
+			if (check === 'guests' && (v.rangeUnderflow || v.rangeOverflow || v.stepMismatch || v.badInput)) return cfg.errors.guests;
+			if (check === 'future' && v.rangeUnderflow) return cfg.errors.date;
+			if (v.tooLong) return cfg.errors.tooLong;
+			return '';
+		};
+		const show = (el: (typeof controls)[number]) => {
+			const msg = errorFor(el);
+			const box = root.querySelector<HTMLElement>(`#${el.id}-error`);
+			el.toggleAttribute('aria-invalid', !!msg);
+			if (msg) el.setAttribute('aria-invalid', 'true');
+			if (box) {
+				box.textContent = msg;
+				box.hidden = !msg;
+				if (msg) el.setAttribute('aria-describedby', box.id);
+				else el.removeAttribute('aria-describedby');
+			}
+			return !msg;
+		};
+		// Validate a field once the person leaves it, then live while they fix it.
+		controls.forEach((el) => {
+			el.addEventListener('blur', () => {
+				if (el.value || el.dataset.touched) show(el);
+				el.dataset.touched = '1';
+			});
+			el.addEventListener('input', () => {
+				if (el.hasAttribute('aria-invalid')) show(el);
+			});
+		});
+
+		const whatsappUrl = () => {
+			const data = new FormData(form);
+			const pick = (name: string) => String(data.get(name) ?? '').trim();
+			const optionText = (id: string) => form.querySelector<HTMLSelectElement>(`#${id}`)?.selectedOptions[0]?.text ?? '';
+			const L = cfg.whatsapp.lines;
+			const rows: [string, string][] = [
+				[L.nombre, `${pick('nombre')} ${pick('apellido')}`.trim()],
+				[L.celular, `${pick('pre_celular')} ${pick('celular')}`.trim()],
+				[L.correo, pick('correo')],
+				[L.tipoEvento, pick('tipo_evento') ? optionText('tipo_evento') : ''],
+				[L.lugar, pick('lugar')],
+				[L.fecha, pick('fecha')],
+				[L.hora, pick('hora')],
+				[L.invitados, pick('invitados')],
+				[L.presupuesto, optionText('presupuesto')],
+				[L.mensaje, pick('mensaje')],
+			];
+			const body = [cfg.whatsapp.intro, '', ...rows.filter(([, v]) => v).map(([k, v]) => `*${k}:* ${v}`)].join('\n');
+			return `https://wa.me/${cfg.whatsapp.number}?text=${encodeURIComponent(body)}`;
+		};
+
+		const showResult = (kind: 'success' | 'failure') => {
+			root.querySelector('[data-result-title]')!.textContent = text(`${kind}-title`);
+			root.querySelector('[data-result-text]')!.textContent = text(`${kind}-text`);
+			root.querySelector('[data-wa-label]')!.textContent = text(`${kind}-wa`);
+			root.querySelector<HTMLAnchorElement>('[data-wa-link]')!.href = whatsappUrl();
+			result.dataset.kind = kind;
+			result.hidden = false;
+			if (kind === 'success') form.hidden = true;
+			result.focus();
+		};
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const invalid = controls.filter((el) => !show(el));
+			if (invalid.length) {
+				summary.textContent = cfg.errors.summary;
+				summary.hidden = false;
+				invalid[0].focus();
+				return;
+			}
+			summary.hidden = true;
+			const original = submitLabel.textContent;
+			submit.disabled = true;
+			submitLabel.textContent = cfg.sending;
+			try {
+				const payload = Object.fromEntries(new FormData(form).entries());
+				const res = await fetch(cfg.endpoint, {
+					method: 'POST',
+					headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+					body: JSON.stringify({...payload, idioma: cfg.locale}),
+				});
+				showResult(res.ok ? 'success' : 'failure');
+				if (res.ok) form.reset();
+			} catch {
+				showResult('failure');
+			} finally {
+				submit.disabled = false;
+				submitLabel.textContent = original;
+			}
+		});
+	});
+</script>
+
+<style>
+	.request-form__note {
+		font-size: 14px;
+		color: var(--color-accent);
+		margin-bottom: 20px;
+	}
+	:global([data-theme='marca']) .request-form__note {
+		color: var(--color-text);
+	}
+	.request-form__req {
+		color: #c0392b;
+	}
+	.request-form__grid {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		gap: 18px 24px;
+	}
+	.request-form :global(input),
+	.request-form :global(select),
+	.request-form :global(textarea) {
+		width: 100%;
+		min-height: 44px;
+		padding: 10px 14px;
+		border: 1px solid #cfc8c2;
+		border-radius: 0;
+		background: var(--white);
+		font: inherit;
+		font-size: 15px;
+		color: var(--color-strong);
+	}
+	.request-form :global(textarea) {
+		resize: vertical;
+		min-height: 110px;
+	}
+	.request-form :global(input:focus-visible),
+	.request-form :global(select:focus-visible),
+	.request-form :global(textarea:focus-visible) {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 0;
+		border-color: var(--color-accent);
+	}
+	.request-form :global([aria-invalid='true']) {
+		border-color: #b03a2e;
+	}
+	.request-form :global(::placeholder) {
+		color: #8b8580;
+	}
+	.phone {
+		display: flex;
+	}
+	.request-form .phone :global(.phone__code) {
+		width: 92px;
+		flex: none;
+		border-right: 0;
+		background: #f7f3f0;
+	}
+	.request-form__trap {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+	.request-form__summary {
+		grid-column: 1 / -1;
+		color: #b03a2e;
+		font-size: 14px;
+	}
+	.request-form__submit {
+		grid-column: 1 / -1;
+	}
+	.request-form__result {
+		margin-top: 24px;
+		padding: 30px;
+		background: var(--white);
+		border-left: 3px solid var(--color-accent);
+	}
+	.request-form__result[data-kind='failure'] {
+		border-left-color: #b03a2e;
+	}
+	.request-form__result-title {
+		font-size: 28px;
+		line-height: 1.2;
+		color: var(--color-heading);
+		margin-bottom: 10px;
+	}
+	.request-form__wa {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		margin-top: 20px;
+		min-height: 48px;
+		padding: 12px 24px;
+		background: #25d366;
+		color: var(--white);
+		font-weight: 600;
+		font-size: 14px;
+	}
+	.request-form__wa:hover {
+		background: #1eb557;
+	}
+</style>

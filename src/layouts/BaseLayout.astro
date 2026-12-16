@@ -1,0 +1,105 @@
+---
+/**
+ * Base document for every public page: SEO basics, theme + fonts of the active theme only,
+ * top bar, header, side menu and footer (or the minimal chrome of the contact page),
+ * floating WhatsApp and back-to-top buttons.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import FloatingActions from '../components/FloatingActions.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SideMenu from '../components/SideMenu.astro';
+import TopBar from '../components/TopBar.astro';
+import {alternatePath, fill, LOCALES, localeFromUrl, useTranslations, withBase} from '../i18n/utils';
+import {buildTheme, fontFaceCss, preloadFonts, THEMES} from '../theme/fonts';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Load the script font (contact page phrase). */
+	scriptFont?: boolean;
+	ogImage?: string;
+	/** `minimal`: no top bar/header/footer, only a copyright bar (contact page, like the current site). */
+	chrome?: 'full' | 'minimal';
+}
+const {title, description, scriptFont = false, ogImage = withBase('/og-image.jpg'), chrome = 'full'} = Astro.props;
+// Preview copies (e.g. GitHub Pages) must not be indexed: the real site is the client's domain.
+const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
+const full = chrome === 'full';
+const locale = localeFromUrl(Astro.url);
+const t = useTranslations(locale);
+const theme = buildTheme();
+const isDev = import.meta.env.DEV;
+// Production: only the compiled theme's fonts. Development: both, so ?tema=marca can switch live.
+const fontCss = fontFaceCss(isDev ? THEMES : [theme], scriptFont);
+const pageTitle = title ? `${title} | GIC Events` : t.meta.defaultTitle;
+const pageDescription = description ?? t.meta.defaultDescription;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={locale === 'es' ? 'es-DO' : 'en'} data-theme={theme}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={pageDescription} />
+		<link rel="canonical" href={canonical} />
+		{LOCALES.map((l) => <link rel="alternate" hreflang={l} href={new URL(alternatePath(Astro.url.pathname, l), Astro.site)} />)}
+		<link rel="alternate" hreflang="x-default" href={new URL(alternatePath(Astro.url.pathname, 'es'), Astro.site)} />
+		<link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+		<link rel="icon" href={withBase('/favicon-32.png')} sizes="32x32" type="image/png" />
+		<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={t.meta.siteName} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
+		<meta property="og:image" content={new URL(ogImage, Astro.site)} />
+		<meta property="og:locale" content={locale === 'es' ? 'es_DO' : 'en_US'} />
+		<meta name="twitter:card" content="summary_large_image" />
+		{preloadFonts(theme).map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+		<style is:inline set:html={fontCss} />
+		{
+			isDev && (
+				<script
+					is:inline
+					set:html={"(function(){var m=new URLSearchParams(location.search).get('tema');if(m==='marca'||m==='web'){document.documentElement.dataset.theme=m;}})();"}
+				/>
+			)
+		}
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">{t.a11y.skipToContent}</a>
+		{full && <TopBar locale={locale} />}
+		{full && <Header locale={locale} />}
+		<div id="smooth-wrapper">
+			<div id="smooth-content">
+				{full && <div class="chrome-spacer" aria-hidden="true" />}
+				<main id="main">
+					<slot />
+				</main>
+				{
+					full ? (
+						<Footer locale={locale} />
+					) : (
+						<footer class="mini-footer">
+							<p>{fill(t.copyrightShort, {year: new Date().getFullYear()})}</p>
+						</footer>
+					)
+				}
+			</div>
+		</div>
+		<slot name="overlays" />
+		<FloatingActions locale={locale} />
+		{full && <SideMenu locale={locale} />}
+		<script>
+			// GSAP is loaded on demand, after the page is interactive.
+			const start = () => import('../scripts/animations').then((m) => m.initAnimations());
+			if ('requestIdleCallback' in window) requestIdleCallback(start, {timeout: 1200});
+			else setTimeout(start, 200);
+		</script>
+	</body>
+</html>
