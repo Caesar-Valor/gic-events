@@ -19,11 +19,8 @@ Datos que faltan. En el código aparecen como `TODO(cliente)`.
 
 ## Contenido
 - [ ] FAQ: las 4 preguntas de la home son borrador (con etiqueta "Borrador" visible). Faltan las preguntas y respuestas reales.
-- [ ] Revisar las traducciones al inglés de la home (servicios, contadores y testimonios).
-
-- [ ] Preguntas frecuentes (por ahora hay 4 de ejemplo marcadas como borrador)
-- [ ] Revisión de la traducción al inglés
-- [ ] ¿Corregir "LET US KNOW IF YOU COMING" también en español? (en inglés se usará "LET US KNOW IF YOU'RE COMING")
+- [ ] **Aprobación del inglés:** enviar al cliente `docs/traduccion-revision.md` (todos los textos, español e inglés). Si cambia algún texto, editar `src/i18n/en.json` y regenerar con `npm run traduccion`.
+- [ ] Inglés: el CTA ya dice «LET US KNOW IF YOU'RE COMING». En español se mantiene «LET US KNOW IF YOU COMING», como en el sitio actual: confirmar con el cliente si también se corrige ahí.
 
 ## Formulario de solicitudes
 

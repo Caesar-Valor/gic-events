@@ -6,7 +6,8 @@
  */
 import {BUSINESS} from '../config';
 import {useTranslations, type Locale} from '../i18n/utils';
-import {BUDGETS, budgetLabel, COUNTRY_CODES, CURRENCIES, EVENT_TYPES, LIMITS} from '../lib/request-options';
+import {LOCALE_TAGS} from '../lib/format';
+import {BUDGETS, budgetLabel, COUNTRY_CODES, CURRENCIES, DEFAULT_CURRENCY, EVENT_TYPES, LIMITS} from '../lib/request-options';
 import Button from './Button.astro';
 import FormField from './FormField.astro';
 import Icon from './Icon.astro';
@@ -17,9 +18,12 @@ interface Props {
 const {locale} = Astro.props;
 const t = useTranslations(locale);
 const f = t.request.fields;
-const budgets = Object.fromEntries(CURRENCIES.map((c) => [c, BUDGETS[c].map((value) => ({value, label: budgetLabel(value, c)}))]));
+const budgets = Object.fromEntries(CURRENCIES.map((c) => [c, BUDGETS[c].map((value) => ({value, label: budgetLabel(value, c, locale)}))]));
+// DOP on the Spanish page, USD on the English one.
+const defaultCurrency = DEFAULT_CURRENCY[locale];
 const clientConfig = {
 	locale,
+	localeTag: LOCALE_TAGS[locale],
 	budgets,
 	errors: t.request.errors,
 	whatsapp: {number: BUSINESS.whatsappNumber, ...t.request.whatsapp},
@@ -75,12 +79,12 @@ const clientConfig = {
 
 		<FormField id="moneda" label={f.moneda.label} required>
 			<select id="moneda" name="moneda" required data-currency>
-				{CURRENCIES.map((c) => <option value={c}>{t.request.currencies[c]}</option>)}
+				{CURRENCIES.map((c) => <option value={c} selected={c === defaultCurrency}>{t.request.currencies[c]}</option>)}
 			</select>
 		</FormField>
 		<FormField id="presupuesto" label={f.presupuesto.label} required>
 			<select id="presupuesto" name="presupuesto" required data-budget>
-				{budgets.DOP.map((b) => <option value={b.value}>{b.label}</option>)}
+				{budgets[defaultCurrency].map((b) => <option value={b.value}>{b.label}</option>)}
 			</select>
 		</FormField>
 
@@ -123,6 +127,7 @@ const clientConfig = {
 <script>
 	type Config = {
 		locale: string;
+		localeTag: string;
 		budgets: Record<string, {value: string; label: string}[]>;
 		errors: Record<string, string>;
 		whatsapp: {number: string; intro: string; lines: Record<string, string>};
@@ -196,6 +201,15 @@ const clientConfig = {
 			const data = new FormData(form);
 			const pick = (name: string) => String(data.get(name) ?? '').trim();
 			const optionText = (id: string) => form.querySelector<HTMLSelectElement>(`#${id}`)?.selectedOptions[0]?.text ?? '';
+			// Date and time in the page's language (es-DO / en-US).
+			const fmtDate = (iso: string) => {
+				const [y, m, d] = iso.split('-').map(Number);
+				return y ? new Intl.DateTimeFormat(cfg.localeTag, {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(Date.UTC(y, m - 1, d))) : '';
+			};
+			const fmtTime = (hhmm: string) => {
+				const [h, min] = hhmm.split(':').map(Number);
+				return hhmm ? new Intl.DateTimeFormat(cfg.localeTag, {timeStyle: 'short', timeZone: 'UTC'}).format(new Date(Date.UTC(2000, 0, 1, h, min))) : '';
+			};
 			const L = cfg.whatsapp.lines;
 			const rows: [string, string][] = [
 				[L.nombre, `${pick('nombre')} ${pick('apellido')}`.trim()],
@@ -203,8 +217,8 @@ const clientConfig = {
 				[L.correo, pick('correo')],
 				[L.tipoEvento, pick('tipo_evento') ? optionText('tipo_evento') : ''],
 				[L.lugar, pick('lugar')],
-				[L.fecha, pick('fecha')],
-				[L.hora, pick('hora')],
+				[L.fecha, fmtDate(pick('fecha'))],
+				[L.hora, fmtTime(pick('hora'))],
 				[L.invitados, pick('invitados')],
 				[L.presupuesto, optionText('presupuesto')],
 				[L.mensaje, pick('mensaje')],
@@ -245,7 +259,10 @@ const clientConfig = {
 					body: JSON.stringify({...payload, idioma: cfg.locale}),
 				});
 				showResult(res.ok ? 'success' : 'failure');
-				if (res.ok) form.reset();
+				if (res.ok) {
+					form.reset();
+					currency.dispatchEvent(new Event('change'));
+				}
 			} catch {
 				showResult('failure');
 			} finally {

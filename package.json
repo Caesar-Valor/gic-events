@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "logo": "node scripts/vectorize-logo.mjs",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "traduccion": "node scripts/translation-review.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

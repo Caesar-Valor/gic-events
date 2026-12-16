@@ -83,6 +83,10 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - With ScrollSmoother active, Playwright `fullPage` screenshots come out blank below the first screen; take viewport screenshots while scrolling instead.
 - Fixed elements (floating buttons, header) must live outside `#smooth-content`; dialogs are fine anywhere (top layer).
 - Request form: option values live in `src/lib/request-options.ts` (shared with the phase 5 API); labels in the dictionaries.
+- Pages are thin wrappers (`src/pages/*.astro`, `src/pages/en/*.astro`) around shared views in `src/views/` that take `locale`.
+- Formats per language via `src/lib/format.ts` (es-DO / en-US). Form default currency: DOP (es), USD (en).
+- `npm run traduccion` regenerates `docs/traduccion-revision.md` from the dictionaries; run it after changing any text.
+- Links must go through `routePath`/`sectionHref`/`withBase` (the GitHub Pages preview lives under `/gic-events`).
 - Pages call `window.dispatchEvent(new Event('layout:changed'))` after changing height so ScrollTrigger refreshes.
 
 ## Phases

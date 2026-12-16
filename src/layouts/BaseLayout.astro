@@ -12,6 +12,7 @@ import Header from '../components/Header.astro';
 import SideMenu from '../components/SideMenu.astro';
 import TopBar from '../components/TopBar.astro';
 import {alternatePath, fill, LOCALES, localeFromUrl, useTranslations, withBase} from '../i18n/utils';
+import {LOCALE_TAGS} from '../lib/format';
 import {buildTheme, fontFaceCss, preloadFonts, THEMES} from '../theme/fonts';
 
 interface Props {
@@ -39,7 +40,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang={locale === 'es' ? 'es-DO' : 'en'} data-theme={theme}>
+<html lang={LOCALE_TAGS[locale]} data-theme={theme}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

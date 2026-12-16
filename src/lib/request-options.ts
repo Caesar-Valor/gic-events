@@ -17,9 +17,15 @@ export const BUDGETS: Record<Currency, readonly string[]> = {
 	USD: ['0-8000', '8000-16000', '16000-33000', '33000-50000', '50000+'],
 };
 
-/** "500000-1000000" + DOP → "500,000 - 1,000,000 DOP" (same format as the current site). */
-export const budgetLabel = (value: string, currency: Currency) => {
-	const fmt = (n: string) => Number(n).toLocaleString('en-US');
+import type {Locale} from '../i18n/utils';
+import {formatNumber} from './format';
+
+/** Default currency of the form per language. */
+export const DEFAULT_CURRENCY: Record<Locale, Currency> = {es: 'DOP', en: 'USD'};
+
+/** "500000-1000000" + DOP → "500,000 - 1,000,000 DOP" (number format of the page's language). */
+export const budgetLabel = (value: string, currency: Currency, locale: Locale) => {
+	const fmt = (n: string) => formatNumber(Number(n), locale);
 	const label = value.endsWith('+') ? `${fmt(value.slice(0, -1))}+` : value.split('-').map(fmt).join(' - ');
 	return `${label} ${currency}`;
 };
