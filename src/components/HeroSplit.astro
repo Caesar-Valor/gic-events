@@ -1,0 +1,251 @@
+---
+/**
+ * Home hero, "split" layout (on trial, owner request; the full-width photo hero is Hero.astro, chosen in config.ts
+ * HERO_LAYOUT). Like the share image (og-image.jpg): the candles photo whole, in its own vertical format, on the left,
+ * and the GIC wordmark with the tagline, the H1 and the buttons on champán on the right.
+ *
+ * Motion:
+ * - the photo is never enlarged (full quality): it drifts slowly downwards along the table (object-position) and back;
+ * - after the intro, the wordmark, the line + tagline, the H1 + subtitle and the buttons rise one after the other
+ *   (data-intro-rise, scripts/intro.ts); the line then draws itself from the centre.
+ * - every 9 s a quick warm light sweeps diagonally across the wordmark letters (masked by the wordmark itself), the
+ *   first one right after the wordmark has risen; paused while the hero is off screen.
+ * Reduced motion: no drift, no sweep.
+ */
+import {Picture} from 'astro:assets';
+import {sectionHref, useTranslations, type Locale} from '../i18n/utils';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+import heroPhoto from '../assets/fotos/hero-velas-vertical.jpg';
+import wordmarkUrl from '../assets/logo/gic-wordmark.svg?url';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="hero-split">
+	<div class="hero-split__media">
+		<Picture
+			src={heroPhoto}
+			formats={['avif', 'webp']}
+			alt={t.hero.photoAlt}
+			class="hero-split__photo"
+			widths={[480, 720, 960, 1440, 1920]}
+			sizes="(max-width: 859px) 100vw, 50vw"
+			loading="eager"
+			fetchpriority="high"
+		/>
+	</div>
+	<div class="hero-split__panel">
+		<div class="hero-split__inner">
+			<div class="hero-split__brand" data-intro-rise="1" style={`--wordmark: url("${wordmarkUrl}")`}>
+				<Logo class="hero-split__logo" />
+				<span class="hero-split__sheen" aria-hidden="true"></span>
+			</div>
+			<div class="hero-split__tagline" data-intro-rise="2">
+				<span class="hero-split__line" aria-hidden="true"></span>
+				<p>{t.intro.tagline}</p>
+			</div>
+			<div data-intro-rise="3">
+				<h1 class="hero-split__title">{t.hero.title}</h1>
+				<p class="hero-split__subtitle">{t.hero.subtitle}</p>
+			</div>
+			<div class="hero-split__actions" data-intro-rise="4">
+				<Button href={sectionHref('quote', locale)}>{t.hero.quote}</Button>
+				<Button href={sectionHref('gallery', locale)} variant="outline">{t.hero.work}</Button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero-split {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		height: calc(100svh - var(--header-h-solid));
+		min-height: 620px;
+		max-height: 56rem;
+		background: var(--champan);
+	}
+	.hero-split__media {
+		position: relative;
+		overflow: hidden;
+		background: #3a2519; /* shown only while the photo loads */
+	}
+	.hero-split__media :global(.hero-split__photo) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 30%;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		/* Slow walk down the table and back: only the visible part moves, the photo keeps its size. */
+		.hero-split__media :global(.hero-split__photo) {
+			animation: hero-split-drift 26s ease-in-out infinite alternate;
+		}
+	}
+	@keyframes hero-split-drift {
+		from {
+			object-position: 50% 22%;
+		}
+		to {
+			object-position: 50% 62%;
+		}
+	}
+
+	.hero-split__panel {
+		display: grid;
+		place-items: center;
+		padding: 48px var(--pad-x);
+		text-align: center;
+	}
+	.hero-split__inner {
+		max-width: 520px;
+	}
+	/* Light sweep: a band of light the shape of the letters (mask), crossing them diagonally now and then. */
+	.hero-split__brand {
+		position: relative;
+		width: min(400px, 78%);
+		margin-inline: auto;
+	}
+	/* Block, so the box is exactly the drawing (an inline box adds line space under it and the mask would drift). */
+	.hero-split__inner .hero-split__brand :global(.hero-split__logo) {
+		display: block;
+		width: 100%;
+	}
+	.hero-split__sheen {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(
+				110deg,
+				transparent 43%,
+				rgb(194 166 138 / 0.6) 48%,
+				var(--marfil) 50%,
+				rgb(194 166 138 / 0.6) 52%,
+				transparent 57%
+			)
+			no-repeat;
+		background-size: 300% 100%;
+		background-position: 100% 0;
+		-webkit-mask: var(--wordmark) center / 100% 100% no-repeat;
+		mask: var(--wordmark) center / 100% 100% no-repeat;
+		opacity: 0;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-split__sheen {
+			animation: hero-split-sheen 9s ease-in-out 1.4s infinite;
+		}
+		:global(html.intro-on) .hero-split__sheen {
+			animation-delay: 5s;
+		}
+		.hero-split.is-offscreen .hero-split__sheen {
+			animation-play-state: paused;
+		}
+	}
+	/* 0–12 % of 9 s (about 1.1 s): the light crosses left → right; then it rests until the next one. */
+	@keyframes hero-split-sheen {
+		0% {
+			background-position: 100% 0;
+			opacity: 1;
+		}
+		12% {
+			background-position: 0% 0;
+			opacity: 1;
+		}
+		12.1%,
+		100% {
+			background-position: 0% 0;
+			opacity: 0;
+		}
+	}
+	.hero-split__tagline {
+		margin-top: 28px;
+	}
+	.hero-split__line {
+		display: block;
+		width: 160px;
+		height: 1px;
+		margin: 0 auto 18px;
+		background: var(--caqui);
+		transform-origin: center;
+	}
+	.hero-split__tagline p {
+		font-size: 12px;
+		line-height: 1.6;
+		letter-spacing: 0.28em;
+		text-transform: uppercase;
+	}
+	.hero-split__title {
+		margin-top: 44px;
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-style: italic;
+		font-size: var(--fs-quote);
+		line-height: 1.15;
+	}
+	.hero-split__subtitle {
+		max-width: 30em;
+		margin: 14px auto 0;
+		font-size: 15px;
+		line-height: 1.6;
+		text-wrap: balance;
+	}
+	.hero-split__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-top: 36px;
+	}
+
+	/* The line draws itself once its group has risen (after the intro, or right away without it). */
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-split__line {
+			animation: hero-split-line 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
+		}
+		:global(html.intro-on) .hero-split__line {
+			animation-delay: 3.9s;
+		}
+	}
+	@keyframes hero-split-line {
+		from {
+			transform: scaleX(0);
+		}
+		to {
+			transform: scaleX(1);
+		}
+	}
+
+	@media (max-width: 859px) {
+		.hero-split {
+			grid-template-columns: 1fr;
+			grid-template-rows: 58svh auto;
+			height: auto;
+			max-height: none;
+			min-height: 0;
+		}
+		.hero-split__panel {
+			padding-block: 48px 56px;
+		}
+		.hero-split__brand {
+			width: min(300px, 72%);
+		}
+		.hero-split__title {
+			margin-top: 32px;
+		}
+	}
+</style>
+
+<script>
+	// The light sweep only runs while the hero is on screen.
+	const hero = document.querySelector<HTMLElement>('.hero-split');
+	if (hero && 'IntersectionObserver' in window) {
+		new IntersectionObserver(([entry]) => hero.classList.toggle('is-offscreen', !entry.isIntersecting)).observe(hero);
+	}
+</script>

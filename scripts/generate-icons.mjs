@@ -43,7 +43,7 @@ await sharp(Buffer.from(monogram(BLUSH)), {density: dens(180)}).resize(180, 180)
 console.log(`✔ favicon.svg, favicon-32.png, apple-touch-icon.png (kept ${kept.length}/${subpaths.length} sub-paths)`);
 
 // --- Open Graph 1200×630: client photo + blush panel + wordmark.
-const photo = await sharp(path.join(root, 'src/assets/fotos/hero-gabriela-abraham.jpg')).resize(600, 630, {fit: 'cover'}).toBuffer();
+const photo = await sharp(path.join(root, 'src/assets/fotos/hero-velas-vertical.jpg')).resize(600, 630, {fit: 'cover'}).toBuffer();
 const logo = await sharp(Buffer.from(wordmark.replace('fill="currentColor"', `fill="${BROWN}"`)), {density: (72 * 880) / vw}).resize({width: 440}).png().toBuffer();
 const logoMeta = await sharp(logo).metadata();
 const tagline = Buffer.from(

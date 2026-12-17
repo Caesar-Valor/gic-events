@@ -25,8 +25,7 @@
     "login": "Login"
   },
   "intro": {
-    "tagline": "Events & Wedding Planners · República Dominicana",
-    "skip": "Saltar intro"
+    "tagline": "Events & Wedding Planners · República Dominicana"
   },
   "footer": {
     "tagline": "Events & Wedding Planners en República Dominicana.",
@@ -168,12 +167,14 @@
     "items": [
       {
         "id": "daviana-manuel",
+        "photoAlt": "Daviana y Manuel caminando entre palmas el día de su boda",
         "name": "Daviana & Manuel",
         "highlight": "Todo salió tan hermoso y perfecto.",
         "text": "“Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes. Ojalá todas las parejas se dejan llevar por tu confianza y la de tu equipazo.”"
       },
       {
         "id": "glory-andres",
+        "photoAlt": "Glory y Andrés sentados sobre la piedra el día de su boda",
         "name": "Glory & Andrés",
         "highlight": "Fue un sueño hecho realidad.",
         "text": "“Fue un sueño hecho realidad, la decoración estaba preciosa, la organización en su punto, tu paciencia conmigo y el presupuesto, el trato con el dueño del local, la fiesta fue lo que yo y cualquier mujer siempre soñaría. Estamos tan felices que no podemos describirlo con palabras, todo salió perfecto y no hay nada de lo que nos podamos quejar. La mejor elección fue elegirlos a ustedes para la organización de nuestro día tan especial.”"
@@ -215,8 +216,6 @@
     ]
   },
   "common": {
-    "home": "Inicio",
-    "breadcrumb": "Migas de pan",
     "required": "obligatorio"
   },
   "floating": {

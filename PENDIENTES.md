@@ -103,4 +103,8 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 - Galería: tres fotos no combinan con el resto (anillos en blanco y negro, evento corporativo con luz fluorescente, recepción con luz verde). Se quedan hasta que llegue material real. TODO(cliente): enviar fotos de tono cálido y parejo, incluida al menos una de evento corporativo.
 - Intro: ahora es clara (champán) con una cinta azul empolvado que entra deslizándose y forma un lazo, dando una vuelta sobre sí misma al entrar (se ve su revés más claro); ondea como tela, el lazo se ajusta, un brillo la recorre y al final se va volando hacia arriba. El azul está fuera de la paleta: aprobar o quitar (`--ribbon` en tokens.css).
 - Fondo con el laurel GIC repetido muy suave en las secciones claras (Nosotros, Galería, Cotiza tu evento). Es una prueba pedida por el dueño: aprobar con el cliente o quitar (clase `bg-laurel`).
+- Testimonios con la foto de boda de cada pareja (las mismas del carrusel, como en el sitio actual). TODO(cliente): confirmar que las fotos corresponden a cada pareja y que autorizan usarlas junto a su testimonio.
+- "Equipo" en el menú ahora abre la página Nuestro Equipo, que empieza con la foto de todo el equipo. TODO(cliente): esa foto mide 1080 px de ancho y se ve algo suave en pantallas de alta densidad; pedir el original en tamaño completo.
+- Portada de prueba: foto de las velas entera (vertical) junto al logo GIC events, como la imagen para compartir. Se cambia a la portada anterior con `HERO_LAYOUT = 'full'` en `src/config.ts`. Decidir cuál queda.
+- Intro sin botón "Saltar intro" (pedido del dueño); se puede cerrar con Esc.
 - Galería: ya no muestra la descripción debajo de cada foto (sigue en el visor y en el texto alternativo).

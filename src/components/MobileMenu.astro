@@ -4,7 +4,7 @@
  * <dialog> gives focus trapping and Esc; focus returns to the button on close.
  * Login → /admin lives here (small, discreet) and in the footer.
  */
-import {sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
+import {routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 
@@ -17,9 +17,12 @@ const links = [
 	{href: sectionHref('about', locale), label: t.nav.about},
 	{href: sectionHref('services', locale), label: t.nav.services},
 	{href: sectionHref('gallery', locale), label: t.nav.gallery},
-	{href: sectionHref('team', locale), label: t.nav.team},
+	{href: routePath('team', locale), label: t.nav.team},
 	{href: sectionHref('quote', locale), label: t.nav.cta},
 ];
+// "Equipo" opens the Our Team page (same as the footer); it is marked as the current page there.
+const here = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 ---
 
 <dialog class="mobile-menu" id="mobile-menu" aria-label={t.a11y.mobileNav}>
@@ -29,7 +32,7 @@ const links = [
 	</div>
 	<nav aria-label={t.a11y.mobileNav}>
 		<ul class="mobile-menu__links">
-			{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+			{links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
 		</ul>
 	</nav>
 	<div class="mobile-menu__foot">

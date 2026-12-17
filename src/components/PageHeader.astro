@@ -1,62 +1,20 @@
 ---
-/** Inner-page header: champán band with the page title (h1) and breadcrumbs. */
-import {routePath, useTranslations, type Locale} from '../i18n/utils';
-
+/** Inner-page header: champán band with the page title (h1). No breadcrumbs: the header menu already shows where you are. */
 interface Props {
-	locale: Locale;
 	title: string;
 }
-const {locale, title} = Astro.props;
-const t = useTranslations(locale);
+const {title} = Astro.props;
 ---
 
 <header class="band-champan page-header">
-	<div class="container page-header__inner">
+	<div class="container">
 		<h1 class="t-section reveal">{title}</h1>
-		<nav aria-label={t.common.breadcrumb}>
-			<ol class="page-header__crumbs">
-				<li><a href={routePath('home', locale)}>{t.common.home}</a></li>
-				<li aria-current="page">{title}</li>
-			</ol>
-		</nav>
 	</div>
 </header>
 
 <style>
 	.page-header {
 		padding-block: 96px;
-	}
-	.page-header__inner {
-		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
-		flex-wrap: wrap;
-		gap: 16px 40px;
-	}
-	.page-header__crumbs {
-		display: flex;
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		gap: 8px;
-		font-size: var(--fs-body-sm);
-	}
-	.page-header__crumbs li + li::before {
-		content: '/';
-		margin-right: 8px;
-	}
-	.page-header__crumbs a {
-		display: inline-block;
-		padding-block: 12px;
-		text-decoration: underline;
-		text-underline-offset: 4px;
-	}
-	/* Cacao on champán is below AA: hover thickens the underline instead. */
-	.page-header__crumbs a:hover {
-		text-decoration-thickness: 2px;
-	}
-	.page-header__crumbs [aria-current] {
-		padding-block: 12px;
 	}
 	@media (max-width: 859px) {
 		.page-header {

@@ -8,6 +8,12 @@ export const BUSINESS = {
 	facebookUrl: '',
 } as const;
 
+/**
+ * Home hero layout (owner is trying both):
+ * - 'split': the candles photo whole (vertical) beside the GIC wordmark on champán (HeroSplit.astro);
+ * - 'full': the full-width photo with the header over it (Hero.astro).
+ */
+export const HERO_LAYOUT: 'split' | 'full' = 'split';
 
 /**
  * Promo video shown in the lightbox: a YouTube link (watch, youtu.be, shorts or embed) or an MP4 URL.

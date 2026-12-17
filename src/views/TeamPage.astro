@@ -1,11 +1,16 @@
 ---
-/** Our Team page, shared by /nuestro-equipo (es) and /en/our-team (en). */
+/**
+ * Our Team page, shared by /nuestro-equipo (es) and /en/our-team (en). It opens with the photo of the whole team
+ * (the same one as the home team band), overlapping the lower edge of the champán title band; then each member.
+ */
+import {Image} from 'astro:assets';
 import PageHeader from '../components/PageHeader.astro';
 import TeamMember from '../components/TeamMember.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {useTranslations, type Locale} from '../i18n/utils';
 import gabriela from '../assets/fotos/equipo-gabriela.png';
 import lissann from '../assets/fotos/equipo-lissann.png';
+import teamPhoto from '../assets/fotos/equipo-gic.jpg';
 
 interface Props {
 	locale: Locale;
@@ -17,10 +22,50 @@ const PHOTOS = {gabriela, lissann};
 ---
 
 <BaseLayout title={t.team.metaTitle} description={t.team.metaDescription} whatsapp="team">
-	<PageHeader locale={locale} title={t.team.title} />
-	<section class="section">
+	<PageHeader title={t.team.title} />
+	<div class="container team-photo">
+		<div class="team-photo__frame curtain">
+			<Image src={teamPhoto} alt={t.teamBand.photoAlt} widths={[640, 900, 1080]} sizes="(max-width: 1180px) 90vw, 1080px" loading="eager" fetchpriority="high" />
+		</div>
+	</div>
+	<section class="section team-members">
 		<div class="container">
 			{t.team.members.map((m, i) => <TeamMember locale={locale} member={m} photo={PHOTOS[m.id as keyof typeof PHOTOS]} reverse={i % 2 === 1} />)}
 		</div>
 	</section>
 </BaseLayout>
+
+<style>
+	/* The photo rises into the title band above it, which leaves room under the title. */
+	:global(.page-header):has(+ .team-photo) {
+		padding-bottom: 152px;
+	}
+	.team-photo {
+		position: relative;
+		margin-top: -72px;
+	}
+	.team-photo__frame {
+		aspect-ratio: 3 / 2;
+		max-width: 1080px;
+		margin-inline: auto;
+	}
+	.team-photo__frame :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.team-members {
+		padding-top: 112px;
+	}
+	@media (max-width: 859px) {
+		:global(.page-header):has(+ .team-photo) {
+			padding-bottom: 96px;
+		}
+		.team-photo {
+			margin-top: -40px;
+		}
+		.team-members {
+			padding-top: 72px;
+		}
+	}
+</style>

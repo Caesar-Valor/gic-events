@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 266 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 265 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - Las preguntas frecuentes son un borrador: faltan las preguntas y respuestas reales del cliente.
@@ -30,7 +30,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Menú › close | Cerrar | Close |
 | Menú › login | Login | Login |
 | intro › tagline | Events & Wedding Planners · República Dominicana | Events & Wedding Planners · República Dominicana |
-| intro › skip | Saltar intro | Skip intro |
 | Pie de página › tagline | Events & Wedding Planners en República Dominicana. | Events & Wedding Planners in the Dominican Republic. |
 | Pie de página › contactTitle | Contacto | Contact |
 | Pie de página › navTitle | Navegación | Navigation |
@@ -110,9 +109,11 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Llamado a la acción › título | ¡CONTÁCTATE CON NOSOTROS! | GET IN TOUCH WITH US! |
 | Inicio › Llamado a la acción › botón | ¡CONTÁCTANOS! | CONTACT US! |
 | Inicio › Testimonios › título | Testimonios | Testimonials |
+| Inicio › Testimonios › Daviana & Manuel › texto alternativo de la foto | Daviana y Manuel caminando entre palmas el día de su boda | Daviana and Manuel walking among palm trees on their wedding day |
 | Inicio › Testimonios › Daviana & Manuel › nombre | Daviana & Manuel | Daviana & Manuel |
 | Inicio › Testimonios › Daviana & Manuel › highlight | Todo salió tan hermoso y perfecto. | Everything turned out so beautiful and perfect. |
 | Inicio › Testimonios › Daviana & Manuel › texto | “Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes. Ojalá todas las parejas se dejan llevar por tu confianza y la de tu equipazo.” | “We were very afraid because we had so little time, and of finding someone who understood us and made the process so easy. People tell us everything turned out so beautiful and perfect, and that was thanks to you. We hope every couple lets themselves be guided by your trust and your amazing team.” |
+| Inicio › Testimonios › Glory & Andrés › texto alternativo de la foto | Glory y Andrés sentados sobre la piedra el día de su boda | Glory and Andrés sitting on the stone steps on their wedding day |
 | Inicio › Testimonios › Glory & Andrés › nombre | Glory & Andrés | Glory & Andrés |
 | Inicio › Testimonios › Glory & Andrés › highlight | Fue un sueño hecho realidad. | It was a dream come true. |
 | Inicio › Testimonios › Glory & Andrés › texto | “Fue un sueño hecho realidad, la decoración estaba preciosa, la organización en su punto, tu paciencia conmigo y el presupuesto, el trato con el dueño del local, la fiesta fue lo que yo y cualquier mujer siempre soñaría. Estamos tan felices que no podemos describirlo con palabras, todo salió perfecto y no hay nada de lo que nos podamos quejar. La mejor elección fue elegirlos a ustedes para la organización de nuestro día tan especial.” | “It was a dream come true: the decor was gorgeous, the organization was spot on, your patience with me and with the budget, the way you dealt with the venue owner… the party was everything I, and any woman, could ever dream of. We are so happy we cannot put it into words; everything went perfectly and there is nothing we could complain about. Choosing you to organize our special day was the best decision.” |
@@ -132,8 +133,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Preguntas frecuentes › ¿Puedo contratar solo uno de sus servicios? › respuesta | Respuesta pendiente de confirmar con GIC Events. | Answer pending confirmation from GIC Events. |
 | Inicio › Preguntas frecuentes › ¿Cómo se define el presupuesto de mi evento? › pregunta | ¿Cómo se define el presupuesto de mi evento? | How is the budget for my event defined? |
 | Inicio › Preguntas frecuentes › ¿Cómo se define el presupuesto de mi evento? › respuesta | Respuesta pendiente de confirmar con GIC Events. | Answer pending confirmation from GIC Events. |
-| General › home | Inicio | Home |
-| General › breadcrumb | Migas de pan | Breadcrumb |
 | General › required | obligatorio | required |
 | Botones flotantes › mensaje de WhatsApp | Escríbenos por WhatsApp | Message us on WhatsApp |
 | Botones flotantes › scrollTop | Volver arriba | Back to top |

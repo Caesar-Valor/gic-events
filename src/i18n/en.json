@@ -25,8 +25,7 @@
     "login": "Login"
   },
   "intro": {
-    "tagline": "Events & Wedding Planners · República Dominicana",
-    "skip": "Skip intro"
+    "tagline": "Events & Wedding Planners · República Dominicana"
   },
   "footer": {
     "tagline": "Events & Wedding Planners in the Dominican Republic.",
@@ -168,12 +167,14 @@
     "items": [
       {
         "id": "daviana-manuel",
+        "photoAlt": "Daviana and Manuel walking among palm trees on their wedding day",
         "name": "Daviana & Manuel",
         "highlight": "Everything turned out so beautiful and perfect.",
         "text": "“We were very afraid because we had so little time, and of finding someone who understood us and made the process so easy. People tell us everything turned out so beautiful and perfect, and that was thanks to you. We hope every couple lets themselves be guided by your trust and your amazing team.”"
       },
       {
         "id": "glory-andres",
+        "photoAlt": "Glory and Andrés sitting on the stone steps on their wedding day",
         "name": "Glory & Andrés",
         "highlight": "It was a dream come true.",
         "text": "“It was a dream come true: the decor was gorgeous, the organization was spot on, your patience with me and with the budget, the way you dealt with the venue owner… the party was everything I, and any woman, could ever dream of. We are so happy we cannot put it into words; everything went perfectly and there is nothing we could complain about. Choosing you to organize our special day was the best decision.”"
@@ -215,8 +216,6 @@
     ]
   },
   "common": {
-    "home": "Home",
-    "breadcrumb": "Breadcrumb",
     "required": "required"
   },
   "floating": {

@@ -5,6 +5,7 @@
  * - light: marfil background, chocolate text (over photos).
  * - outline: 1 px caqui border, chocolate text (light backgrounds).
  * - outline-light: 1 px marfil 70 % border, marfil text (over photos and chocolate bands).
+ * Hover / keyboard focus: a fill rises from the bottom (and leaves upwards), in the colour set by --btn-fill.
  */
 interface Props {
 	href?: string;
@@ -48,10 +49,35 @@ const classes = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 
 		letter-spacing: 0.04em;
 		text-align: center;
 		white-space: nowrap;
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
 		transition:
-			background-color 0.3s ease,
-			color 0.3s ease,
-			border-color 0.3s ease;
+			color 0.45s var(--btn-ease),
+			border-color 0.45s var(--btn-ease);
+		--btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	/* The fill: grows from the bottom on hover, shrinks towards the top on leave. */
+	.btn::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--btn-fill);
+		transform: scaleY(0);
+		transform-origin: 50% 0%;
+		transition: transform 0.45s var(--btn-ease);
+	}
+	.btn:hover::before,
+	.btn:focus-visible::before {
+		transform: scaleY(1);
+		transform-origin: 50% 100%;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.btn,
+		.btn::before {
+			transition: none;
+		}
 	}
 	.btn--sm {
 		min-height: var(--btn-h-sm);
@@ -62,9 +88,10 @@ const classes = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 
 		background: var(--chocolate);
 		border-color: var(--chocolate);
 		color: var(--marfil);
+		--btn-fill: var(--cacao);
 	}
-	.btn--solid:hover {
-		background: var(--cacao);
+	.btn--solid:hover,
+	.btn--solid:focus-visible {
 		border-color: var(--cacao);
 	}
 	.btn--light {
@@ -72,27 +99,33 @@ const classes = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 
 		border-color: var(--marfil);
 		color: var(--chocolate);
 		font-weight: 500;
+		--btn-fill: var(--champan);
 	}
-	.btn--light:hover {
-		background: var(--champan);
+	.btn--light:hover,
+	.btn--light:focus-visible {
 		border-color: var(--champan);
 	}
 	.btn--outline {
 		background: transparent;
 		border-color: var(--caqui);
 		color: var(--chocolate);
+		--btn-fill: var(--chocolate);
 	}
-	.btn--outline:hover {
+	.btn--outline:hover,
+	.btn--outline:focus-visible {
 		border-color: var(--chocolate);
+		color: var(--marfil);
 	}
 	.btn--outline-light {
 		background: transparent;
 		border-color: var(--marfil-70);
 		color: var(--marfil);
+		--btn-fill: var(--marfil);
 	}
-	.btn--outline-light:hover {
+	.btn--outline-light:hover,
+	.btn--outline-light:focus-visible {
 		border-color: var(--marfil);
-		background: rgb(247 243 238 / 0.08);
+		color: var(--chocolate);
 	}
 	.btn--block {
 		display: flex;

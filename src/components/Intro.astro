@@ -10,7 +10,7 @@
  * settles from a slight zoom. Timeline: scripts/intro.ts (GSAP).
  *
  * Shown only when IntroGate added `html.intro-on` (first visit of the session, no reduced motion, no anchor, JS on).
- * Everything is aria-hidden except the "Skip intro" button; Esc also closes it.
+ * Everything is aria-hidden. There is no visible skip button (owner request); Esc closes it.
  */
 import wordmark from '../assets/logo/gic-wordmark.svg?raw';
 import {compactPathData} from '../lib/svg';
@@ -60,7 +60,6 @@ const RIBBON =
 			<p class="intro__tagline">{t.intro.tagline}</p>
 		</div>
 	</div>
-	<button type="button" class="intro__skip" data-intro-skip>{t.intro.skip}</button>
 </div>
 
 <script>
@@ -190,30 +189,11 @@ const RIBBON =
 		color: var(--chocolate);
 		opacity: 0;
 	}
-	.intro__skip {
-		position: absolute;
-		right: 40px;
-		bottom: 40px;
-		min-height: 44px;
-		padding: 0 18px;
-		border: 1px solid var(--caqui);
-		background: var(--champan);
-		color: var(--chocolate);
-		font-size: 13px;
-		letter-spacing: 0.08em;
-	}
-	.intro__skip:hover {
-		border-color: var(--chocolate);
-	}
 	@media (max-width: 575px) {
 		.intro__frame {
 			inset: 12px;
 			width: calc(100% - 24px);
 			height: calc(100% - 24px);
-		}
-		.intro__skip {
-			right: 24px;
-			bottom: 24px;
 		}
 	}
 </style>

@@ -21,16 +21,19 @@ const links = [
 	{href: sectionHref('about', locale), label: t.nav.about},
 	{href: sectionHref('services', locale), label: t.nav.services},
 	{href: sectionHref('gallery', locale), label: t.nav.gallery},
-	{href: sectionHref('team', locale), label: t.nav.team},
+	{href: routePath('team', locale), label: t.nav.team},
 	{href: sectionHref('quote', locale), label: t.nav.contact},
 ];
+// "Equipo" opens the Our Team page (same as the footer); it is marked as the current page there.
+const here = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 ---
 
 <header class:list={['header', !overHero && 'is-solid']} data-header data-over-hero={overHero ? '' : undefined}>
 	<a href={routePath('home', locale)} class="header__logo"><Logo label={t.a11y.home} /></a>
 	<nav class="header__nav" aria-label={t.a11y.mainNav}>
 		<ul>
-			{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+			{links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
 		</ul>
 	</nav>
 	<div class="header__actions">
@@ -142,7 +145,8 @@ const links = [
 		transition: transform 0.45s var(--ease-out);
 	}
 	.header__nav a:hover::after,
-	.header__nav a:focus-visible::after {
+	.header__nav a:focus-visible::after,
+	.header__nav a[aria-current='page']::after {
 		transform: scaleX(1);
 	}
 

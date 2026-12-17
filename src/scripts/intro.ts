@@ -13,7 +13,7 @@
  *             later; the hero photo settles from scale 1.08 → 1 ([data-intro-zoom])
  * 3.9 s       hero texts ([data-intro-rise="1|2"]) rise, 0.18 s apart
  *
- * "Skip intro" and Esc close it at any time. At the end the node is removed and focus goes to <main>.
+ * Esc closes it at any time (no visible button, owner request). At the end the node is removed and focus goes to <main>.
  */
 import {gsap} from 'gsap';
 import {addRibbon} from './intro-ribbon';
@@ -48,7 +48,6 @@ export function initIntro(config = INTRO_CONFIG) {
 	const glyphs = [...intro.querySelectorAll<SVGPathElement>('.intro__glyph')];
 	const pen = intro.querySelector<HTMLElement>('.intro__pen');
 	const tagline = intro.querySelector<HTMLElement>('.intro__tagline');
-	const skip = intro.querySelector<HTMLButtonElement>('[data-intro-skip]');
 	const rise = [...document.querySelectorAll<HTMLElement>('[data-intro-rise]')].sort(
 		(a, b) => Number(a.dataset.introRise) - Number(b.dataset.introRise),
 	);
@@ -110,7 +109,6 @@ export function initIntro(config = INTRO_CONFIG) {
 	tl.add(() => leave(), exit.start);
 	if (content) tl.to(content, {y: -exit.contentLift, opacity: 0, duration: exit.contentDuration, ease: 'power2.in'}, exit.start);
 	if (frame) tl.to(frame, {opacity: 0, duration: exit.contentDuration, ease: 'power1.in'}, exit.start);
-	if (skip) tl.to(skip, {opacity: 0, duration: exit.contentDuration * 0.6, ease: 'power1.in'}, exit.start);
 	const curtainAt = exit.start + exit.contentDuration * 0.5;
 	if (front) tl.to(front, {clipPath: 'inset(0% 0% 100% 0%)', duration: exit.curtain, ease: exit.curtainEase}, curtainAt);
 	if (back) tl.to(back, {clipPath: 'inset(0% 0% 100% 0%)', duration: exit.curtain, ease: exit.curtainEase}, curtainAt + exit.backDelay);
@@ -160,6 +158,5 @@ export function initIntro(config = INTRO_CONFIG) {
 	function onKey(e: KeyboardEvent) {
 		if (e.key === 'Escape') skipIntro();
 	}
-	skip?.addEventListener('click', skipIntro);
 	document.addEventListener('keydown', onKey);
 }

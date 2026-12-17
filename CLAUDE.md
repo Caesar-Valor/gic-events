@@ -83,6 +83,9 @@ Cormorant Garamond was tried and dropped: its acute accents render off-center (�
 - Square corners everywhere; the only round element is the floating WhatsApp button.
 - `Button.astro`: min height 48 px (`size="sm"` = 44 px, header), padding 22–28 px, Inter 14 px.
   Variants `solid` (chocolate), `light` (marfil, over photos), `outline` (caqui border), `outline-light` (marfil 70 % border).
+  Hover / keyboard focus: a fill rises from the bottom and leaves upwards (`::before`, colour `--btn-fill`: cacao on solid,
+  champán on light, chocolate on outline with marfil text, marfil on outline-light with chocolate text). The quote form's
+  `.btn-like` result buttons copy it.
 - Service-style lists: no bullets, items separated by 1 px caqui lines (`.line-list`). Plain line: `.rule`.
 - Links (`.link`, footer, quote contact): thin caqui underline at rest, chocolate 2 px on hover/focus.
 - Gallery (`Gallery.astro`): endless strip that bleeds off the right edge and drifts slowly (28 px/s; slides cloned once,
@@ -98,6 +101,12 @@ Cormorant Garamond was tried and dropped: its acute accents render off-center (�
 - Header: fixed; transparent over the home hero (`BaseLayout headerOverHero`), solid after 80 px (marfil, dark logo,
   caqui bottom line, 300 ms). Solid from the start on other pages. Below 860 px: logo + "Menú" → `MobileMenu.astro`
   (full-screen chocolate `<dialog>`, links in Outfit 300 34 px). Login → `/admin` only in that panel and the footer.
+- Testimonials: each couple's wedding photo (4:5, same files as the gallery, as on the current site; map `PHOTOS` in
+  `Testimonials.astro`) with a marfil panel overlapping its lower edge; the second column sits 120 px lower (desktop).
+- Nav "Equipo" (header, mobile menu, footer) opens the Our Team page (marked `aria-current` there); the other nav items are
+  home sections. Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
+  title band.
+- Intro has no visible skip button (owner request); Esc closes it.
 - Footer on champán; floating WhatsApp (56 px chocolate circle, line icon, the only shadow) and square back-to-top above it.
 
 **Spacing**: container 1180 px with 5 % side padding (`.container`); sections 144 px vertical padding (96 px on mobile, `.section`).
@@ -135,6 +144,10 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - Astro scopes component styles. A class passed to a child component is styled from the parent with `:global(.x)`,
   and when the child already sets the same property, raise specificity (`.parent :global(.x)`).
 - Home hero: one photo (`hero-velas.jpg`, a 2500 px crop of the client original with the proposal framing), no slider.
+  On trial: `HERO_LAYOUT` in `src/config.ts` = `'split'` (HeroSplit.astro: the whole vertical original `hero-velas-vertical.jpg`
+  beside the GIC wordmark on champán, like og-image.jpg; never enlarged, it drifts slowly along the table; solid header;
+  every 9 s a quick caqui → marfil light sweeps diagonally across the letters, masked by `gic-wordmark.svg?url`, paused off screen)
+  or `'full'` (Hero.astro, header over the photo).
 - ScrollTrigger scrolls the page to the top while it measures, which cancels the browser jump to a URL anchor;
   `restoreHashTarget()` in `animations.ts` scrolls back to the section after `ScrollTrigger.refresh()`.
 - `[data-counter]` is reserved for the count-up numbers in `animations.ts`: never reuse that attribute for other elements.

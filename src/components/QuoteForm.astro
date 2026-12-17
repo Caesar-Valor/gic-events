@@ -617,8 +617,11 @@ const stepTitles = [q.step1, q.step2, q.step3];
 	.quote-form__result p {
 		font-size: 16px;
 	}
-	/* Result actions are a link + a button styled like Button.astro (solid / outline). */
+	/* Result actions are a link + a button styled like Button.astro (solid / outline), same rising fill on hover. */
 	.btn-like {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
 		display: inline-flex;
 		align-items: center;
 		min-height: var(--btn-h);
@@ -627,21 +630,45 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		font-size: var(--fs-btn);
 		letter-spacing: 0.04em;
 		transition:
-			background-color 0.3s ease,
-			border-color 0.3s ease;
+			color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.btn-like::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--btn-fill);
+		transform: scaleY(0);
+		transform-origin: 50% 0%;
+		transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.btn-like:hover::before,
+	.btn-like:focus-visible::before {
+		transform: scaleY(1);
+		transform-origin: 50% 100%;
 	}
 	.btn-like--solid {
 		background: var(--chocolate);
 		color: var(--marfil);
+		--btn-fill: var(--cacao);
 	}
 	.btn-like--solid:hover {
-		background: var(--cacao);
 		border-color: var(--cacao);
 	}
 	.btn-like--outline {
 		border-color: var(--cacao);
+		--btn-fill: var(--chocolate);
 	}
-	.btn-like--outline:hover {
+	.btn-like--outline:hover,
+	.btn-like--outline:focus-visible {
 		border-color: var(--chocolate);
+		color: var(--marfil);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.btn-like,
+		.btn-like::before {
+			transition: none;
+		}
 	}
 </style>
