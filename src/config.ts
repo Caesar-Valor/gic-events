@@ -8,10 +8,6 @@ export const BUSINESS = {
 	facebookUrl: '',
 } as const;
 
-/** Feature flags. */
-export const FLAGS = {
-	ENABLE_CUSTOM_CURSOR: false,
-} as const;
 
 /**
  * Promo video shown in the lightbox: a YouTube link (watch, youtu.be, shorts or embed) or an MP4 URL.

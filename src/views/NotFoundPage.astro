@@ -1,0 +1,54 @@
+---
+/** 404 page, shared by /404 (es) and /en/404 (en). Cloudflare Pages serves the closest 404.html to the missing URL. */
+import Button from '../components/Button.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {routePath, sectionHref, useTranslations, type Locale} from '../i18n/utils';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BaseLayout title={t.notFound.metaTitle} noindex>
+	<section class="section not-found">
+		<div class="container not-found__inner">
+			<p class="not-found__code" aria-hidden="true">404</p>
+			<h1 class="t-section">{t.notFound.title}</h1>
+			<p class="not-found__text">{t.notFound.text}</p>
+			<div class="not-found__actions">
+				<Button href={routePath('home', locale)}>{t.notFound.home}</Button>
+				<Button href={sectionHref('quote', locale)} variant="outline">{t.notFound.quote}</Button>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.not-found__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 24px;
+		min-height: 50vh;
+		justify-content: center;
+	}
+	.not-found__code {
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: clamp(5rem, 14vw, 11rem);
+		line-height: 0.9;
+		color: var(--chocolate);
+	}
+	.not-found__text {
+		max-width: 520px;
+		font-size: 17px;
+	}
+	.not-found__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 16px;
+	}
+</style>

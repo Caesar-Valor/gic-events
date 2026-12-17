@@ -1,115 +1,72 @@
 /*
- * Design tokens. Values measured from the current site (theme "web") and from the brand
- * manual's digital swatches (theme "marca"). Components only use the semantic tokens
- * (--color-*, --font-*), so a theme switch is just a different block below.
+ * Design tokens — the single source of every color, font and spacing value.
+ *
+ * Palette: the colors of the team's clothing (approved by the client over the brand manual).
+ * To go back to the brand manual, change only the five values below:
+ *   --chocolate #54483B · --cacao #837568 · --caqui #C4B7A7 · --champan #E2DFD8 · --marfil #F2F2F2
+ * (reference: docs/rediseno/referencia/inicio.dc.html).
+ *
+ * Measured contrast (WCAG): chocolate/marfil 9.5 · chocolate/champán 8.3 · cacao/marfil 4.9 (AA)
+ * · cacao/champán 4.3 (NOT AA for text: no cacao text on champán) · caqui/marfil 2.1 (lines only).
  */
 
 :root {
-	/* Raw palette — current website */
-	--gold: #c7ab84;
-	--heading: #666861;
-	--text: #84847c;
-	--black: #000000;
-	--black-soft: #161616;
-	--white: #ffffff;
-	--blush: #fff4ef;
-	--blush-70: rgb(255 244 239 / 0.7);
-	--blush-2: #fff7f4;
-	--card: #f4f2f0;
-	--terracotta: #c78665;
-	--terracotta-10: rgb(199 134 101 / 0.1);
+	/* ---------- Palette ---------- */
+	--chocolate: #583827; /* main text, solid buttons, dark bands (team, intro, mobile menu) */
+	--cacao: #89614a; /* form field borders, link hover on light backgrounds */
+	--caqui: #c2a68a; /* 1 px lines, chip and outline-button borders */
+	--champan: #f0e4d5; /* light bands (services, quote, footer); light text on chocolate */
+	--marfil: #f7f3ee; /* page background, cards on champán, text on photos and chocolate */
+	--marfil-70: rgb(247 243 238 / 0.7); /* outline buttons over photos */
 
-	/* Raw palette — brand manual (Swatches Digital.svg) */
-	--brand-brown: #54483b;
-	--brand-taupe: #837568;
-	--brand-sand: #c4b7a7;
-	--brand-stone: #e2dfd8;
-	--brand-white: #f2f2f2;
-	--brand-logo-light: #cdc9c3;
+	/* Official logo colors — not recolored without the client's approval (PENDIENTES.md). */
+	--logo-light: #cdc9c3;
+	--logo-dark: #54483b;
+	/* Intro ribbon only (owner request, on trial): a dusty satin blue, outside the five-tone palette. */
+	--ribbon: #8fa3b8;
+	--ribbon-sheen: #c6d2de;
 
-	/* Layout (measured) */
-	--container: 1344px;
-	--gutter: 12px;
-	--section-space: 120px;
-	--topbar-height: 45px;
-	--header-height: 113px;
-	--header-pad-x: 68px;
+	/* ---------- Type ---------- */
+	--font-display: 'EB Garamond', Garamond, 'Times New Roman', serif; /* large titles, echoes the GIC logo */
+	--font-heading: 'Outfit', system-ui, sans-serif; /* small UI headings */
+	--font-body: 'Inter', system-ui, sans-serif;
 
-	/* Type scale (measured at 1440 px) */
+	/* Display sizes are larger than with Outfit: Garamond has a smaller x-height. */
+	--fs-hero: clamp(3.25rem, 7.6vw, 7.25rem); /* H1, Garamond 400, lh .95 */
+	--fs-h2: clamp(2.5rem, 4.3vw, 4rem); /* section H2, Garamond 400, lh 1 */
+	--fs-statement: clamp(1.75rem, 2.9vw, 2.625rem); /* about phrase, Garamond 400, lh 1.2 */
+	--fs-h3: clamp(1.875rem, 2.8vw, 2.5rem); /* service titles, Garamond 400 */
+	--fs-quote: clamp(1.625rem, 2.4vw, 2.125rem); /* testimonial highlight, Garamond italic */
 	--fs-body: 16px;
-	--lh-body: 26px;
-	--fs-h1-hero: 45px;
-	--fs-h2: 60px;
-	--lh-h2: 68px;
-	--fs-h4: 30px;
-	--fs-widget-title: 24px;
-	--fs-menu: 12px;
-	--ls-menu: 3.6px;
-	--fs-btn: 13px;
-	--fs-subtitle: 14px;
-	--ls-subtitle: 1.4px;
+	--fs-body-sm: 15px;
+	--lh-body: 1.6;
+	--fs-label: 12px; /* nav + small labels: uppercase, .2em */
+	--ls-label: 0.2em;
+	--fs-btn: 14px;
 
-	--shadow-header: 0 10px 30px rgb(0 0 0 / 0.06);
+	/* ---------- Layout ---------- */
+	--container: 1180px;
+	--pad-x: 5%;
+	--section-y: 144px;
+	--header-h: 94px; /* transparent header: 38 px logo + 28 px padding */
+	--header-h-solid: 76px;
+	--btn-h: 48px;
+	--btn-h-sm: 44px;
+
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--dur-header: 300ms;
+
 	--z-header: 50;
-	--z-overlay: 90;
 	--z-float: 80;
+	--z-overlay: 90;
+	--z-intro: 100;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 859px) {
 	:root {
-		--section-space: 80px;
-		--header-pad-x: 0px;
-		--fs-h2: 34px;
-		--lh-h2: 40.8px;
-		--fs-btn: 14px;
+		--section-y: 96px;
+		--header-h: 76px;
+		--header-h-solid: 68px;
 	}
 }
 
-/* ---------- Theme: web (default, replica of the current site) ---------- */
-:root,
-[data-theme='web'] {
-	--font-heading: 'EB Garamond Variable', 'EB Garamond', Georgia, serif;
-	--font-body: 'Prompt', system-ui, sans-serif;
-	--font-script: 'Playwrite MX', cursive;
-
-	--color-bg: var(--white);
-	--color-bg-soft: var(--blush);
-	--color-bg-soft-70: var(--blush-70);
-	--color-bg-alt: var(--blush-2);
-	--color-bg-topbar: var(--terracotta-10);
-	--color-card: var(--card);
-	--color-heading: var(--heading);
-	--color-text: var(--text);
-	--color-strong: var(--black);
-	--color-accent: var(--gold);
-	--color-accent-contrast: var(--white);
-	--color-dark-box: rgb(22 22 22 / 0.72);
-	--color-ornament: #f1d9cd;
-	--color-ornament-2: var(--gold);
-	--color-logo: var(--brand-brown);
-	--color-highlight: var(--terracotta);
-}
-
-/* ---------- Theme: marca (brand manual) ---------- */
-[data-theme='marca'] {
-	--font-heading: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
-	--font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
-
-	--color-bg: var(--white);
-	--color-bg-soft: var(--brand-white);
-	--color-bg-soft-70: rgb(242 242 242 / 0.7);
-	--color-bg-alt: var(--brand-stone);
-	--color-bg-topbar: var(--brand-stone);
-	--color-card: var(--brand-stone);
-	--color-heading: var(--brand-brown);
-	--color-text: var(--brand-taupe);
-	--color-strong: var(--brand-brown);
-	--color-accent: var(--brand-brown);
-	--color-accent-contrast: var(--brand-white);
-	--color-dark-box: rgb(84 72 59 / 0.78);
-	--color-ornament: var(--brand-sand);
-	--color-ornament-2: var(--brand-taupe);
-	--color-logo: var(--brand-brown);
-	--color-highlight: var(--brand-brown);
-}

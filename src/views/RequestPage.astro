@@ -1,13 +1,11 @@
 ---
 /**
- * Contact / request page, shared by /nueva-solicitud (es) and /en/request (en). Keeps the current two-column design,
- * restyled with the site's fonts and palette. Minimal chrome like the current page.
+ * Contact / request page, shared by /nueva-solicitud (es) and /en/request (en): the same 3-step quote block
+ * as the home, with its title as the page h1.
  */
-import LanguageSwitcher from '../components/LanguageSwitcher.astro';
-import Logo from '../components/Logo.astro';
-import RequestForm from '../components/RequestForm.astro';
+import QuoteSection from '../components/QuoteSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {routePath, useTranslations, type Locale} from '../i18n/utils';
+import {useTranslations, type Locale} from '../i18n/utils';
 
 interface Props {
 	locale: Locale;
@@ -16,99 +14,6 @@ const {locale} = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<BaseLayout title={t.request.metaTitle} description={t.request.metaDescription} scriptFont chrome="minimal">
-	<div class="request">
-		<LanguageSwitcher locale={locale} class="request__lang" />
-		<div class="container request__grid">
-			<div class="request__intro">
-				<a href={routePath('home', locale)} class="request__logo"><Logo label={t.request.homeLink} /></a>
-				<h1 class="request__title">
-					{t.request.heading.map((line, i) => <>{i > 0 && ' '}<span>{line}</span></>)}
-				</h1>
-				<p class="request__phrase">{t.request.phrase}</p>
-				<p class="request__dots" aria-hidden="true">· · ·</p>
-			</div>
-			<RequestForm locale={locale} />
-		</div>
-	</div>
+<BaseLayout title={t.request.metaTitle} description={t.request.metaDescription} whatsapp="request">
+	<QuoteSection locale={locale} as="page" />
 </BaseLayout>
-
-<style>
-	.request {
-		position: relative;
-		padding-block: 140px 90px;
-		background: var(--color-bg-soft);
-	}
-	.request :global(.request__lang) {
-		position: absolute;
-		top: 30px;
-		right: 40px;
-	}
-	.request__grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 40px;
-		align-items: center;
-		max-width: 1300px;
-	}
-	.request__intro {
-		text-align: center;
-	}
-	.request__logo {
-		display: inline-block;
-		width: 240px;
-		margin-bottom: 70px;
-	}
-	.request__title {
-		font-size: 46px;
-		line-height: 1.15;
-		color: var(--color-accent);
-	}
-	:global([data-theme='marca']) .request__title {
-		color: var(--color-heading);
-	}
-	.request__title span {
-		display: block;
-	}
-	.request__phrase {
-		margin: 18px auto 0;
-		max-width: 680px;
-		font-family: var(--font-script);
-		font-size: 28px;
-		line-height: 1.5;
-		color: var(--color-text);
-	}
-	.request__dots {
-		margin-top: 18px;
-		color: var(--color-accent);
-		letter-spacing: 6px;
-	}
-	@media (max-width: 991px) {
-		.request {
-			padding-block: 70px 60px;
-		}
-		.request :global(.request__lang) {
-			top: 20px;
-			right: 20px;
-		}
-		.request :global(.request__lang) {
-		position: absolute;
-		top: 30px;
-		right: 40px;
-	}
-	.request__grid {
-			grid-template-columns: 1fr;
-			gap: 50px;
-		}
-		.request__logo {
-			width: 220px;
-			margin-bottom: 40px;
-		}
-		.request__title {
-			font-size: 36px;
-		}
-		.request__phrase {
-			font-size: 24px;
-		}
-	}
-</style>

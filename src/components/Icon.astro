@@ -1,6 +1,6 @@
 ---
 /** Small inline icons (own drawings, 24×24 grid, stroke or fill = currentColor). */
-export type IconName = 'clock' | 'mail' | 'instagram' | 'whatsapp' | 'arrow-up' | 'close' | 'play' | 'check' | 'chevron-left' | 'chevron-right';
+export type IconName = 'clock' | 'mail' | 'instagram' | 'whatsapp' | 'arrow-up' | 'close' | 'play' | 'pause' | 'check' | 'chevron-left' | 'chevron-right';
 interface Props {
 	name: IconName;
 	size?: number;
@@ -37,5 +37,6 @@ const {name, size = 16, class: className} = Astro.props;
 	{name === 'check' && <path d="m5 12.5 4.5 4.5L19 7.5" />}
 	{name === 'chevron-left' && <path d="m15 5-7 7 7 7" />}
 	{name === 'chevron-right' && <path d="m9 5 7 7-7 7" />}
+	{name === 'pause' && <path d="M8.5 5.5v13M15.5 5.5v13" />}
 	{name === 'play' && <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" stroke="none" />}
 </svg>

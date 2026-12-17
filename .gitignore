@@ -12,6 +12,7 @@ dist/
 
 # heavy references and originals (never in the repo)
 docs/referencia/
+docs/rediseno/
 originales/
 *.mp4
 *.mov

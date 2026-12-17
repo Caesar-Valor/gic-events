@@ -43,6 +43,9 @@ export type RouteKey = keyof typeof ROUTES;
 export const SECTIONS = {
 	about: {es: 'nosotros', en: 'about'},
 	services: {es: 'servicios', en: 'services'},
+	gallery: {es: 'galeria', en: 'gallery'},
+	team: {es: 'equipo', en: 'team'},
+	quote: {es: 'cotizar', en: 'quote'},
 } as const satisfies Record<string, Record<Locale, string>>;
 export type SectionKey = keyof typeof SECTIONS;
 

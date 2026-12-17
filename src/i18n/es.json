@@ -6,66 +6,75 @@
   },
   "a11y": {
     "skipToContent": "Saltar al contenido",
-    "openMenu": "Abrir menú",
-    "closeMenu": "Cerrar menú",
     "mainNav": "Navegación principal",
-    "quickNav": "Acceso rápido",
     "languageSwitcher": "Cambiar idioma",
     "home": "GIC Events, ir al inicio",
     "instagram": "Instagram de GIC Events",
-    "email": "Escribir a GIC Events por correo"
-  },
-  "topbar": {
-    "schedule": "Horario: 8:00 a.m. - 5:00 p.m.",
-    "visit": "Visítanos:"
+    "email": "Escribir a GIC Events por correo",
+    "mobileNav": "Menú móvil"
   },
   "nav": {
-    "about": "NOSOTROS",
-    "team": "NUESTRO EQUIPO",
-    "services": "SERVICIOS",
-    "contact": "CONTACTO",
-    "cta": "¡CONTÁCTANOS!",
-    "menu": "MENU",
-    "quickAccess": "Acceso rápido",
+    "about": "Nosotros",
+    "services": "Servicios",
+    "gallery": "Galería",
+    "team": "Equipo",
+    "contact": "Contacto",
+    "cta": "Cotizar evento",
+    "menu": "Menú",
+    "close": "Cerrar",
     "login": "Login"
   },
+  "intro": {
+    "tagline": "Events & Wedding Planners · República Dominicana",
+    "skip": "Saltar intro"
+  },
   "footer": {
-    "contactTitle": "Información de Contacto",
-    "whatsappLabel": "WhatsApp:",
-    "emailLabel": "E-mail:",
-    "addressLabel": "Dirección:",
+    "tagline": "Events & Wedding Planners en República Dominicana.",
+    "contactTitle": "Contacto",
+    "navTitle": "Navegación",
+    "followTitle": "Síguenos",
     "address": "República Dominicana",
-    "infoTitle": "Información",
-    "linkTeam": "Nuestro Equipo",
-    "linkContact": "Contacto",
-    "linkAbout": "Nosotros",
-    "linkServices": "Servicios",
-    "ctaTitle": "¡CONTÁCTANOS!",
-    "cta": "¡CONTÁCTANOS!",
-    "copyright": "Copyright © 2024 - {year} GIC Events. All Rights Reserved."
+    "instagram": "Instagram @gic.events",
+    "copyright": "© {year} GIC Events & Weddings. Todos los derechos reservados."
   },
   "about": {
-    "subtitle": "NOSOTROS",
-    "title": "CREANDO MOMENTOS MEMORABLES",
     "text": "Creamos tu evento soñado, proporcionándote soluciones para ir más allá de tus necesidades y expectativas.",
-    "button": "¡Contáctanos y conócenos!"
+    "more": "Conócenos",
+    "valuesLabel": "Nuestros valores",
+    "values": [
+      {
+        "title": "Disciplina",
+        "text": "Cronogramas, ensayos y logística resueltos antes del gran día."
+      },
+      {
+        "title": "Detalle",
+        "text": "Cada proveedor, cada mesa y cada flor, revisados por nuestro equipo."
+      },
+      {
+        "title": "Elegancia",
+        "text": "Diseños sobrios y atemporales que se sienten tuyos."
+      }
+    ],
+    "countersLabel": "Nuestros eventos",
+    "photoAlt": "El equipo de GIC Events con sus uniformes"
   },
   "hero": {
-    "brand": "GIC EVENTS",
-    "line1": "Events & Wedding",
-    "line2": "Planners",
-    "place": "Dominican Republic",
-    "button": "¡CONTÁCTANOS!",
-    "photoAlt": "Mesa de boda decorada con velas y flores blancas"
+    "title": "Creando momentos memorables",
+    "subtitle": "Planificación de bodas y eventos sociales y corporativos en República Dominicana.",
+    "quote": "Cotizar mi evento",
+    "work": "Ver nuestro trabajo",
+    "photoAlt": "Mesa de boda con candelabros, velas encendidas y flores blancas"
   },
   "services": {
-    "subtitle": "FIND YOUR SPOT",
-    "title": "CONOCE NUESTROS SERVICIOS",
+    "title": "Nuestros servicios",
+    "lead": "Del primer boceto al último invitado: diseñamos, coordinamos y servimos cada parte de tu evento.",
+    "cta": "Cotizar este servicio",
+    "ctaLabel": "Cotizar el servicio {service}",
     "items": [
       {
         "id": "decoracion",
-        "title": "Diseño y Decoración",
-        "alt": "Arco floral en una boda al aire libre",
+        "title": "Diseño y decoración",
+        "alt": "Ceremonia en un jardín bajo un arco de follaje",
         "points": [
           "Entrada y salida de proveedores.",
           "Diseño, planeación y ejecución.",
@@ -76,7 +85,7 @@
       {
         "id": "logistica",
         "title": "Logística",
-        "alt": "Montaje de un evento con mesas decoradas",
+        "alt": "Rincón lounge con sillones verdes, mesa blanca y flores",
         "points": [
           "Dirección y producción de diseños impresos.",
           "Coordinación de proveedores.",
@@ -88,8 +97,8 @@
       },
       {
         "id": "catering",
-        "title": "Catering & Coctelería",
-        "alt": "Detalle de una mesa de postres",
+        "title": "Catering y coctelería",
+        "alt": "Montaje de mesa con candelabros, velas y orquídeas blancas",
         "points": [
           "Servicios de postres.",
           "Servicios de camarería y bar.",
@@ -100,39 +109,33 @@
     ]
   },
   "video": {
-    "subtitle": "ENJOY YOUR MOMENTS",
     "title": "CONVERTIMOS TUS SUEÑOS EN REALIDAD",
     "play": "Reproducir el video de GIC Events",
-    "close": "Cerrar el video",
-    "previewAlt": "Novios junto al pastel en una recepción decorada con flores"
+    "close": "Cerrar el video"
   },
   "counters": {
     "items": [
       {
         "value": 25,
-        "label": "Bodas por año"
+        "label": "bodas por año"
       },
       {
         "value": 28,
-        "label": "Bautizos"
+        "label": "bautizos"
       },
       {
         "value": 150,
-        "label": "Baby Shower"
+        "label": "baby showers"
       },
       {
         "value": 100,
-        "label": "Cumpleaños"
+        "label": "cumpleaños"
       }
     ],
     "prefix": "+"
   },
-  "marquee": {
-    "text": "GIC EVENTS & WEDDINGS"
-  },
   "gallery": {
-    "subtitle": "THERE IS SOMETHING FOR EVERYONE",
-    "title": "¡MOMENTOS INOLVIDABLES!",
+    "title": "Momentos inolvidables",
     "filtersLabel": "Filtrar la galería por tipo de evento",
     "filters": {
       "todas": "Todas",
@@ -147,7 +150,13 @@
     "prev": "Anterior",
     "next": "Siguiente",
     "close": "Cerrar",
-    "counter": "{current} de {total}"
+    "counter": "{current} de {total}",
+    "video": "Ver video",
+    "carouselLabel": "Fotos de nuestros eventos",
+    "prevSlide": "Foto anterior",
+    "nextSlide": "Foto siguiente",
+    "pause": "Pausar el carrusel",
+    "resume": "Reanudar el carrusel"
   },
   "cta": {
     "subtitle": "LET US KNOW IF YOU COMING",
@@ -155,23 +164,28 @@
     "button": "¡CONTÁCTANOS!"
   },
   "testimonials": {
-    "subtitle": "FEEDBACKS",
     "title": "Testimonios",
     "items": [
       {
         "id": "daviana-manuel",
         "name": "Daviana & Manuel",
-        "text": "“Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes.Ojalá todas las parejas se dejan llevar por tu confianza y la de tu equipazo.”"
+        "highlight": "Todo salió tan hermoso y perfecto.",
+        "text": "“Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes. Ojalá todas las parejas se dejan llevar por tu confianza y la de tu equipazo.”"
       },
       {
         "id": "glory-andres",
         "name": "Glory & Andrés",
+        "highlight": "Fue un sueño hecho realidad.",
         "text": "“Fue un sueño hecho realidad, la decoración estaba preciosa, la organización en su punto, tu paciencia conmigo y el presupuesto, el trato con el dueño del local, la fiesta fue lo que yo y cualquier mujer siempre soñaría. Estamos tan felices que no podemos describirlo con palabras, todo salió perfecto y no hay nada de lo que nos podamos quejar. La mejor elección fue elegirlos a ustedes para la organización de nuestro día tan especial.”"
       }
     ],
-    "photoAlt": "Foto de {name}",
     "prev": "Testimonio anterior",
     "next": "Testimonio siguiente"
+  },
+  "teamBand": {
+    "title": "Un equipo que cuida cada detalle",
+    "button": "Conoce al equipo",
+    "photoAlt": "El equipo de GIC Events junto a una piscina"
   },
   "faq": {
     "subtitle": "FAQ",
@@ -207,7 +221,12 @@
   },
   "floating": {
     "whatsapp": "Escríbenos por WhatsApp",
-    "scrollTop": "Volver arriba"
+    "scrollTop": "Volver arriba",
+    "messages": {
+      "home": "Hola, GIC Events. Vi su página web y quiero información para mi evento.",
+      "team": "Hola, GIC Events. Conocí a su equipo en la página web y quiero información para mi evento.",
+      "request": "Hola, GIC Events. Prefiero contarles de mi evento por aquí."
+    }
   },
   "team": {
     "metaTitle": "Nuestro Equipo",
@@ -235,15 +254,33 @@
       }
     ]
   },
+  "quote": {
+    "title": "Cotiza tu evento",
+    "lead": "Cuéntanos qué celebras y te enviaremos una propuesta a tu medida. Son tres pasos.",
+    "contactLabel": "Datos de contacto",
+    "whatsapp": "WhatsApp",
+    "email": "Correo",
+    "hours": "Horario",
+    "hoursValue": "8:00 a.m. – 5:00 p.m.",
+    "steps": [
+      "Evento",
+      "Fecha",
+      "Contacto"
+    ],
+    "stepOf": "Paso {current} de {total}",
+    "sent": "Solicitud enviada",
+    "step1": "¿Qué celebras?",
+    "step2": "¿Cuándo y dónde?",
+    "step3": "¿Cómo te contactamos?",
+    "chooseEvent": "Elige un tipo de evento para continuar.",
+    "next": "Continuar",
+    "back": "Atrás",
+    "restart": "Nueva solicitud",
+    "serviceNote": "Me interesa el servicio de {service}."
+  },
   "request": {
     "metaTitle": "Contacto",
     "metaDescription": "Cuéntanos sobre tu boda o evento en República Dominicana y te contactaremos con una propuesta.",
-    "homeLink": "Ir al inicio de GIC Events",
-    "heading": [
-      "¿Te interesa uno de",
-      "nuestros servicios?",
-      "¡Contáctanos!"
-    ],
     "phrase": "¡Cuidar cada detalle es, sin duda, la clave para hacer de tus días especiales experiencias inolvidables!",
     "requiredNote": "Los datos obligatorios están indicados con este símbolo:",
     "formLabel": "Formulario de solicitud",
@@ -356,5 +393,11 @@
       }
     }
   },
-  "copyrightShort": "Copyright © {year} GIC Events. Todos los derechos reservados."
+  "notFound": {
+    "metaTitle": "Página no encontrada",
+    "title": "Esta página no existe",
+    "text": "Puede que el enlace esté mal escrito o que la página haya cambiado de dirección.",
+    "home": "Ir al inicio",
+    "quote": "Cotizar evento"
+  }
 }

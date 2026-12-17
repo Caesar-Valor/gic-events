@@ -1,15 +1,22 @@
 ---
-/** Square-cornered button/link. `solid` = accent background, `outline` = accent border (hero). */
+/**
+ * Square-cornered button or link (Inter 14 px, min height 48 px; `size="sm"` = 44 px for the header).
+ * - solid: chocolate background, marfil text.
+ * - light: marfil background, chocolate text (over photos).
+ * - outline: 1 px caqui border, chocolate text (light backgrounds).
+ * - outline-light: 1 px marfil 70 % border, marfil text (over photos and chocolate bands).
+ */
 interface Props {
 	href?: string;
-	variant?: 'solid' | 'outline' | 'light';
+	variant?: 'solid' | 'light' | 'outline' | 'outline-light';
+	size?: 'md' | 'sm';
 	block?: boolean;
 	type?: 'button' | 'submit';
 	class?: string;
 	[key: string]: unknown;
 }
-const {href, variant = 'solid', block = false, type = 'button', class: className, ...rest} = Astro.props;
-const classes = ['btn', `btn--${variant}`, block && 'btn--block', className];
+const {href, variant = 'solid', size = 'md', block = false, type = 'button', class: className, ...rest} = Astro.props;
+const classes = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 'btn--block', className];
 ---
 
 {
@@ -30,52 +37,71 @@ const classes = ['btn', `btn--${variant}`, block && 'btn--block', className];
 		align-items: center;
 		justify-content: center;
 		gap: 0.5em;
-		padding: 18.5px 31px;
-		border: 1px solid var(--color-accent);
+		min-height: var(--btn-h);
+		padding: 0 28px;
+		border: 1px solid transparent;
 		border-radius: 0;
 		font-family: var(--font-body);
 		font-size: var(--fs-btn);
-		font-weight: 600;
-		line-height: 1;
+		font-weight: 400;
+		line-height: 1.2;
+		letter-spacing: 0.04em;
 		text-align: center;
 		white-space: nowrap;
 		transition:
-			background-color 0.35s ease,
-			color 0.35s ease,
-			border-color 0.35s ease;
+			background-color 0.3s ease,
+			color 0.3s ease,
+			border-color 0.3s ease;
+	}
+	.btn--sm {
+		min-height: var(--btn-h-sm);
+		padding: 0 20px;
+		font-size: 13px;
 	}
 	.btn--solid {
-		background: var(--color-accent);
-		color: var(--color-accent-contrast);
+		background: var(--chocolate);
+		border-color: var(--chocolate);
+		color: var(--marfil);
 	}
 	.btn--solid:hover {
-		background: var(--color-heading);
-		border-color: var(--color-heading);
+		background: var(--cacao);
+		border-color: var(--cacao);
+	}
+	.btn--light {
+		background: var(--marfil);
+		border-color: var(--marfil);
+		color: var(--chocolate);
+		font-weight: 500;
+	}
+	.btn--light:hover {
+		background: var(--champan);
+		border-color: var(--champan);
 	}
 	.btn--outline {
 		background: transparent;
-		color: var(--color-accent);
+		border-color: var(--caqui);
+		color: var(--chocolate);
 	}
 	.btn--outline:hover {
-		background: var(--color-accent);
-		color: var(--color-accent-contrast);
+		border-color: var(--chocolate);
 	}
-	.btn--light {
-		background: var(--color-accent);
-		color: var(--color-accent-contrast);
+	.btn--outline-light {
+		background: transparent;
+		border-color: var(--marfil-70);
+		color: var(--marfil);
 	}
-	.btn--light:hover {
-		background: var(--white);
-		border-color: var(--white);
-		color: var(--color-accent);
+	.btn--outline-light:hover {
+		border-color: var(--marfil);
+		background: rgb(247 243 238 / 0.08);
 	}
 	.btn--block {
 		display: flex;
 		width: 100%;
 	}
-	@media (max-width: 991px) {
+	@media (max-width: 575px) {
 		.btn {
-			padding: 17px 25px;
+			padding: 0 22px;
+			white-space: normal;
 		}
 	}
 </style>

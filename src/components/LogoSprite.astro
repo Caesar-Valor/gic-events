@@ -1,0 +1,24 @@
+---
+/**
+ * The wordmark defined once per page as an SVG <symbol>; Logo.astro draws it with <use> (header, mobile menu, footer),
+ * so its ~29 KB of path data is not repeated in the HTML.
+ */
+import wordmark from '../assets/logo/gic-wordmark.svg?raw';
+import {compactSvg} from '../lib/svg';
+
+const viewBox = wordmark.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 4500 1575';
+const inner = compactSvg(wordmark).replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+---
+
+<svg class="logo-sprite" aria-hidden="true" focusable="false">
+	<symbol id="gic-wordmark" viewBox={viewBox} fill="currentColor" set:html={inner} />
+</svg>
+
+<style>
+	.logo-sprite {
+		position: absolute;
+		width: 0;
+		height: 0;
+		overflow: hidden;
+	}
+</style>

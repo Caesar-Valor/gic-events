@@ -1,232 +1,139 @@
 ---
+/**
+ * Footer on a champán band: dark logo + short phrase, Contact / Navigation / Follow us columns,
+ * a caqui line and the copyright (current year). Login → /admin sits next to it, small and discreet.
+ */
 import {BUSINESS} from '../config';
-import {fill, routePath, sectionHref, useTranslations, type Locale} from '../i18n/utils';
-import Button from './Button.astro';
-import Icon from './Icon.astro';
+import {fill, routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
+import {whatsappUrl, type WhatsappContext} from '../lib/whatsapp';
 import Logo from './Logo.astro';
-import Ornament from './Ornament.astro';
 
 interface Props {
 	locale: Locale;
+	whatsapp?: WhatsappContext;
 }
-const {locale} = Astro.props;
+const {locale, whatsapp = 'home'} = Astro.props;
 const t = useTranslations(locale);
 const year = new Date().getFullYear();
-const infoLinks = [
-	{href: routePath('team', locale), label: t.footer.linkTeam},
-	{href: sectionHref('about', locale), label: t.footer.linkAbout},
-	{href: routePath('request', locale), label: t.footer.linkContact},
-	{href: sectionHref('services', locale), label: t.footer.linkServices},
-];
-const bottomLinks = [
+const navLinks = [
 	{href: sectionHref('about', locale), label: t.nav.about},
-	{href: routePath('team', locale), label: t.nav.team},
 	{href: sectionHref('services', locale), label: t.nav.services},
+	{href: sectionHref('gallery', locale), label: t.nav.gallery},
+	{href: routePath('team', locale), label: t.nav.team},
 	{href: routePath('request', locale), label: t.nav.contact},
 ];
 ---
 
 <footer class="footer">
-	<Ornament variant="branch" class="footer__ornament footer__ornament--left" />
-	<Ornament variant="corner" class="footer__ornament footer__ornament--right" />
-	<div class="container footer__container">
-		<div class="footer__top">
-			<a href={routePath('home', locale)} class="footer__logo"><Logo variant="laurel" label={t.a11y.home} /></a>
-			<div class="footer__social">
-				<a href={BUSINESS.instagramUrl} target="_blank" rel="noopener" aria-label={t.a11y.instagram}><Icon name="instagram" /></a>
-				<a href={`mailto:${BUSINESS.email}`} aria-label={t.a11y.email}><Icon name="mail" /></a>
+	<div class="container">
+		<div class="footer__grid">
+			<div class="footer__brand">
+				<a href={routePath('home', locale)} class="footer__logo"><Logo label={t.a11y.home} /></a>
+				<p>{t.footer.tagline}</p>
 			</div>
-		</div>
-
-		<div class="footer__widgets">
-			<div class="footer__widget">
-				<h3 class="footer__title">{t.footer.contactTitle}</h3>
-				<ul class="footer__contact">
-					<li>
-						{t.footer.whatsappLabel}{' '}
-						<a href={`https://wa.me/${BUSINESS.whatsappNumber}`} target="_blank" rel="noopener">{BUSINESS.whatsappDisplay}</a>
-					</li>
-					<li>
-						{t.footer.emailLabel} <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
-					</li>
-					<li>{t.footer.addressLabel} {t.footer.address}</li>
+			<div class="footer__col">
+				<h2 class="t-label footer__title">{t.footer.contactTitle}</h2>
+				<ul>
+					<li><a href={whatsappUrl(t.floating.messages[whatsapp])} target="_blank" rel="noopener">{BUSINESS.whatsappDisplay}</a></li>
+					<li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
+					<li>{t.footer.address}</li>
 				</ul>
 			</div>
-			<div class="footer__widget">
-				<h3 class="footer__title">{t.footer.infoTitle}</h3>
-				<ul class="footer__links">
-					{infoLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+			<nav class="footer__col" aria-labelledby="footer-nav-title">
+				<h2 class="t-label footer__title" id="footer-nav-title">{t.footer.navTitle}</h2>
+				<ul>
+					{navLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+				</ul>
+			</nav>
+			<div class="footer__col">
+				<h2 class="t-label footer__title">{t.footer.followTitle}</h2>
+				<ul>
+					<li><a href={BUSINESS.instagramUrl} target="_blank" rel="noopener">{t.footer.instagram}</a></li>
 				</ul>
 			</div>
-			<div class="footer__widget">
-				<h3 class="footer__title">{t.footer.ctaTitle}</h3>
-				<Button href={routePath('request', locale)}>{t.footer.cta}</Button>
-			</div>
 		</div>
-
-		<nav class="footer__bottom-links" aria-label={t.footer.infoTitle}>
-			<ul>
-				{bottomLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-			</ul>
-		</nav>
-		<p class="footer__copy">{fill(t.footer.copyright, {year})}</p>
+		<div class="footer__bottom">
+			<p>{fill(t.footer.copyright, {year})}</p>
+			<a class="footer__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>
+		</div>
 	</div>
 </footer>
 
 <style>
 	.footer {
-		position: relative;
-		overflow: hidden;
-		background: var(--color-bg-soft-70);
+		background: var(--champan);
+		padding: 5rem 0 2.5rem;
+		font-size: 14px;
 	}
-	:global(.footer__ornament) {
-		position: absolute;
-		opacity: 0.55;
-	}
-	:global(.footer__ornament--left) {
-		left: -60px;
-		bottom: -40px;
-		width: 300px;
-	}
-	:global(.footer__ornament--right) {
-		right: -40px;
-		top: 30px;
-		width: 340px;
-		opacity: 0.35;
-	}
-	.footer__container {
-		position: relative;
-	}
-	.footer__top {
+	.footer__grid {
 		display: flex;
-		align-items: center;
+		flex-wrap: wrap;
 		justify-content: space-between;
-		padding-block: 80px 70px;
-		border-bottom: 1px solid rgb(0 0 0 / 0.08);
+		gap: 48px;
+	}
+	.footer__brand {
+		flex: 1 1 260px;
+	}
+	.footer__brand p {
+		max-width: 280px;
+		margin-top: 20px;
+		line-height: 1.6;
 	}
 	.footer__logo {
-		width: 170px;
-		color: var(--color-strong);
+		display: inline-block;
+		line-height: 0;
 	}
 	.footer__logo :global(.logo) {
-		color: inherit;
+		height: 48px;
+		color: var(--logo-dark);
 	}
-	.footer__social {
-		display: flex;
-		gap: 10px;
+	.footer .footer__logo :global(svg) {
+		width: auto;
+		height: 100%;
 	}
-	.footer__social a {
-		width: 50px;
-		height: 50px;
-		display: grid;
-		place-items: center;
-		border-radius: 50%;
-		background: var(--color-bg);
-		color: var(--color-strong);
-		border: 1px solid rgb(0 0 0 / 0.06);
-		transition:
-			background-color 0.3s ease,
-			color 0.3s ease;
-	}
-	.footer__social a:hover {
-		background: var(--color-accent);
-		color: var(--color-accent-contrast);
-	}
-	.footer__widgets {
-		display: grid;
-		grid-template-columns: 1.3fr 1.5fr 1fr;
-		gap: 40px;
-		padding-block: 76px 80px;
+	.footer__col {
+		flex: 0 1 200px;
+		line-height: 1.6;
 	}
 	.footer__title {
-		position: relative;
-		font-size: var(--fs-widget-title);
-		line-height: 1;
-		color: var(--color-heading);
-		padding-bottom: 20px;
-		margin-bottom: 30px;
+		margin-bottom: 12px;
 	}
-	.footer__title::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		bottom: 0;
-		width: 50px;
-		height: 1px;
-		background: currentColor;
-		opacity: 0.6;
-	}
-	.footer__contact li + li {
-		margin-top: 6px;
-	}
-	.footer__contact a:hover,
-	.footer__links a:hover,
-	.footer__bottom-links a:hover {
-		color: var(--color-accent);
-	}
-	.footer__links {
-		display: grid;
-		grid-template-columns: repeat(2, max-content);
-		column-gap: 120px;
-		row-gap: 6px;
-	}
-	.footer__links a {
-		color: var(--color-strong);
-	}
-	.footer__bottom-links {
-		border-block: 1px solid rgb(0 0 0 / 0.08);
-		padding-block: 14px;
-	}
-	.footer__bottom-links ul {
-		display: flex;
-		justify-content: center;
-		flex-wrap: wrap;
-		gap: 8px 44px;
-	}
-	.footer__bottom-links a {
+	.footer__col a {
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
-		font-size: var(--fs-menu);
-		letter-spacing: var(--ls-menu);
-		text-transform: uppercase;
-		color: var(--color-heading);
+		min-height: 44px;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-color: var(--caqui);
 	}
-	.footer__bottom-links a::before {
-		content: '';
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		border: 1px solid currentColor;
+	.footer__col a:hover {
+		text-decoration-color: currentColor;
+		text-decoration-thickness: 2px;
 	}
-	.footer__copy {
-		padding-block: 21px;
-		text-align: center;
-		font-size: 14px;
-		line-height: 24.5px;
-		color: var(--color-heading);
+	.footer__bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px 24px;
+		margin-top: 4rem;
+		padding-top: 24px;
+		border-top: 1px solid var(--caqui);
+		font-size: 13px;
 	}
-
-	@media (max-width: 991px) {
-		.footer__widgets {
-			grid-template-columns: 1fr;
-			gap: 50px;
-			padding-block: 60px;
-		}
-		.footer__links {
-			column-gap: 60px;
-		}
-		.footer__top {
-			padding-block: 60px 50px;
-		}
+	.footer__login {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 12px;
+		letter-spacing: 0.08em;
 	}
-	@media (max-width: 575px) {
-		.footer__top {
-			flex-direction: column;
-			gap: 30px;
-		}
-		.footer__bottom-links ul {
-			gap: 8px 22px;
+	.footer__login:hover {
+		text-decoration: underline;
+	}
+	@media (max-width: 859px) {
+		.footer {
+			padding-bottom: 6.5rem; /* room for the floating buttons */
 		}
 	}
 </style>

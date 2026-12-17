@@ -1,0 +1,157 @@
+---
+/**
+ * Full-screen chocolate menu opened by the header "Menú" button (below 860 px).
+ * <dialog> gives focus trapping and Esc; focus returns to the button on close.
+ * Login → /admin lives here (small, discreet) and in the footer.
+ */
+import {sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const links = [
+	{href: sectionHref('about', locale), label: t.nav.about},
+	{href: sectionHref('services', locale), label: t.nav.services},
+	{href: sectionHref('gallery', locale), label: t.nav.gallery},
+	{href: sectionHref('team', locale), label: t.nav.team},
+	{href: sectionHref('quote', locale), label: t.nav.cta},
+];
+---
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label={t.a11y.mobileNav}>
+	<div class="mobile-menu__head">
+		<span class="mobile-menu__logo"><Logo /></span>
+		<button type="button" class="mobile-menu__close" data-menu-close>{t.nav.close}</button>
+	</div>
+	<nav aria-label={t.a11y.mobileNav}>
+		<ul class="mobile-menu__links">
+			{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+		</ul>
+	</nav>
+	<div class="mobile-menu__foot">
+		<LanguageSwitcher locale={locale} />
+		<a class="mobile-menu__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.getElementById('mobile-menu') as HTMLDialogElement | null;
+	const openers = [...document.querySelectorAll<HTMLElement>('[data-menu-open]')];
+	if (dialog) {
+		let opener: HTMLElement | null = null;
+		const setExpanded = (value: boolean) => openers.forEach((b) => b.setAttribute('aria-expanded', String(value)));
+		const close = () => dialog.close();
+		openers.forEach((btn) =>
+			btn.addEventListener('click', () => {
+				opener = btn;
+				dialog.showModal();
+				document.documentElement.classList.add('menu-open');
+				setExpanded(true);
+			}),
+		);
+		dialog.addEventListener('close', () => {
+			document.documentElement.classList.remove('menu-open');
+			setExpanded(false);
+			opener?.focus();
+		});
+		dialog.querySelector('[data-menu-close]')?.addEventListener('click', close);
+		// Anchor links scroll the page behind, so the panel closes first.
+		dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+		// Back to desktop width with the panel open: close it.
+		window.matchMedia('(min-width: 860px)').addEventListener('change', (e) => e.matches && dialog.open && close());
+	}
+</script>
+
+<style>
+	.mobile-menu {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 28px 6%;
+		border: 0;
+		background: var(--chocolate);
+		color: var(--marfil);
+		flex-direction: column;
+		gap: 8px;
+		overflow-y: auto;
+	}
+	.mobile-menu[open] {
+		display: flex;
+		animation: menu-in 0.3s ease both;
+	}
+	.mobile-menu::backdrop {
+		background: var(--chocolate);
+	}
+	@keyframes menu-in {
+		from {
+			opacity: 0;
+		}
+	}
+	.mobile-menu__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+	}
+	.mobile-menu__logo :global(.logo) {
+		height: 32px;
+		color: var(--logo-light);
+	}
+	.mobile-menu .mobile-menu__logo :global(svg) {
+		width: auto;
+		height: 100%;
+	}
+	.mobile-menu__close {
+		min-height: 44px;
+		padding: 0 16px;
+		border: 1px solid var(--caqui);
+		color: var(--marfil);
+		font-size: 13px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+	.mobile-menu__links {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin-top: 32px;
+	}
+	.mobile-menu__links a {
+		display: block;
+		padding: 8px 0;
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: 34px;
+		line-height: 1.2;
+	}
+	.mobile-menu__links a:hover {
+		color: var(--champan);
+	}
+	.mobile-menu__foot {
+		margin-top: auto;
+		padding-top: 32px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		color: var(--champan);
+	}
+	.mobile-menu__login {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 12px;
+		letter-spacing: 0.08em;
+	}
+	:global(html.menu-open) {
+		overflow: hidden;
+	}
+</style>

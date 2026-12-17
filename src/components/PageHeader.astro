@@ -1,5 +1,5 @@
 ---
-/** Inner-page header: blush band with soft blurred shapes, page title and breadcrumbs. */
+/** Inner-page header: champán band with the page title (h1) and breadcrumbs. */
 import {routePath, useTranslations, type Locale} from '../i18n/utils';
 
 interface Props {
@@ -10,12 +10,9 @@ const {locale, title} = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<header class="page-header">
-	<div class="page-header__shape page-header__shape--1" aria-hidden="true"></div>
-	<div class="page-header__shape page-header__shape--2" aria-hidden="true"></div>
-	<div class="page-header__shape page-header__shape--3" aria-hidden="true"></div>
+<header class="band-champan page-header">
 	<div class="container page-header__inner">
-		<h1 class="page-header__title title-anim">{title}</h1>
+		<h1 class="t-section reveal">{title}</h1>
 		<nav aria-label={t.common.breadcrumb}>
 			<ol class="page-header__crumbs">
 				<li><a href={routePath('home', locale)}>{t.common.home}</a></li>
@@ -27,52 +24,14 @@ const t = useTranslations(locale);
 
 <style>
 	.page-header {
-		position: relative;
-		overflow: hidden;
-		padding-block: 115px;
-		background: linear-gradient(115deg, #f8efeb 0%, var(--color-bg-soft) 55%, #f6ece7 100%);
-	}
-	:global([data-theme='marca']) .page-header {
-		background: var(--color-bg-soft);
-	}
-	.page-header__shape {
-		position: absolute;
-		border-radius: 50%;
-		filter: blur(30px);
-		background: rgb(255 255 255 / 0.7);
-		pointer-events: none;
-	}
-	.page-header__shape--1 {
-		width: 380px;
-		height: 160px;
-		left: -60px;
-		top: -60px;
-		background: rgb(241 217 205 / 0.55);
-	}
-	.page-header__shape--2 {
-		width: 260px;
-		height: 300px;
-		left: 62%;
-		bottom: -150px;
-	}
-	.page-header__shape--3 {
-		width: 320px;
-		height: 220px;
-		right: -80px;
-		top: -40px;
-		background: rgb(241 217 205 / 0.4);
+		padding-block: 96px;
 	}
 	.page-header__inner {
-		position: relative;
 		display: flex;
-		align-items: center;
+		align-items: flex-end;
 		justify-content: space-between;
-		gap: 20px;
-	}
-	.page-header__title {
-		font-size: var(--fs-h2);
-		line-height: var(--lh-h2);
-		color: var(--color-heading);
+		flex-wrap: wrap;
+		gap: 16px 40px;
 	}
 	.page-header__crumbs {
 		display: flex;
@@ -80,27 +39,28 @@ const t = useTranslations(locale);
 		padding: 0;
 		margin: 0;
 		gap: 8px;
-		font-size: 16px;
-		color: var(--color-heading);
+		font-size: var(--fs-body-sm);
 	}
 	.page-header__crumbs li + li::before {
 		content: '/';
 		margin-right: 8px;
 	}
-	.page-header__crumbs a:hover {
-		color: var(--color-accent);
+	.page-header__crumbs a {
+		display: inline-block;
+		padding-block: 12px;
+		text-decoration: underline;
+		text-underline-offset: 4px;
 	}
-	@media (max-width: 991px) {
+	/* Cacao on champán is below AA: hover thickens the underline instead. */
+	.page-header__crumbs a:hover {
+		text-decoration-thickness: 2px;
+	}
+	.page-header__crumbs [aria-current] {
+		padding-block: 12px;
+	}
+	@media (max-width: 859px) {
 		.page-header {
-			padding-block: 60px;
-		}
-		.page-header__inner {
-			flex-direction: column;
-			text-align: center;
-			gap: 8px;
-		}
-		.page-header__crumbs {
-			font-size: 12px;
+			padding-block: 64px;
 		}
 	}
 </style>

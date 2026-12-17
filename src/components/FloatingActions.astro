@@ -1,80 +1,112 @@
 ---
 /**
- * Always visible on public pages: floating WhatsApp button and the back-to-top button
- * (its gold ring fills with the scroll progress: animations.ts → scrollTopProgress()).
- * WhatsApp sits above the back-to-top button so they never overlap.
+ * Always visible on public pages (outside #smooth-content):
+ * - WhatsApp: 56 px chocolate circle with a line icon (the only round element of the design, soft shadow).
+ * - Back to top: square button above it; its 1 px outline fills with the scroll progress.
+ * Both are positioned so they never overlap.
  */
-import {BUSINESS} from '../config';
 import {useTranslations, type Locale} from '../i18n/utils';
+import {whatsappUrl, type WhatsappContext} from '../lib/whatsapp';
 import Icon from './Icon.astro';
 
 interface Props {
 	locale: Locale;
+	whatsapp?: WhatsappContext;
 }
-const {locale} = Astro.props;
+const {locale, whatsapp = 'home'} = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<a class="float-wa" href={`https://wa.me/${BUSINESS.whatsappNumber}`} target="_blank" rel="noopener" aria-label={t.floating.whatsapp}>
-	<Icon name="whatsapp" size={30} />
+<a class="float-wa" href={whatsappUrl(t.floating.messages[whatsapp])} target="_blank" rel="noopener" aria-label={t.floating.whatsapp}>
+	<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"></path>
+		<path d="M9 9.5c.3 1.6 1.9 3.6 3.6 4.4l1.2-1.1 1.7.8"></path>
+	</svg>
 </a>
 <button type="button" class="scroll-top" data-scroll-top aria-label={t.floating.scrollTop}>
-	<svg class="scroll-top__ring" viewBox="0 0 50 50" aria-hidden="true">
-		<circle cx="25" cy="25" r="23.5" class="scroll-top__track"></circle>
-		<circle cx="25" cy="25" r="23.5" class="scroll-top__progress" data-scroll-ring></circle>
+	<svg class="scroll-top__ring" viewBox="0 0 48 48" aria-hidden="true" preserveAspectRatio="none">
+		<rect x="0.5" y="0.5" width="47" height="47" class="scroll-top__track"></rect>
+		<rect x="0.5" y="0.5" width="47" height="47" class="scroll-top__progress" data-scroll-ring pathLength="100"></rect>
 	</svg>
 	<Icon name="arrow-up" size={18} />
 </button>
 
 <script>
-	// Works with or without ScrollSmoother: it follows the native scroll position.
-	document.querySelector<HTMLButtonElement>('[data-scroll-top]')?.addEventListener('click', () => {
-		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
-	});
+	// Visibility + progress outline from the native scroll position (works with or without ScrollSmoother).
+	const btn = document.querySelector<HTMLButtonElement>('[data-scroll-top]');
+	const ring = btn?.querySelector<SVGRectElement>('[data-scroll-ring]');
+	if (btn && ring) {
+		let ticking = false;
+		const update = () => {
+			const max = document.documentElement.scrollHeight - window.innerHeight;
+			const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+			ring.style.strokeDashoffset = String(100 * (1 - progress));
+			btn.classList.toggle('is-visible', window.scrollY > 300);
+			ticking = false;
+		};
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (!ticking) {
+					ticking = true;
+					requestAnimationFrame(update);
+				}
+			},
+			{passive: true},
+		);
+		window.addEventListener('resize', update);
+		update();
+		btn.addEventListener('click', () => {
+			const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+			document.getElementById('main')?.focus({preventScroll: true});
+		});
+	}
 </script>
 
 <style>
 	.float-wa {
 		position: fixed;
-		right: 27px;
-		bottom: 96px;
-		z-index: 90;
+		right: 24px;
+		bottom: 24px;
+		z-index: var(--z-float);
 		width: 56px;
 		height: 56px;
 		display: grid;
 		place-items: center;
 		border-radius: 50%;
-		background: #25d366;
-		color: var(--white);
-		box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+		background: var(--chocolate);
+		color: var(--marfil);
+		box-shadow: 0 6px 20px rgb(46 28 18 / 0.25);
 		transition: transform 0.3s ease;
 	}
 	.float-wa:hover {
 		transform: scale(1.06);
 	}
+	.float-wa:focus-visible {
+		outline-color: var(--chocolate);
+	}
+	/* Centered above the WhatsApp circle: 24 + 56 + 12 px. */
 	.scroll-top {
 		position: fixed;
-		right: 30px;
-		bottom: 30px;
-		z-index: 90;
-		width: 50px;
-		height: 50px;
+		right: 28px;
+		bottom: 92px;
+		z-index: var(--z-float);
+		width: 48px;
+		height: 48px;
 		display: grid;
 		place-items: center;
-		border-radius: 50%;
-		background: var(--white);
-		color: var(--color-accent);
-		box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
+		background: var(--marfil);
+		color: var(--chocolate);
 		opacity: 0;
 		visibility: hidden;
-		translate: 0 15px;
+		translate: 0 12px;
 		transition:
 			opacity 0.3s ease,
 			translate 0.3s ease,
 			visibility 0.3s;
 	}
-	.scroll-top:global(.is-visible) {
+	.scroll-top.is-visible {
 		opacity: 1;
 		visibility: visible;
 		translate: 0 0;
@@ -82,28 +114,31 @@ const t = useTranslations(locale);
 	.scroll-top__ring {
 		position: absolute;
 		inset: 0;
-		rotate: -90deg;
+		width: 100%;
+		height: 100%;
 	}
-	.scroll-top__ring circle {
+	.scroll-top__ring rect {
 		fill: none;
-		stroke-width: 2;
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
 	}
 	.scroll-top__track {
-		stroke: rgb(0 0 0 / 0.06);
+		stroke: var(--caqui);
 	}
-	.scroll-top__progress {
-		stroke: var(--color-accent);
+	.scroll-top__ring .scroll-top__progress {
+		stroke: var(--chocolate);
+		stroke-width: 2;
+		stroke-dasharray: 100;
+		stroke-dashoffset: 100;
 	}
 	@media (max-width: 575px) {
 		.float-wa {
-			right: 17px;
-			bottom: 84px;
-			width: 52px;
-			height: 52px;
+			right: 16px;
+			bottom: 16px;
 		}
+		/* Phones: the WhatsApp button stays; back-to-top would cover content at the right edge. */
 		.scroll-top {
-			right: 18px;
-			bottom: 20px;
+			display: none;
 		}
 	}
 </style>

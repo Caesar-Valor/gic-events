@@ -1,11 +1,13 @@
 ---
 /**
- * GIC logos as inline SVG (vectorized by scripts/vectorize-logo.mjs). The color comes from CSS (`color`),
- * so the same file serves the brown header logo and the white logo over photos.
+ * GIC logos (vectorized by scripts/vectorize-logo.mjs). The color comes from CSS (`color`), so the same mark serves
+ * the dark header logo and the light logo over photos. The wordmark is drawn from the page's <symbol>
+ * (LogoSprite.astro, in BaseLayout); the laurel, used rarely, is inlined.
  * TODO(cliente): replace the provisional sources with the official material when it arrives (npm run logo).
  */
 import wordmark from '../assets/logo/gic-wordmark.svg?raw';
 import laurel from '../assets/logo/gic-laurel.svg?raw';
+import {compactSvg} from '../lib/svg';
 
 interface Props {
 	variant?: 'wordmark' | 'laurel';
@@ -13,18 +15,29 @@ interface Props {
 	class?: string;
 }
 const {variant = 'wordmark', label, class: className} = Astro.props;
-const svg = (variant === 'laurel' ? laurel : wordmark).replace(
-	'<svg ',
-	label ? `<svg role="img" aria-label="${label.replace(/"/g, '&quot;')}" ` : '<svg aria-hidden="true" focusable="false" ',
-);
+const viewBox = wordmark.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 4500 1575';
+const laurelSvg =
+	variant === 'laurel'
+		? compactSvg(laurel).replace('<svg ', label ? `<svg role="img" aria-label="${label.replace(/"/g, '&quot;')}" ` : '<svg aria-hidden="true" focusable="false" ')
+		: '';
 ---
 
-<span class:list={['logo', `logo--${variant}`, className]} set:html={svg} />
+{
+	variant === 'laurel' ? (
+		<span class:list={['logo', 'logo--laurel', className]} set:html={laurelSvg} />
+	) : (
+		<span class:list={['logo', 'logo--wordmark', className]}>
+			<svg viewBox={viewBox} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false">
+				<use href="#gic-wordmark" />
+			</svg>
+		</span>
+	)
+}
 
 <style>
 	.logo {
 		display: inline-block;
-		color: var(--color-logo);
+		color: var(--logo-dark);
 		line-height: 0;
 	}
 	.logo :global(svg) {

@@ -1,35 +1,38 @@
 ---
-/** Home page, shared by / (es) and /en/ (en). */
+/**
+ * Home page, shared by / (es) and /en/ (en). Section order of the approved proposal:
+ * intro → hero → about (values + counters) → services → gallery → testimonials (added) → team → quote.
+ */
 import About from '../components/About.astro';
-import Cta from '../components/Cta.astro';
-import Faq from '../components/Faq.astro';
+import BusinessSchema from '../components/BusinessSchema.astro';
 import Gallery from '../components/Gallery.astro';
 import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import IntroGate from '../components/IntroGate.astro';
+import QuoteSection from '../components/QuoteSection.astro';
 import Services from '../components/Services.astro';
+import TeamBand from '../components/TeamBand.astro';
 import Testimonials from '../components/Testimonials.astro';
-import VideoCounters from '../components/VideoCounters.astro';
 import VideoLightbox from '../components/VideoLightbox.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {useTranslations, type Locale} from '../i18n/utils';
-import heroGabrielaAbraham from '../assets/fotos/hero-gabriela-abraham.jpg';
+import type {Locale} from '../i18n/utils';
 
 interface Props {
 	locale: Locale;
 }
 const {locale} = Astro.props;
-const t = useTranslations(locale);
-// One photo = static hero (as today). Add more here and it becomes a crossfade slider.
-const heroPhotos = [{src: heroGabrielaAbraham, alt: t.hero.photoAlt}];
 ---
 
-<BaseLayout>
-	<Hero locale={locale} photos={heroPhotos} />
+<BaseLayout headerOverHero>
+	<IntroGate slot="head" />
+	<BusinessSchema locale={locale} slot="head" />
+	<Hero locale={locale} />
 	<About locale={locale} />
 	<Services locale={locale} />
-	<VideoCounters locale={locale} />
 	<Gallery locale={locale} />
-	<Cta locale={locale} />
 	<Testimonials locale={locale} />
-	<Faq locale={locale} />
+	<TeamBand locale={locale} />
+	<QuoteSection locale={locale} />
 	<VideoLightbox locale={locale} slot="overlays" />
+	<Intro locale={locale} slot="overlays" />
 </BaseLayout>

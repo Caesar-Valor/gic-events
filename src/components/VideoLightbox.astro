@@ -67,7 +67,7 @@ const source = parseVideoUrl(url);
 		overflow: visible;
 	}
 	.video-lightbox::backdrop {
-		background: rgb(0 0 0 / 0.85);
+		background: rgb(88 56 39 / 0.94); /* chocolate */
 	}
 	.video-lightbox__frame {
 		aspect-ratio: 16 / 9;
@@ -87,6 +87,10 @@ const source = parseVideoUrl(url);
 		height: 44px;
 		display: grid;
 		place-items: center;
-		color: #fff;
+		border: 1px solid var(--caqui);
+		color: var(--marfil);
+	}
+	.video-lightbox__close:hover {
+		border-color: var(--marfil);
 	}
 </style>

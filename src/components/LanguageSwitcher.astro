@@ -1,5 +1,5 @@
 ---
-/** ES | EN — links to the same page in the other language. */
+/** ES / EN — links to the same page in the other language. Colors are inherited from the parent. */
 import {alternatePath, LOCALES, useTranslations, type Locale} from '../i18n/utils';
 
 interface Props {
@@ -14,7 +14,7 @@ const t = useTranslations(locale);
 	{
 		LOCALES.map((l, i) => (
 			<>
-				{i > 0 && <span class="lang__sep" aria-hidden="true">|</span>}
+				{i > 0 && <span class="lang__sep" aria-hidden="true">/</span>}
 				{l === locale ? (
 					<span class="lang__item is-current" aria-current="true" lang={l}>{l.toUpperCase()}</span>
 				) : (
@@ -29,19 +29,23 @@ const t = useTranslations(locale);
 	.lang {
 		display: inline-flex;
 		align-items: center;
-		gap: 6px;
-		font-size: var(--fs-menu);
-		letter-spacing: 2px;
-		color: var(--color-heading);
+		gap: 4px;
+		font-size: var(--fs-label);
+		letter-spacing: 0.14em;
+	}
+	.lang__item {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		min-width: 24px;
+		justify-content: center;
 	}
 	.lang__item.is-current {
-		color: var(--color-accent);
-		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 4px;
 	}
 	a.lang__item:hover {
-		color: var(--color-accent);
-	}
-	.lang__sep {
-		opacity: 0.5;
+		text-decoration: underline;
+		text-underline-offset: 4px;
 	}
 </style>

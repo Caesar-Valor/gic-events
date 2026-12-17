@@ -1,55 +1,43 @@
 ---
 /**
- * Hero: photo(s) on the left, brand text on the right.
- * One photo = static (current site). Two or more = automatic crossfade slider (animations.ts → hero()).
- * TODO(cliente): more hero photos.
+ * Home hero: one full-width photo (AVIF, WebP fallback) (candles, "Gabriela & Abraham") with a dark veil only at the top and bottom
+ * so the header and the texts are readable. H1 bottom-left, two buttons bottom-right.
+ * After the intro, the photo settles from a slight zoom (data-intro-zoom) and the H1 and buttons rise (data-intro-rise).
+ * Height 56rem (min 640 px), never taller than the screen so the buttons stay in view on phones.
  */
-import type {ImageMetadata} from 'astro';
-import {Image} from 'astro:assets';
-import {routePath, useTranslations, type Locale} from '../i18n/utils';
+import {Picture} from 'astro:assets';
+import {sectionHref, useTranslations, type Locale} from '../i18n/utils';
 import Button from './Button.astro';
-import Ornament from './Ornament.astro';
+import heroPhoto from '../assets/fotos/hero-velas.jpg';
 
 interface Props {
 	locale: Locale;
-	photos: {src: ImageMetadata; alt: string}[];
 }
-const {locale, photos} = Astro.props;
+const {locale} = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<section class="hero" data-hero>
-	<Ornament variant="geometric" class="hero__lines" />
-	<div class="hero__blob hero__blob--1" aria-hidden="true"></div>
-	<div class="hero__blob hero__blob--2" aria-hidden="true"></div>
-	<div class="hero__grid">
-		<div class="hero__photos">
-			{
-				photos.map((p, i) => (
-					<div class="hero__slide" data-hero-slide aria-hidden={i > 0 ? 'true' : undefined}>
-						<Image
-							src={p.src}
-							alt={i === 0 ? p.alt : ''}
-							widths={[400, 768, 1152]}
-							sizes="(max-width: 991px) 100vw, 768px"
-							loading={i === 0 ? 'eager' : 'lazy'}
-							fetchpriority={i === 0 ? 'high' : undefined}
-						/>
-					</div>
-				))
-			}
+<section class="hero">
+	<Picture
+		src={heroPhoto}
+		formats={['avif', 'webp']}
+		alt={t.hero.photoAlt}
+		class="hero__photo"
+		data-intro-zoom
+		widths={[640, 960, 1280, 1920, 2500]}
+		sizes="100vw"
+		loading="eager"
+		fetchpriority="high"
+	/>
+	<div class="hero__veil" aria-hidden="true"></div>
+	<div class="hero__content">
+		<div class="hero__text" data-intro-rise="1">
+			<h1 class="t-hero hero__title">{t.hero.title}</h1>
+			<p class="hero__subtitle">{t.hero.subtitle}</p>
 		</div>
-		<div class="hero__content">
-			<p class="hero__brand" data-hero-text>{t.hero.brand}</p>
-			<h1 class="hero__title">
-				<span data-hero-text>{t.hero.line1}</span>{' '}
-				<span data-hero-text>{t.hero.line2}</span>
-			</h1>
-			<span class="hero__rule" data-hero-text aria-hidden="true"></span>
-			<p class="hero__place" data-hero-text>{t.hero.place}</p>
-			<div data-hero-text>
-				<Button href={routePath('request', locale)} variant="outline">{t.hero.button}</Button>
-			</div>
+		<div class="hero__actions" data-intro-rise="2">
+			<Button href={sectionHref('quote', locale)} variant="light">{t.hero.quote}</Button>
+			<Button href={sectionHref('gallery', locale)} variant="outline-light">{t.hero.work}</Button>
 		</div>
 	</div>
 </section>
@@ -57,131 +45,75 @@ const t = useTranslations(locale);
 <style>
 	.hero {
 		position: relative;
+		height: 56rem;
+		min-height: 640px;
+		max-height: 100svh;
 		overflow: hidden;
-		height: 655px;
-		background: linear-gradient(120deg, #f6eeeb 0%, var(--color-bg-soft) 55%, #f3e9e6 100%);
+		background: #3a2519; /* shown only while the photo loads */
+		color: var(--marfil);
 	}
-	:global([data-theme='marca']) .hero {
-		background: var(--color-bg-soft);
-	}
-	.hero :global(.hero__lines) {
+	.hero :global(.hero__photo) {
 		position: absolute;
 		inset: 0;
-		width: 100%;
-		height: 100%;
-		color: var(--color-ornament-2);
-		opacity: 0.45;
-	}
-	.hero__blob {
-		position: absolute;
-		border-radius: 50%;
-		background: radial-gradient(circle, rgb(255 255 255 / 0.65), transparent 70%);
-		pointer-events: none;
-	}
-	.hero__blob--1 {
-		width: 420px;
-		height: 420px;
-		right: 18%;
-		top: -120px;
-	}
-	.hero__blob--2 {
-		width: 360px;
-		height: 360px;
-		right: -80px;
-		bottom: -140px;
-	}
-	.hero__grid {
-		position: relative;
-		height: 100%;
-		display: grid;
-		grid-template-columns: 768px 1fr;
-		grid-template-rows: 100%;
-		gap: 0;
-		padding-left: 40px;
-	}
-	.hero__photos {
-		position: relative;
-		margin-top: 20px;
-		height: 1152px;
-	}
-	.hero__slide {
-		position: absolute;
-		inset: 0;
-	}
-	.hero__slide + .hero__slide {
-		opacity: 0;
-	}
-	.hero__slide :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		object-position: 50% 40%;
+	}
+	/* Functional veil (not decorative): darkens only the top (header) and the bottom (texts). */
+	.hero__veil {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgb(46 28 18 / 0.62) 0%,
+			rgb(46 28 18 / 0) 26%,
+			rgb(46 28 18 / 0) 42%,
+			rgb(46 28 18 / 0.8) 100%
+		);
 	}
 	.hero__content {
+		position: absolute;
+		left: var(--pad-x);
+		right: var(--pad-x);
+		bottom: 4.5rem;
 		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		padding: 40px 30px 60px;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 32px;
 	}
-	.hero__brand {
-		font-family: var(--font-heading);
-		font-size: 50px;
-		line-height: 1;
-		text-transform: uppercase;
-		color: var(--color-accent);
-		margin-bottom: 14px;
+	.hero__text {
+		max-width: 820px;
 	}
-	.hero__title {
-		font-size: var(--fs-h1-hero);
-		line-height: 70px;
-		letter-spacing: 0.9px;
-		color: var(--color-heading);
+	/* Says what GIC does and where (the H1 alone does not): also the main search phrase of the page. */
+	.hero__subtitle {
+		max-width: 34em;
+		margin-top: 24px;
+		font-size: 17px;
+		line-height: 1.6;
+		text-wrap: balance;
 	}
-	.hero__title span {
-		display: block;
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
 	}
-	.hero__rule {
-		display: block;
-		width: 120px;
-		height: 1px;
-		margin: 14px auto 6px;
-		background: var(--color-accent);
-		opacity: 0.7;
-	}
-	.hero__place {
-		font-family: var(--font-heading);
-		font-size: 25px;
-		line-height: 60px;
-		color: var(--color-heading);
-		margin-bottom: 26px;
-	}
-
-	@media (max-width: 1199px) {
-		.hero__grid {
-			grid-template-columns: 55% 1fr;
-		}
-	}
-	@media (max-width: 991px) {
-		.hero {
-			height: auto;
-		}
-		.hero__grid {
-			grid-template-columns: 1fr;
-			grid-template-rows: auto;
-			padding: 0 var(--gutter);
+	@media (max-width: 575px) {
+		/* On phones the texts cover half of the photo: the veil starts higher so they stay AA over the candles. */
+		.hero__veil {
+			background: linear-gradient(
+				180deg,
+				rgb(46 28 18 / 0.62) 0%,
+				rgb(46 28 18 / 0) 20%,
+				rgb(46 28 18 / 0.55) 46%,
+				rgb(46 28 18 / 0.86) 68%,
+				rgb(46 28 18 / 0.9) 100%
+			);
 		}
 		.hero__content {
-			order: -1;
-			padding: 60px 0 50px;
-		}
-		.hero__title {
-			line-height: normal;
-		}
-		.hero__photos {
-			height: auto;
-			aspect-ratio: 2 / 3;
-			margin-top: 0;
+			bottom: 3rem;
+			gap: 24px;
 		}
 	}
 </style>

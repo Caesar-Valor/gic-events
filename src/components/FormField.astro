@@ -1,18 +1,23 @@
 ---
-/** Label + control (slot) + error message, wired for assistive tech (aria-describedby is set by the form script). */
+/**
+ * Label + control (slot) + error message, wired for assistive tech (aria-describedby is set by the form script).
+ * Labels are shown without the trailing colon of the dictionary texts (design style).
+ */
 interface Props {
 	id: string;
 	label: string;
 	required?: boolean;
 	span?: 'full' | 'half' | 'third';
 	labelFor?: string;
+	class?: string;
 }
-const {id, label, required = false, span = 'half', labelFor = id} = Astro.props;
+const {id, label, required = false, span = 'half', labelFor = id, class: className} = Astro.props;
+const text = label.replace(/:\s*$/, '');
 ---
 
-<div class:list={['field', `field--${span}`]} data-field={id}>
+<div class:list={['field', `field--${span}`, className]} data-field={id}>
 	<label class="field__label" for={labelFor}>
-		{label}
+		{text}
 		{required && <span class="field__req" aria-hidden="true">*</span>}
 	</label>
 	<slot />
@@ -34,22 +39,36 @@ const {id, label, required = false, span = 'half', labelFor = id} = Astro.props;
 	}
 	.field__label {
 		font-size: 14px;
-		font-weight: 600;
-		color: var(--color-accent);
-	}
-	:global([data-theme='marca']) .field__label {
-		color: var(--color-heading);
+		font-weight: 500;
 	}
 	.field__req {
 		margin-left: 4px;
-		color: #c0392b;
 	}
+	/* Errors are identified by text and a thicker border, not by color alone (the palette has no red). */
 	.field__error {
+		display: flex;
+		gap: 6px;
 		font-size: 13px;
+		font-weight: 500;
 		line-height: 1.4;
-		color: #b03a2e;
 	}
-	@media (max-width: 767px) {
+	.field__error[hidden] {
+		display: none;
+	}
+	.field__error::before {
+		content: '!';
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		margin-top: 1px;
+		background: var(--chocolate);
+		color: var(--marfil);
+		font-size: 11px;
+		font-weight: 500;
+	}
+	@media (max-width: 575px) {
 		.field,
 		.field--third {
 			grid-column: 1 / -1;

@@ -1,0 +1,647 @@
+---
+/**
+ * 3-step quote form (champán panel). Same fields, validation and API contract as the previous request form:
+ * every field keeps its `name`, limits come from lib/request-options.ts (shared with POST /api/solicitudes).
+ *
+ *   1. ¿Qué celebras?        tipo_evento (chips with aria-pressed; the <select> is the no-JS control)
+ *   2. ¿Cuándo y dónde?      fecha, hora, invitados, lugar, moneda, presupuesto
+ *   3. ¿Cómo te contactamos? nombre, apellido, pre_celular + celular, correo, mensaje (+ honeypot, Turnstile in phase 5)
+ *
+ * Progress bar (Evento · Fecha · Contacto) and "Paso X de 3" in an aria-live region. Each step is validated before
+ * moving on and focus goes to the first error. On success: "¡Gracias! Recibimos tu solicitud." + "Enviar también
+ * por WhatsApp" with the summary already written.
+ *
+ * Without JavaScript the whole form is shown on one page with native browser validation and a normal POST.
+ * TODO(fase 5): POST /api/solicitudes must also accept application/x-www-form-urlencoded (no-JS) and redirect back
+ * with a confirmation.
+ */
+import {BUSINESS} from '../config';
+import {fill, useTranslations, type Locale} from '../i18n/utils';
+import {LOCALE_TAGS} from '../lib/format';
+import {BUDGETS, budgetLabel, COUNTRY_CODES, CURRENCIES, DEFAULT_CURRENCY, EVENT_TYPES, LIMITS} from '../lib/request-options';
+import Button from './Button.astro';
+import FormField from './FormField.astro';
+
+interface Props {
+	locale: Locale;
+	/** Heading level of the step titles (h3 under the section h2 on the home; h2 under the page h1). */
+	stepHeading?: 'h2' | 'h3';
+}
+const {locale, stepHeading: StepHeading = 'h3'} = Astro.props;
+const t = useTranslations(locale);
+const q = t.quote;
+const f = t.request.fields;
+const budgets = Object.fromEntries(CURRENCIES.map((c) => [c, BUDGETS[c].map((value) => ({value, label: budgetLabel(value, c, locale)}))]));
+const defaultCurrency = DEFAULT_CURRENCY[locale];
+const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/solicitudes`;
+const clientConfig = {
+	locale,
+	localeTag: LOCALE_TAGS[locale],
+	budgets,
+	errors: t.request.errors,
+	whatsapp: {number: BUSINESS.whatsappNumber, ...t.request.whatsapp},
+	endpoint,
+	sending: t.request.sending,
+	limits: LIMITS,
+	stepOf: q.stepOf,
+	sent: q.sent,
+	serviceNote: q.serviceNote,
+};
+const stepTitles = [q.step1, q.step2, q.step3];
+---
+
+<div class="quote-form" data-quote-form data-config={JSON.stringify(clientConfig)}>
+	<div class="quote-form__progress" aria-hidden="true">
+		{
+			q.steps.map((label, i) => (
+				<div class="quote-form__bar" data-bar={i}>
+					<span></span>
+					<p>{label}</p>
+				</div>
+			))
+		}
+	</div>
+	<p class="quote-form__status t-label" aria-live="polite" data-status>{fill(q.stepOf, {current: 1, total: 3})}</p>
+
+	<form method="post" action={endpoint} aria-label={t.request.formLabel}>
+		<input type="hidden" name="idioma" value={locale} />
+
+		<!-- Step 1 -->
+		<fieldset class="quote-form__step" data-step="0" aria-labelledby="quote-step-1">
+			<StepHeading class="quote-form__title" id="quote-step-1" tabindex="-1" data-step-title>{stepTitles[0]}</StepHeading>
+			<div class="quote-form__chips" role="group" aria-labelledby="quote-step-1" data-js-only>
+				{
+					EVENT_TYPES.map((type) => (
+						<button type="button" class="quote-form__chip" data-chip={type} aria-pressed="false">
+							{t.request.eventTypes[type]}
+						</button>
+					))
+				}
+			</div>
+			<p class="quote-form__chip-error" role="alert" data-chip-error hidden>{q.chooseEvent}</p>
+			<div class="quote-form__grid" data-no-js>
+				<FormField id="tipo_evento" label={f.tipoEvento.label} required span="full">
+					<select id="tipo_evento" name="tipo_evento" required>
+						<option value="">{f.tipoEvento.placeholder}</option>
+						{EVENT_TYPES.map((type) => <option value={type}>{t.request.eventTypes[type]}</option>)}
+					</select>
+				</FormField>
+			</div>
+			<div class="quote-form__nav quote-form__nav--end" data-js-only>
+				<Button data-next>{q.next}</Button>
+			</div>
+		</fieldset>
+
+		<!-- Step 2 -->
+		<fieldset class="quote-form__step" data-step="1" aria-labelledby="quote-step-2">
+			<StepHeading class="quote-form__title" id="quote-step-2" tabindex="-1" data-step-title>{stepTitles[1]}</StepHeading>
+			<div class="quote-form__grid">
+				<FormField id="fecha" label={f.fecha.label} span="third">
+					<input id="fecha" name="fecha" type="date" data-check="future" />
+				</FormField>
+				<FormField id="hora" label={f.hora.label} span="third">
+					<input id="hora" name="hora" type="time" />
+				</FormField>
+				<FormField id="invitados" label={f.invitados.label} required span="third">
+					<input id="invitados" name="invitados" type="number" inputmode="numeric" required min={LIMITS.guests[0]} max={LIMITS.guests[1]} step="1" data-check="guests" />
+				</FormField>
+				<FormField id="lugar" label={f.lugar.label} span="full">
+					<input id="lugar" name="lugar" type="text" maxlength={LIMITS.venue} placeholder={f.lugar.placeholder} />
+				</FormField>
+				<FormField id="moneda" label={f.moneda.label} required>
+					<select id="moneda" name="moneda" required data-currency>
+						{CURRENCIES.map((c) => <option value={c} selected={c === defaultCurrency}>{t.request.currencies[c]}</option>)}
+					</select>
+				</FormField>
+				<FormField id="presupuesto" label={f.presupuesto.label} required>
+					<select id="presupuesto" name="presupuesto" required data-budget>
+						{budgets[defaultCurrency].map((b) => <option value={b.value}>{b.label}</option>)}
+					</select>
+				</FormField>
+			</div>
+			<div class="quote-form__nav" data-js-only>
+				<Button variant="outline" class="quote-form__back" data-back>{q.back}</Button>
+				<Button data-next>{q.next}</Button>
+			</div>
+		</fieldset>
+
+		<!-- Step 3 -->
+		<fieldset class="quote-form__step" data-step="2" aria-labelledby="quote-step-3">
+			<StepHeading class="quote-form__title" id="quote-step-3" tabindex="-1" data-step-title>{stepTitles[2]}</StepHeading>
+			<div class="quote-form__grid">
+				<FormField id="nombre" label={f.nombre.label} required>
+					<input id="nombre" name="nombre" type="text" autocomplete="given-name" required maxlength={LIMITS.name} placeholder={f.nombre.placeholder} />
+				</FormField>
+				<FormField id="apellido" label={f.apellido.label} required>
+					<input id="apellido" name="apellido" type="text" autocomplete="family-name" required maxlength={LIMITS.name} placeholder={f.apellido.placeholder} />
+				</FormField>
+				<FormField id="celular" label={f.celular.label} required>
+					<div class="phone">
+						<select name="pre_celular" aria-label={f.celular.countryLabel} class="phone__code">
+							{COUNTRY_CODES.map((code) => <option value={code} title={t.request.countries[code]}>{code}</option>)}
+						</select>
+						<input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" required pattern="[0-9\s\(\)+\-]{7,20}" placeholder={f.celular.placeholder} data-check="phone" />
+					</div>
+				</FormField>
+				<FormField id="correo" label={f.correo.label} required>
+					<input id="correo" name="correo" type="email" autocomplete="email" required maxlength={LIMITS.email} placeholder={f.correo.placeholder} />
+				</FormField>
+				<FormField id="mensaje" label={f.mensaje.label} required span="full">
+					<textarea id="mensaje" name="mensaje" rows="3" required maxlength={LIMITS.message}></textarea>
+				</FormField>
+			</div>
+
+			{/* Honeypot for bots: hidden from people and assistive tech; the server rejects it if filled (phase 5). */}
+			<div class="quote-form__trap" aria-hidden="true">
+				<label>Website <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label>
+			</div>
+			{/* Phase 5: Cloudflare Turnstile widget goes here. */}
+
+			<p class="quote-form__summary" role="alert" data-summary hidden></p>
+			<p class="quote-form__note">{t.request.requiredNote} <span aria-hidden="true">*</span></p>
+
+			<div class="quote-form__nav">
+				<Button variant="outline" class="quote-form__back" data-back data-js-only>{q.back}</Button>
+				<Button type="submit" data-submit><span data-submit-label>{t.request.submit}</span></Button>
+			</div>
+		</fieldset>
+	</form>
+
+	<div class="quote-form__result" data-result hidden tabindex="-1">
+		<StepHeading class="quote-form__title" data-result-title></StepHeading>
+		<p data-result-text></p>
+		<div class="quote-form__nav quote-form__nav--start">
+			<a class="btn-like btn-like--solid" data-wa-link href={`https://wa.me/${BUSINESS.whatsappNumber}`} target="_blank" rel="noopener">
+				<span data-wa-label></span>
+			</a>
+			<button type="button" class="btn-like btn-like--outline" data-restart>{q.restart}</button>
+		</div>
+	</div>
+	<template data-text-success-title>{t.request.success.title}</template>
+	<template data-text-success-text>{t.request.success.text}</template>
+	<template data-text-success-wa>{t.request.whatsappButton}</template>
+	<template data-text-failure-title>{t.request.failure.title}</template>
+	<template data-text-failure-text>{t.request.failure.text}</template>
+	<template data-text-failure-wa>{t.request.whatsappFallback}</template>
+</div>
+
+<script>
+	type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+	type Config = {
+		locale: string;
+		localeTag: string;
+		budgets: Record<string, {value: string; label: string}[]>;
+		errors: Record<string, string>;
+		whatsapp: {number: string; intro: string; lines: Record<string, string>};
+		sending: string;
+		endpoint: string;
+		limits: {phoneDigits: [number, number]; guests: [number, number]};
+		stepOf: string;
+		sent: string;
+		serviceNote: string;
+	};
+
+	const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+	document.querySelectorAll<HTMLElement>('[data-quote-form]').forEach((root) => {
+		const cfg = JSON.parse(root.dataset.config ?? '{}') as Config;
+		const form = root.querySelector('form')!;
+		const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+		const bars = [...root.querySelectorAll<HTMLElement>('[data-bar]')];
+		const status = root.querySelector<HTMLElement>('[data-status]')!;
+		const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+		const submit = root.querySelector<HTMLButtonElement>('[data-submit]')!;
+		const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]')!;
+		const result = root.querySelector<HTMLElement>('[data-result]')!;
+		const eventSelect = form.querySelector<HTMLSelectElement>('#tipo_evento')!;
+		const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-chip]')];
+		const chipError = root.querySelector<HTMLElement>('[data-chip-error]')!;
+		const text = (key: string) => root.querySelector<HTMLTemplateElement>(`[data-text-${key}]`)?.innerHTML ?? '';
+		const controlsIn = (scope: ParentNode) => [...scope.querySelectorAll<Control>('input[id], select[id], textarea[id]')];
+
+		// Enhanced mode: one step at a time, our own messages instead of the browser's.
+		root.classList.add('is-enhanced');
+		form.noValidate = true;
+
+		// Dates in the past are not allowed (local "today").
+		const now = new Date();
+		const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+		form.querySelector<HTMLInputElement>('[data-check="future"]')?.setAttribute('min', today);
+
+		// Budget options follow the currency.
+		const currency = form.querySelector<HTMLSelectElement>('[data-currency]')!;
+		const budget = form.querySelector<HTMLSelectElement>('[data-budget]')!;
+		currency.addEventListener('change', () => {
+			budget.replaceChildren(...(cfg.budgets[currency.value] ?? []).map((b) => new Option(b.label, b.value)));
+		});
+
+		// ---- Validation (same rules as before)
+		const errorFor = (el: Control): string => {
+			const v = el.validity;
+			const check = el.dataset.check;
+			if (v.valueMissing || (el.required && !el.value.trim())) return cfg.errors.required;
+			if (check === 'phone') {
+				const digits = el.value.replace(/\D/g, '').length;
+				const [min, max] = cfg.limits.phoneDigits;
+				if (digits < min || digits > max || /[^\d\s()+-]/.test(el.value)) return cfg.errors.phone;
+			}
+			if (v.typeMismatch && el.type === 'email') return cfg.errors.email;
+			if (check === 'guests' && (v.rangeUnderflow || v.rangeOverflow || v.stepMismatch || v.badInput)) return cfg.errors.guests;
+			if (check === 'future' && v.rangeUnderflow) return cfg.errors.date;
+			if (v.tooLong) return cfg.errors.tooLong;
+			return '';
+		};
+		const show = (el: Control) => {
+			const msg = errorFor(el);
+			const box = root.querySelector<HTMLElement>(`#${el.id}-error`);
+			if (msg) el.setAttribute('aria-invalid', 'true');
+			else el.removeAttribute('aria-invalid');
+			if (box) {
+				box.textContent = msg;
+				box.hidden = !msg;
+				if (msg) el.setAttribute('aria-describedby', box.id);
+				else el.removeAttribute('aria-describedby');
+			}
+			return !msg;
+		};
+		controlsIn(form).forEach((el) => {
+			el.addEventListener('blur', () => {
+				if (el.value || el.dataset.touched) show(el);
+				el.dataset.touched = '1';
+			});
+			el.addEventListener('input', () => {
+				if (el.hasAttribute('aria-invalid')) show(el);
+			});
+		});
+
+		// ---- Step 1 chips drive the (hidden) select
+		const pickEvent = (value: string) => {
+			eventSelect.value = value;
+			chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.chip === value)));
+			chipError.hidden = true;
+		};
+		chips.forEach((chip) => chip.addEventListener('click', () => pickEvent(chip.dataset.chip ?? '')));
+
+		/** Returns the first invalid element of a step (null when the step is valid). */
+		const validateStep = (index: number): HTMLElement | null => {
+			if (index === 0) {
+				if (eventSelect.value) return null;
+				chipError.hidden = false;
+				return chips[0] ?? eventSelect;
+			}
+			const invalid = controlsIn(steps[index]).filter((el) => !show(el));
+			return invalid[0] ?? null;
+		};
+
+		// ---- Navigation
+		let current = 0;
+		const goTo = (index: number, focusTitle = true) => {
+			current = index;
+			steps.forEach((s, i) => (s.hidden = i !== index));
+			bars.forEach((b, i) => b.classList.toggle('is-done', i <= index));
+			status.textContent = fill(cfg.stepOf, {current: index + 1, total: steps.length});
+			if (focusTitle) {
+				// Keep the progress bar in view (on mobile the new step is often shorter than the last one).
+				if (root.getBoundingClientRect().top < 0) root.scrollIntoView({block: 'start'});
+				steps[index].querySelector<HTMLElement>('[data-step-title]')?.focus({preventScroll: true});
+			}
+			window.dispatchEvent(new Event('layout:changed'));
+		};
+		root.querySelectorAll('[data-next]').forEach((b) =>
+			b.addEventListener('click', () => {
+				const bad = validateStep(current);
+				if (bad) bad.focus();
+				else goTo(current + 1);
+			}),
+		);
+		root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => goTo(current - 1)));
+		goTo(0, false);
+
+		// ---- "Cotizar este servicio" (Services.astro) notes the service in the message.
+		const noteService = (label?: string) => {
+			if (!label) return;
+			const message = form.querySelector<HTMLTextAreaElement>('#mensaje')!;
+			const note = fill(cfg.serviceNote, {service: label});
+			if (!message.value.includes(note)) message.value = message.value ? `${note}\n${message.value}` : note;
+		};
+		window.addEventListener('quote:service', (e) => noteService((e as CustomEvent<{label?: string}>).detail?.label));
+		try {
+			const saved = JSON.parse(sessionStorage.getItem('gic-quote-service') ?? 'null') as {label?: string} | null;
+			if (saved && location.hash) noteService(saved.label);
+			sessionStorage.removeItem('gic-quote-service');
+		} catch {
+			/* storage unavailable */
+		}
+
+		// ---- WhatsApp summary
+		const whatsappUrl = () => {
+			const data = new FormData(form);
+			const pick = (name: string) => String(data.get(name) ?? '').trim();
+			const optionText = (id: string) => form.querySelector<HTMLSelectElement>(`#${id}`)?.selectedOptions[0]?.text ?? '';
+			const fmtDate = (iso: string) => {
+				const [y, m, d] = iso.split('-').map(Number);
+				return y ? new Intl.DateTimeFormat(cfg.localeTag, {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(Date.UTC(y, m - 1, d))) : '';
+			};
+			const fmtTime = (hhmm: string) => {
+				const [h, min] = hhmm.split(':').map(Number);
+				return hhmm ? new Intl.DateTimeFormat(cfg.localeTag, {timeStyle: 'short', timeZone: 'UTC'}).format(new Date(Date.UTC(2000, 0, 1, h, min))) : '';
+			};
+			const L = cfg.whatsapp.lines;
+			const rows: [string, string][] = [
+				[L.nombre, `${pick('nombre')} ${pick('apellido')}`.trim()],
+				[L.celular, `${pick('pre_celular')} ${pick('celular')}`.trim()],
+				[L.correo, pick('correo')],
+				[L.tipoEvento, pick('tipo_evento') ? optionText('tipo_evento') : ''],
+				[L.lugar, pick('lugar')],
+				[L.fecha, fmtDate(pick('fecha'))],
+				[L.hora, fmtTime(pick('hora'))],
+				[L.invitados, pick('invitados')],
+				[L.presupuesto, optionText('presupuesto')],
+				[L.mensaje, pick('mensaje')],
+			];
+			const body = [cfg.whatsapp.intro, '', ...rows.filter(([, v]) => v).map(([k, v]) => `*${k}:* ${v}`)].join('\n');
+			return `https://wa.me/${cfg.whatsapp.number}?text=${encodeURIComponent(body)}`;
+		};
+
+		const showResult = (kind: 'success' | 'failure') => {
+			root.querySelector('[data-result-title]')!.textContent = text(`${kind}-title`);
+			root.querySelector('[data-result-text]')!.textContent = text(`${kind}-text`);
+			root.querySelector('[data-wa-label]')!.textContent = text(`${kind}-wa`);
+			root.querySelector<HTMLAnchorElement>('[data-wa-link]')!.href = whatsappUrl();
+			result.dataset.kind = kind;
+			result.hidden = false;
+			if (kind === 'success') {
+				form.hidden = true;
+				bars.forEach((b) => b.classList.add('is-done'));
+				status.textContent = cfg.sent;
+			}
+			result.focus();
+			window.dispatchEvent(new Event('layout:changed'));
+		};
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			// Every step is checked again; the first one with an error is reopened.
+			for (let i = 0; i < steps.length; i++) {
+				const bad = validateStep(i);
+				if (bad) {
+					if (i !== current) goTo(i, false);
+					if (i === steps.length - 1) {
+						summary.textContent = cfg.errors.summary;
+						summary.hidden = false;
+					}
+					bad.focus();
+					return;
+				}
+			}
+			summary.hidden = true;
+			const original = submitLabel.textContent;
+			submit.disabled = true;
+			submitLabel.textContent = cfg.sending;
+			try {
+				const payload = Object.fromEntries(new FormData(form).entries());
+				const res = await fetch(cfg.endpoint, {
+					method: 'POST',
+					headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+					body: JSON.stringify({...payload, idioma: cfg.locale}),
+				});
+				showResult(res.ok ? 'success' : 'failure');
+			} catch {
+				showResult('failure');
+			} finally {
+				submit.disabled = false;
+				submitLabel.textContent = original;
+			}
+		});
+
+		root.querySelector('[data-restart]')?.addEventListener('click', () => {
+			form.reset();
+			currency.dispatchEvent(new Event('change'));
+			pickEvent('');
+			controlsIn(form).forEach((el) => {
+				el.removeAttribute('aria-invalid');
+				delete el.dataset.touched;
+			});
+			root.querySelectorAll<HTMLElement>('.field__error').forEach((b) => (b.hidden = true));
+			result.hidden = true;
+			form.hidden = false;
+			goTo(0);
+		});
+	});
+</script>
+
+<style>
+	.quote-form {
+		background: var(--champan);
+		padding: 40px clamp(24px, 4vw, 48px);
+	}
+	.quote-form__progress {
+		display: flex;
+		gap: 8px;
+		margin-bottom: 28px;
+	}
+	/*
+	 * html.js (set in BaseLayout <head>) = the stepper will run: its layout applies from the first paint, so the
+	 * page does not jump when the script starts. Without JS everything below keeps the one-page form.
+	 */
+	.quote-form__progress,
+	.quote-form__status {
+		display: none;
+	}
+	:global(html.js) .quote-form__progress {
+		display: flex;
+	}
+	:global(html.js) .quote-form__status {
+		display: block;
+		margin-bottom: 8px;
+	}
+	:global(html.js) .quote-form:not(.is-enhanced) [data-step]:not([data-step='0']) {
+		display: none;
+	}
+	.quote-form__bar {
+		flex: 1;
+	}
+	.quote-form__bar span {
+		display: block;
+		height: 2px;
+		background: var(--caqui);
+		transition: background-color 0.3s ease;
+	}
+	.quote-form__bar.is-done span {
+		background: var(--chocolate);
+	}
+	.quote-form__bar p {
+		margin-top: 10px;
+		font-size: 13px;
+	}
+
+	.quote-form__step {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+	:global(html:not(.js)) .quote-form__step + .quote-form__step {
+		margin-top: 48px;
+		padding-top: 40px;
+		border-top: 1px solid var(--caqui);
+	}
+	.quote-form__title {
+		margin-bottom: 24px;
+		font-family: var(--font-heading);
+		font-weight: 300;
+		font-size: 28px;
+		line-height: 1.2;
+	}
+	.quote-form__title:focus {
+		outline: none;
+	}
+	.quote-form__title:focus-visible {
+		outline: 2px solid currentColor;
+	}
+
+	/* No JS: chips and step buttons are hidden, the select is used. With JS: the opposite. */
+	:global(html:not(.js)) .quote-form [data-js-only],
+	:global(html.js) .quote-form [data-no-js] {
+		display: none;
+	}
+
+	.quote-form__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.quote-form__chip {
+		min-height: 44px;
+		padding: 0 16px;
+		background: var(--marfil);
+		border: 1px solid var(--caqui);
+		font-size: 14px;
+		transition:
+			background-color 0.3s ease,
+			color 0.3s ease,
+			border-color 0.3s ease;
+	}
+	.quote-form__chip:hover {
+		border-color: var(--chocolate);
+	}
+	.quote-form__chip[aria-pressed='true'] {
+		background: var(--chocolate);
+		border-color: var(--chocolate);
+		color: var(--marfil);
+	}
+	.quote-form__chip-error,
+	.quote-form__summary {
+		margin-top: 16px;
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.quote-form__grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 18px 16px;
+	}
+	.quote-form :global(input),
+	.quote-form :global(select),
+	.quote-form :global(textarea) {
+		width: 100%;
+		min-height: 48px;
+		padding: 0 14px;
+		border: 1px solid var(--cacao);
+		background: var(--marfil);
+		color: var(--chocolate);
+		font-size: 15px;
+	}
+	.quote-form :global(textarea) {
+		padding: 12px 14px;
+		resize: vertical;
+		min-height: 96px;
+	}
+	.quote-form :global(input:focus-visible),
+	.quote-form :global(select:focus-visible),
+	.quote-form :global(textarea:focus-visible) {
+		outline: 2px solid var(--chocolate);
+		outline-offset: 0;
+		border-color: var(--chocolate);
+	}
+	.quote-form :global([aria-invalid='true']) {
+		border: 2px solid var(--chocolate);
+	}
+	.quote-form :global(::placeholder) {
+		color: var(--cacao);
+		opacity: 1;
+	}
+	.phone {
+		display: flex;
+	}
+	.quote-form .phone :global(.phone__code) {
+		width: 92px;
+		flex: none;
+		border-right: 0;
+		background: var(--champan);
+	}
+	.quote-form__trap {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+	.quote-form__note {
+		margin-top: 20px;
+		font-size: 13px;
+	}
+
+	.quote-form__nav {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 32px;
+	}
+	.quote-form__nav--end {
+		justify-content: flex-end;
+	}
+	.quote-form__nav--start {
+		justify-content: flex-start;
+	}
+	:global(html:not(.js)) .quote-form__nav {
+		justify-content: flex-end;
+	}
+	.quote-form__nav :global(.quote-form__back) {
+		border-color: var(--cacao);
+		padding: 0 24px;
+	}
+
+	.quote-form__result p {
+		font-size: 16px;
+	}
+	/* Result actions are a link + a button styled like Button.astro (solid / outline). */
+	.btn-like {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--btn-h);
+		padding: 0 24px;
+		border: 1px solid var(--chocolate);
+		font-size: var(--fs-btn);
+		letter-spacing: 0.04em;
+		transition:
+			background-color 0.3s ease,
+			border-color 0.3s ease;
+	}
+	.btn-like--solid {
+		background: var(--chocolate);
+		color: var(--marfil);
+	}
+	.btn-like--solid:hover {
+		background: var(--cacao);
+		border-color: var(--cacao);
+	}
+	.btn-like--outline {
+		border-color: var(--cacao);
+	}
+	.btn-like--outline:hover {
+		border-color: var(--chocolate);
+	}
+</style>

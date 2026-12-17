@@ -1,50 +1,53 @@
 ---
 /**
- * Testimonials: two blush cards side by side on desktop; swipeable slider (scroll-snap + arrows) on mobile.
- * Add more by appending to testimonials.items in both dictionaries and their photo in PHOTOS.
+ * Testimonials — added over the approved proposal (see PENDIENTES.md), between Gallery and Team.
+ * Champán band; each testimonial opens with a short verbatim fragment in Garamond italic (`highlight`),
+ * then the full text in Inter and the name. TODO(cliente): confirm the chosen fragments.
+ * - Up to 2 testimonials: all are shown side by side (no carousel).
+ * - 3 or more: one at a time with previous/next buttons (aria-label, no autoplay), announced politely.
+ *   Without JavaScript all of them are listed.
+ * Add more by appending to testimonials.items in both dictionaries.
  */
-import type {ImageMetadata} from 'astro';
-import {Image} from 'astro:assets';
-import {fill, useTranslations, type Locale} from '../i18n/utils';
-import davianaManuel from '../assets/fotos/testimonio-daviana-manuel.jpg';
-import gloryAndres from '../assets/fotos/testimonio-glory-andres.jpg';
-import Ornament from './Ornament.astro';
-import SectionTitle from './SectionTitle.astro';
+import {useTranslations, type Locale} from '../i18n/utils';
+import Icon from './Icon.astro';
 
 interface Props {
 	locale: Locale;
 }
 const {locale} = Astro.props;
 const t = useTranslations(locale);
-// TODO(cliente): confirm which photo belongs to each couple.
-const PHOTOS: Record<string, ImageMetadata> = {'daviana-manuel': davianaManuel, 'glory-andres': gloryAndres};
+const items = t.testimonials.items;
+const carousel = items.length > 2;
 ---
 
-<section class="section testimonials">
+<section class="section testimonials band-champan" aria-labelledby="testimonials-title" data-testimonials={carousel ? '' : undefined}>
 	<div class="container">
 		<div class="testimonials__head">
-			<SectionTitle subtitle={t.testimonials.subtitle} title={t.testimonials.title} />
-			<div class="testimonials__nav">
-				<button type="button" data-testi-prev aria-label={t.testimonials.prev}>‹</button>
-				<button type="button" data-testi-next aria-label={t.testimonials.next}>›</button>
-			</div>
-		</div>
-		<ul class="testimonials__track" data-testi-track>
+			<h2 class="t-section reveal" id="testimonials-title">{t.testimonials.title}</h2>
 			{
-				t.testimonials.items.map((item) => (
-					<li class="testi-card">
-						<Ornament variant="sprig" class="testi-card__ornament" />
-						<Image
-							class="testi-card__photo"
-							src={PHOTOS[item.id]}
-							alt={fill(t.testimonials.photoAlt, {name: item.name})}
-							widths={[200, 400]}
-							sizes="200px"
-						/>
-						<h3 class="testi-card__name">{item.name}</h3>
-						<blockquote class="testi-card__text">
-							<p>{item.text}</p>
-						</blockquote>
+				carousel && (
+					<div class="testimonials__nav" data-testi-nav hidden>
+						<button type="button" data-testi-prev aria-label={t.testimonials.prev}>
+							<Icon name="chevron-left" size={20} />
+						</button>
+						<button type="button" data-testi-next aria-label={t.testimonials.next}>
+							<Icon name="chevron-right" size={20} />
+						</button>
+					</div>
+				)
+			}
+		</div>
+		<ul class:list={['testimonials__list', carousel ? 'is-carousel' : `has-${items.length}`]} aria-live={carousel ? 'polite' : undefined} data-testi-list>
+			{
+				items.map((item) => (
+					<li class="testimonial reveal">
+						<figure>
+							<blockquote class="testimonial__text">
+								<p class="testimonial__highlight" aria-hidden="true">{item.highlight}</p>
+								<p>{item.text}</p>
+							</blockquote>
+							<figcaption class="testimonial__name">{item.name}</figcaption>
+						</figure>
 					</li>
 				))
 			}
@@ -53,94 +56,87 @@ const PHOTOS: Record<string, ImageMetadata> = {'daviana-manuel': davianaManuel, 
 </section>
 
 <script>
-	document.querySelectorAll<HTMLElement>('.testimonials').forEach((section) => {
-		const track = section.querySelector<HTMLElement>('[data-testi-track]');
-		if (!track) return;
-		const step = (dir: number) => {
-			const card = track.firstElementChild as HTMLElement | null;
-			track.scrollBy({left: dir * ((card?.offsetWidth ?? 300) + 24), behavior: 'smooth'});
+	document.querySelectorAll<HTMLElement>('[data-testimonials]').forEach((section) => {
+		const list = section.querySelector<HTMLElement>('[data-testi-list]');
+		const nav = section.querySelector<HTMLElement>('[data-testi-nav]');
+		if (!list || !nav) return;
+		const slides = [...list.children] as HTMLElement[];
+		let current = 0;
+		const show = (index: number) => {
+			current = (index + slides.length) % slides.length;
+			slides.forEach((s, i) => (s.hidden = i !== current));
+			window.dispatchEvent(new Event('layout:changed'));
 		};
-		section.querySelector('[data-testi-prev]')?.addEventListener('click', () => step(-1));
-		section.querySelector('[data-testi-next]')?.addEventListener('click', () => step(1));
+		nav.hidden = false;
+		show(0);
+		section.querySelector('[data-testi-prev]')?.addEventListener('click', () => show(current - 1));
+		section.querySelector('[data-testi-next]')?.addEventListener('click', () => show(current + 1));
 	});
 </script>
 
 <style>
 	.testimonials__head {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: flex-end;
 		justify-content: space-between;
+		gap: 24px;
+		margin-bottom: 56px;
 	}
 	.testimonials__nav {
+		display: flex;
+		gap: 8px;
+	}
+	.testimonials__nav[hidden] {
 		display: none;
-		gap: 10px;
 	}
 	.testimonials__nav button {
-		width: 44px;
-		height: 44px;
-		border: 1px solid var(--color-accent);
-		color: var(--color-accent);
-		font-size: 24px;
-		line-height: 1;
-	}
-	.testimonials__track {
+		width: 48px;
+		height: 48px;
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 24px;
-		margin-top: 60px;
-		align-items: start;
+		place-items: center;
+		border: 1px solid var(--caqui);
+		transition: border-color 0.3s ease;
 	}
-	.testi-card {
-		position: relative;
-		overflow: hidden;
-		padding: 45px 40px;
-		background: var(--color-bg-soft-70);
-		text-align: center;
+	.testimonials__nav button:hover {
+		border-color: var(--chocolate);
 	}
-	.testimonials :global(.testi-card__ornament) {
-		position: absolute;
-		right: 20px;
-		top: 20px;
-		width: 70px;
-		opacity: 0.6;
+	.testimonials__list {
+		display: grid;
+		gap: 48px;
 	}
-	.testimonials :global(.testi-card__photo) {
-		width: 200px;
-		height: 200px;
-		margin: 0 auto;
-		border-radius: 50%;
-		object-fit: cover;
+	.testimonials__list.has-2 {
+		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+		gap: 64px;
 	}
-	.testi-card__name {
-		margin: 30px 0 22px;
-		font-size: 30px;
-		line-height: 1.2;
-		color: var(--color-heading);
-	}
-	.testi-card__text {
+	.testimonial figure {
 		margin: 0;
-		font-size: 16px;
-		line-height: 26.672px;
-		color: var(--color-text);
+		padding-top: 32px;
+		border-top: 1px solid var(--caqui);
 	}
-	@media (max-width: 991px) {
-		.testimonials__nav {
-			display: flex;
-		}
-		.testimonials__track {
-			display: flex;
-			overflow-x: auto;
-			scroll-snap-type: x mandatory;
-			scrollbar-width: none;
-			margin-top: 40px;
-		}
-		.testimonials__track::-webkit-scrollbar {
-			display: none;
-		}
-		.testi-card {
-			flex: 0 0 min(360px, 92%);
-			scroll-snap-align: center;
-			padding: 40px 30px;
+	.testimonial__text {
+		margin: 0;
+		max-width: 34em;
+		font-size: var(--fs-body-sm);
+		line-height: 1.7;
+	}
+	.testimonial__highlight {
+		margin-bottom: 20px;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: var(--fs-quote);
+		line-height: 1.15;
+	}
+	.testimonial__name {
+		margin-top: 24px;
+		font-size: 14px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+	}
+	@media (max-width: 575px) {
+		.testimonials__list.has-2 {
+			grid-template-columns: 1fr;
+			gap: 48px;
 		}
 	}
 </style>

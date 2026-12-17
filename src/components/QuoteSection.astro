@@ -1,0 +1,111 @@
+---
+/**
+ * #cotizar — the quote block, shared by the home (h2) and /nueva-solicitud · /en/request (h1).
+ * Left: title, short phrase and the contact list (WhatsApp, e-mail, hours) separated by caqui lines.
+ * Right: the 3-step form on a champán panel (QuoteForm.astro).
+ */
+import {BUSINESS} from '../config';
+import {SECTIONS, useTranslations, type Locale} from '../i18n/utils';
+import QuoteForm from './QuoteForm.astro';
+import {whatsappUrl} from '../lib/whatsapp';
+
+interface Props {
+	locale: Locale;
+	/** `page` = the section is the page itself: the title becomes the h1. */
+	as?: 'section' | 'page';
+}
+const {locale, as = 'section'} = Astro.props;
+const t = useTranslations(locale);
+const q = t.quote;
+const Title = as === 'page' ? 'h1' : 'h2';
+---
+
+<section class="section quote bg-laurel" id={SECTIONS.quote[locale]} aria-labelledby="quote-title">
+	<div class="container quote__grid">
+		<div class="quote__intro">
+			<Title class="t-section reveal" id="quote-title">{q.title}</Title>
+			<p class="quote__lead reveal">{q.lead}</p>
+			<dl class="quote__contact reveal" aria-label={q.contactLabel}>
+				<div>
+					<dt>{q.whatsapp}</dt>
+					<dd><a href={whatsappUrl(t.floating.messages[as === 'page' ? 'request' : 'home'])} target="_blank" rel="noopener">{BUSINESS.whatsappDisplay}</a></dd>
+				</div>
+				<div>
+					<dt>{q.email}</dt>
+					<dd><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></dd>
+				</div>
+				<div>
+					<dt>{q.hours}</dt>
+					<dd>{q.hoursValue}</dd>
+				</div>
+			</dl>
+		</div>
+		<div class="quote__panel">
+			<QuoteForm locale={locale} stepHeading={as === 'page' ? 'h2' : 'h3'} />
+		</div>
+	</div>
+</section>
+
+<style>
+	.quote__grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 64px;
+	}
+	.quote__intro {
+		flex: 1 1 340px;
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+	.quote__lead {
+		max-width: 420px;
+		font-size: 17px;
+	}
+	.quote__contact {
+		max-width: 420px;
+		margin: 16px 0 0;
+		font-size: var(--fs-body-sm);
+	}
+	.quote__contact div {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 16px;
+		min-height: 53px;
+		padding: 4px 0;
+		border-top: 1px solid var(--caqui);
+	}
+	.quote__contact div:last-child {
+		border-bottom: 1px solid var(--caqui);
+	}
+	.quote__contact dd {
+		margin: 0;
+	}
+	.quote__contact a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-color: var(--caqui);
+	}
+	.quote__contact a:hover,
+	.quote__contact a:focus-visible {
+		text-decoration-color: currentColor;
+		text-decoration-thickness: 2px;
+	}
+	.quote__panel {
+		flex: 1.4 1 460px;
+		min-width: 0;
+	}
+	@media (max-width: 575px) {
+		.quote__grid {
+			gap: 48px;
+		}
+		.quote__panel {
+			flex-basis: 100%;
+		}
+	}
+</style>

@@ -6,66 +6,75 @@
   },
   "a11y": {
     "skipToContent": "Skip to content",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
     "mainNav": "Main navigation",
-    "quickNav": "Quick access",
     "languageSwitcher": "Change language",
     "home": "GIC Events, go to home page",
     "instagram": "GIC Events on Instagram",
-    "email": "Email GIC Events"
-  },
-  "topbar": {
-    "schedule": "Hours: 8:00 a.m. - 5:00 p.m.",
-    "visit": "Visit us:"
+    "email": "Email GIC Events",
+    "mobileNav": "Mobile menu"
   },
   "nav": {
-    "about": "ABOUT US",
-    "team": "OUR TEAM",
-    "services": "SERVICES",
-    "contact": "CONTACT",
-    "cta": "CONTACT US!",
-    "menu": "MENU",
-    "quickAccess": "Quick access",
+    "about": "About",
+    "services": "Services",
+    "gallery": "Gallery",
+    "team": "Team",
+    "contact": "Contact",
+    "cta": "Get a quote",
+    "menu": "Menu",
+    "close": "Close",
     "login": "Login"
   },
+  "intro": {
+    "tagline": "Events & Wedding Planners · República Dominicana",
+    "skip": "Skip intro"
+  },
   "footer": {
-    "contactTitle": "Contact Information",
-    "whatsappLabel": "WhatsApp:",
-    "emailLabel": "E-mail:",
-    "addressLabel": "Address:",
+    "tagline": "Events & Wedding Planners in the Dominican Republic.",
+    "contactTitle": "Contact",
+    "navTitle": "Navigation",
+    "followTitle": "Follow us",
     "address": "Dominican Republic",
-    "infoTitle": "Information",
-    "linkTeam": "Our Team",
-    "linkContact": "Contact",
-    "linkAbout": "About Us",
-    "linkServices": "Services",
-    "ctaTitle": "CONTACT US!",
-    "cta": "CONTACT US!",
-    "copyright": "Copyright © 2024 - {year} GIC Events. All Rights Reserved."
+    "instagram": "Instagram @gic.events",
+    "copyright": "© {year} GIC Events & Weddings. All rights reserved."
   },
   "about": {
-    "subtitle": "ABOUT US",
-    "title": "CREATING MEMORABLE MOMENTS",
     "text": "We create the event of your dreams, giving you solutions that go beyond your needs and expectations.",
-    "button": "Contact us and get to know us!"
+    "more": "Meet us",
+    "valuesLabel": "Our values",
+    "values": [
+      {
+        "title": "Discipline",
+        "text": "Schedules, rehearsals and logistics sorted out before the big day."
+      },
+      {
+        "title": "Detail",
+        "text": "Every supplier, every table and every flower, checked by our team."
+      },
+      {
+        "title": "Elegance",
+        "text": "Understated, timeless designs that feel like yours."
+      }
+    ],
+    "countersLabel": "Our events",
+    "photoAlt": "The GIC Events team in their uniforms"
   },
   "hero": {
-    "brand": "GIC EVENTS",
-    "line1": "Events & Wedding",
-    "line2": "Planners",
-    "place": "Dominican Republic",
-    "button": "CONTACT US!",
-    "photoAlt": "Wedding table decorated with candles and white flowers"
+    "title": "Creating memorable moments",
+    "subtitle": "Wedding, social and corporate event planning in the Dominican Republic.",
+    "quote": "Request a quote",
+    "work": "See our work",
+    "photoAlt": "Wedding table with candlesticks, lit candles and white flowers"
   },
   "services": {
-    "subtitle": "FIND YOUR SPOT",
-    "title": "DISCOVER OUR SERVICES",
+    "title": "Our services",
+    "lead": "From the first sketch to the last guest: we design, coordinate and serve every part of your event.",
+    "cta": "Get a quote for this service",
+    "ctaLabel": "Get a quote for {service}",
     "items": [
       {
         "id": "decoracion",
-        "title": "Design & Decor",
-        "alt": "Floral arch at an outdoor wedding",
+        "title": "Design and decor",
+        "alt": "Garden ceremony under an arch of greenery",
         "points": [
           "Vendor arrival and departure.",
           "Design, planning and execution.",
@@ -76,7 +85,7 @@
       {
         "id": "logistica",
         "title": "Logistics",
-        "alt": "Event setup with decorated tables",
+        "alt": "Lounge corner with green armchairs, a white table and flowers",
         "points": [
           "Art direction and production of printed designs.",
           "Vendor coordination.",
@@ -88,8 +97,8 @@
       },
       {
         "id": "catering",
-        "title": "Catering & Mixology",
-        "alt": "Dessert table detail",
+        "title": "Catering and mixology",
+        "alt": "Table setting with candlesticks, candles and white orchids",
         "points": [
           "Dessert services.",
           "Waitstaff and bar services.",
@@ -100,39 +109,33 @@
     ]
   },
   "video": {
-    "subtitle": "ENJOY YOUR MOMENTS",
     "title": "WE TURN YOUR DREAMS INTO REALITY",
     "play": "Play the GIC Events video",
-    "close": "Close the video",
-    "previewAlt": "Couple next to the cake at a reception decorated with flowers"
+    "close": "Close the video"
   },
   "counters": {
     "items": [
       {
         "value": 25,
-        "label": "Weddings per year"
+        "label": "weddings a year"
       },
       {
         "value": 28,
-        "label": "Baptisms"
+        "label": "baptisms"
       },
       {
         "value": 150,
-        "label": "Baby Showers"
+        "label": "baby showers"
       },
       {
         "value": 100,
-        "label": "Birthdays"
+        "label": "birthdays"
       }
     ],
     "prefix": "+"
   },
-  "marquee": {
-    "text": "GIC EVENTS & WEDDINGS"
-  },
   "gallery": {
-    "subtitle": "THERE IS SOMETHING FOR EVERYONE",
-    "title": "UNFORGETTABLE MOMENTS!",
+    "title": "Unforgettable moments",
     "filtersLabel": "Filter the gallery by event type",
     "filters": {
       "todas": "All",
@@ -147,7 +150,13 @@
     "prev": "Previous",
     "next": "Next",
     "close": "Close",
-    "counter": "{current} of {total}"
+    "counter": "{current} of {total}",
+    "video": "Watch video",
+    "carouselLabel": "Photos of our events",
+    "prevSlide": "Previous photo",
+    "nextSlide": "Next photo",
+    "pause": "Pause the carousel",
+    "resume": "Resume the carousel"
   },
   "cta": {
     "subtitle": "LET US KNOW IF YOU'RE COMING",
@@ -155,23 +164,28 @@
     "button": "CONTACT US!"
   },
   "testimonials": {
-    "subtitle": "FEEDBACKS",
     "title": "Testimonials",
     "items": [
       {
         "id": "daviana-manuel",
         "name": "Daviana & Manuel",
+        "highlight": "Everything turned out so beautiful and perfect.",
         "text": "“We were very afraid because we had so little time, and of finding someone who understood us and made the process so easy. People tell us everything turned out so beautiful and perfect, and that was thanks to you. We hope every couple lets themselves be guided by your trust and your amazing team.”"
       },
       {
         "id": "glory-andres",
         "name": "Glory & Andrés",
+        "highlight": "It was a dream come true.",
         "text": "“It was a dream come true: the decor was gorgeous, the organization was spot on, your patience with me and with the budget, the way you dealt with the venue owner… the party was everything I, and any woman, could ever dream of. We are so happy we cannot put it into words; everything went perfectly and there is nothing we could complain about. Choosing you to organize our special day was the best decision.”"
       }
     ],
-    "photoAlt": "Photo of {name}",
     "prev": "Previous testimonial",
     "next": "Next testimonial"
+  },
+  "teamBand": {
+    "title": "A team that cares for every detail",
+    "button": "Meet the team",
+    "photoAlt": "The GIC Events team by a pool"
   },
   "faq": {
     "subtitle": "FAQ",
@@ -207,7 +221,12 @@
   },
   "floating": {
     "whatsapp": "Message us on WhatsApp",
-    "scrollTop": "Back to top"
+    "scrollTop": "Back to top",
+    "messages": {
+      "home": "Hi GIC Events, I saw your website and would like information about my event.",
+      "team": "Hi GIC Events, I met your team on your website and would like information about my event.",
+      "request": "Hi GIC Events, I would rather tell you about my event here."
+    }
   },
   "team": {
     "metaTitle": "Our Team",
@@ -220,8 +239,8 @@
         "name": "Gabriela",
         "role": "FOUNDER AND CREATOR",
         "bio": [
-          "She is the lead event planner of the company she founded in 2020. God has been present every step of the way.",
-          "Her greatest passion is bringing events to life, seeing dreams come true and enjoying the process, handling any setback calmly, confidently and peacefully. Few things stress or worry Gabriela; even so, she always makes sure the whole team can grow with excellence, be happy in what they do, think optimistically and always aspire to and believe in excellence. Her dedication and love show in everyone who is part of this wonderful family. Gabriela loves to eat and try new places to eat!"
+          "She is the lead event planner and founded the company in 2020. God has been present every step of the way.",
+          "Her greatest passion is bringing events to life, seeing dreams come true and enjoying the process, handling any setback calmly, confidently and peacefully. Few things stress or worry Gabriela; even so, she always makes sure the whole team can grow with excellence, be happy in what they do, think optimistically and always aspire to and believe in excellence. Her dedication and love show in everyone who is part of this wonderful family. Gabriela loves good food and trying new restaurants!"
         ]
       },
       {
@@ -235,15 +254,33 @@
       }
     ]
   },
+  "quote": {
+    "title": "Get a quote for your event",
+    "lead": "Tell us what you are celebrating and we will send you a tailor-made proposal. It takes three steps.",
+    "contactLabel": "Contact details",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "hours": "Hours",
+    "hoursValue": "8:00 a.m. – 5:00 p.m.",
+    "steps": [
+      "Event",
+      "Date",
+      "Contact"
+    ],
+    "stepOf": "Step {current} of {total}",
+    "sent": "Request sent",
+    "step1": "What are you celebrating?",
+    "step2": "When and where?",
+    "step3": "How can we reach you?",
+    "chooseEvent": "Choose a type of event to continue.",
+    "next": "Continue",
+    "back": "Back",
+    "restart": "New request",
+    "serviceNote": "I am interested in the {service} service."
+  },
   "request": {
     "metaTitle": "Contact",
     "metaDescription": "Tell us about your wedding or event in the Dominican Republic and we will get back to you with a proposal.",
-    "homeLink": "Go to the GIC Events home page",
-    "heading": [
-      "Interested in one of",
-      "our services?",
-      "Contact us!"
-    ],
     "phrase": "Taking care of every detail is, without a doubt, the key to turning your special days into unforgettable experiences!",
     "requiredNote": "Required fields are marked with this symbol:",
     "formLabel": "Request form",
@@ -267,7 +304,7 @@
       },
       "tipoEvento": {
         "label": "Event type:",
-        "placeholder": "Select an event type..."
+        "placeholder": "Select an event type…"
       },
       "lugar": {
         "label": "Venue:",
@@ -356,5 +393,11 @@
       }
     }
   },
-  "copyrightShort": "Copyright © {year} GIC Events. All rights reserved."
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "This page does not exist",
+    "text": "The link may be mistyped, or the page may have moved.",
+    "home": "Go to the home page",
+    "quote": "Get a quote"
+  }
 }
