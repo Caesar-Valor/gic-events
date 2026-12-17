@@ -1,7 +1,7 @@
 ---
 /**
  * Testimonials — added over the approved proposal (see PENDIENTES.md), between Gallery and Team.
- * Champán band. Each testimonial shows the couple's wedding photo (the same photos as in the gallery, as on the
+ * Arena band. Each testimonial shows the couple's wedding photo (the same photos as in the gallery, as on the
  * current site) with a marfil panel overlapping its lower edge: a short verbatim fragment in Garamond italic
  * (`highlight`), the full text in Inter and the names. The second column sits lower (editorial rhythm).
  * TODO(cliente): confirm the chosen fragments. Photos per testimonial id: PHOTOS below (no photo = text only).
@@ -32,10 +32,10 @@ const items = t.testimonials.items;
 const carousel = items.length > 2;
 ---
 
-<section class="section testimonials band-champan" aria-labelledby="testimonials-title" data-testimonials={carousel ? '' : undefined}>
+<section class="section testimonials band-arena" aria-labelledby="testimonials-title" data-testimonials={carousel ? '' : undefined}>
 	<div class="container">
 		<div class="testimonials__head">
-			<h2 class="t-section reveal" id="testimonials-title">{t.testimonials.title}</h2>
+			<h2 class="t-section" id="testimonials-title">{t.testimonials.title}</h2>
 			{
 				carousel && (
 					<div class="testimonials__nav" data-testi-nav hidden>
@@ -55,11 +55,11 @@ const carousel = items.length > 2;
 					<li class:list={['testimonial', PHOTOS[item.id] && 'has-photo']}>
 						<figure>
 							{PHOTOS[item.id] && (
-								<div class="testimonial__media curtain">
+								<div class="testimonial__media">
 									<Image src={PHOTOS[item.id]} alt={item.photoAlt} widths={[420, 640, 900, 1200]} sizes="(max-width: 767px) 90vw, 560px" />
 								</div>
 							)}
-							<div class="testimonial__body reveal">
+							<div class="testimonial__body">
 								<blockquote class="testimonial__text">
 									<p class="testimonial__highlight" aria-hidden="true">{item.highlight}</p>
 									<p>{item.text}</p>
@@ -84,7 +84,6 @@ const carousel = items.length > 2;
 		const show = (index: number) => {
 			current = (index + slides.length) % slides.length;
 			slides.forEach((s, i) => (s.hidden = i !== current));
-			window.dispatchEvent(new Event('layout:changed'));
 		};
 		nav.hidden = false;
 		show(0);
@@ -114,8 +113,8 @@ const carousel = items.length > 2;
 		height: 48px;
 		display: grid;
 		place-items: center;
-		border: 1px solid var(--caqui);
-		transition: border-color 0.3s ease;
+		border: 1px solid var(--rule);
+		transition: border-color var(--dur-ui) ease;
 	}
 	.testimonials__nav button:hover {
 		border-color: var(--chocolate);
@@ -138,7 +137,7 @@ const carousel = items.length > 2;
 	}
 	.testimonial:not(.has-photo) figure {
 		padding-top: 32px;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--rule);
 	}
 	.testimonial__media {
 		aspect-ratio: 4 / 5;
@@ -148,12 +147,6 @@ const carousel = items.length > 2;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	@media (hover: hover) {
-		.testimonial:hover .testimonial__media :global(img) {
-			scale: 1.035;
-		}
 	}
 	/* Marfil panel over the lower edge of the photo, set in from the left like a printed caption card. */
 	.has-photo .testimonial__body {

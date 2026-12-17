@@ -2,8 +2,7 @@
 /**
  * #nosotros — the brand statement (left) beside a portrait photo of the team in uniform (right), then the three
  * values under a caqui line and the four counters in a row of cells split by 1 px caqui lines.
- * Counters count up when they enter the screen (animations.ts → counters()); the final numbers are in the HTML,
- * so without JS or with reduced motion they are simply shown.
+ * The numbers are static (client request, round 2: nothing moves).
  */
 import {Image} from 'astro:assets';
 import {SECTIONS, sectionHref, useTranslations, type Locale} from '../i18n/utils';
@@ -17,14 +16,14 @@ const t = useTranslations(locale);
 const {prefix, items: counters} = t.counters;
 ---
 
-<section class="section about bg-laurel" id={SECTIONS.about[locale]}>
+<section class="section about" id={SECTIONS.about[locale]}>
 	<div class="container">
 		<div class="about__intro">
 			<div class="about__text">
-				<h2 class="t-statement about__statement reveal">{t.about.text}</h2>
-				<a class="link about__more reveal" href={sectionHref('team', locale)}>{t.about.more}</a>
+				<h2 class="t-statement about__statement">{t.about.text}</h2>
+				<a class="link about__more" href={sectionHref('team', locale)}>{t.about.more}</a>
 			</div>
-			<div class="about__media curtain">
+			<div class="about__media">
 				<Image src={teamPhoto} alt={t.about.photoAlt} widths={[420, 640, 900]} sizes="(max-width: 859px) 90vw, 440px" />
 			</div>
 		</div>
@@ -32,7 +31,7 @@ const {prefix, items: counters} = t.counters;
 		<ul class="about__values" aria-label={t.about.valuesLabel}>
 			{
 				t.about.values.map((v) => (
-					<li class="reveal">
+					<li>
 						<h3 class="about__value-title">{v.title}</h3>
 						<p class="t-muted">{v.text}</p>
 					</li>
@@ -43,9 +42,9 @@ const {prefix, items: counters} = t.counters;
 		<ul class="about__counters" aria-label={t.about.countersLabel}>
 			{
 				counters.map((c) => (
-					<li class="reveal">
+					<li>
 						<p class="t-number about__number">
-							<span aria-hidden="true" data-counter={c.value} data-prefix={prefix}>{`${prefix}${c.value}`}</span>
+							<span aria-hidden="true">{`${prefix}${c.value}`}</span>
 							<span class="visually-hidden">{`${prefix}${c.value} ${c.label}`}</span>
 						</p>
 						<p class="t-muted about__label" aria-hidden="true">{c.label}</p>
@@ -95,7 +94,7 @@ const {prefix, items: counters} = t.counters;
 		gap: 48px;
 		margin-top: 7rem;
 		padding-top: 40px;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--rule);
 	}
 	.about__value-title {
 		margin-bottom: 12px;
@@ -113,14 +112,14 @@ const {prefix, items: counters} = t.counters;
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		margin-top: 6rem;
-		border-block: 1px solid var(--caqui);
+		border-block: 1px solid var(--rule);
 	}
 	.about__counters li {
 		padding: 40px 16px 36px;
 		text-align: center;
 	}
 	.about__counters li + li {
-		border-left: 1px solid var(--caqui);
+		border-left: 1px solid var(--rule);
 	}
 	.about__number {
 		font-size: clamp(3.5rem, 5.5vw, 5rem);
@@ -152,7 +151,7 @@ const {prefix, items: counters} = t.counters;
 			border-left: 0;
 		}
 		.about__counters li:nth-child(n + 3) {
-			border-top: 1px solid var(--caqui);
+			border-top: 1px solid var(--rule);
 		}
 	}
 </style>

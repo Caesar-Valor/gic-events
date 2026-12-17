@@ -20,6 +20,9 @@ originales/
 *.avi
 *.mkv
 *.webm
+# …except the short hero clip (round 2; moves to R2 in phase 5). The full work video and the original stay out.
+!public/video/*.mp4
+!public/video/*.webm
 
 # client material (published only after processing)
 material-cliente/

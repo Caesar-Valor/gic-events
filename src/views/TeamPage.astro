@@ -1,7 +1,7 @@
 ---
 /**
  * Our Team page, shared by /nuestro-equipo (es) and /en/our-team (en). It opens with the photo of the whole team
- * (the same one as the home team band), overlapping the lower edge of the champán title band; then each member.
+ * (the same one as the home team band), overlapping the lower edge of the arena title band; then each member.
  */
 import {Image} from 'astro:assets';
 import PageHeader from '../components/PageHeader.astro';
@@ -24,7 +24,7 @@ const PHOTOS = {gabriela, lissann};
 <BaseLayout title={t.team.metaTitle} description={t.team.metaDescription} whatsapp="team">
 	<PageHeader title={t.team.title} />
 	<div class="container team-photo">
-		<div class="team-photo__frame curtain">
+		<div class="team-photo__frame">
 			<Image src={teamPhoto} alt={t.teamBand.photoAlt} widths={[640, 900, 1080]} sizes="(max-width: 1180px) 90vw, 1080px" loading="eager" fetchpriority="high" />
 		</div>
 	</div>

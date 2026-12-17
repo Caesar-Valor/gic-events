@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 265 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 277 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - Las preguntas frecuentes son un borrador: faltan las preguntas y respuestas reales del cliente.
@@ -29,7 +29,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Menú › menu | Menú | Menu |
 | Menú › close | Cerrar | Close |
 | Menú › login | Login | Login |
-| intro › tagline | Events & Wedding Planners · República Dominicana | Events & Wedding Planners · República Dominicana |
 | Pie de página › tagline | Events & Wedding Planners en República Dominicana. | Events & Wedding Planners in the Dominican Republic. |
 | Pie de página › contactTitle | Contacto | Contact |
 | Pie de página › navTitle | Navegación | Navigation |
@@ -48,15 +47,34 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Nosotros › values › Elegancia › texto | Diseños sobrios y atemporales que se sienten tuyos. | Understated, timeless designs that feel like yours. |
 | Inicio › Nosotros › countersLabel | Nuestros eventos | Our events |
 | Inicio › Nosotros › texto alternativo de la foto | El equipo de GIC Events con sus uniformes | The GIC Events team in their uniforms |
-| Inicio › Portada › título | Creando momentos memorables | Creating memorable moments |
+| whatWeDo › título | Lo que hacemos | What we do |
+| whatWeDo › cta | Cotizar este evento | Quote this event |
+| whatWeDo › ctaLabel | Cotizar este evento: {event} | Quote this event: {event} |
+| whatWeDo › eventNote | Me interesa cotizar: {event}. | I would like a quote for: {event}. |
+| whatWeDo › Bodas › título | Bodas | Weddings |
+| whatWeDo › Bodas › texto | Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día. | We design and coordinate your wedding from start to finish: the ceremony, the reception and every detail of the day. |
+| whatWeDo › Bodas › texto alternativo de la foto | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
+| whatWeDo › Eventos sociales › título | Eventos sociales | Social events |
+| whatWeDo › Eventos sociales › texto | Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda. | Birthdays, baptisms, baby showers and marriage proposals, with the same care as a wedding. |
+| whatWeDo › Eventos sociales › texto alternativo de la foto | Rincón lounge con sillones verdes y arreglos de flores | Lounge corner with green armchairs and flower arrangements |
+| whatWeDo › Corporativos › título | Corporativos | Corporate |
+| whatWeDo › Corporativos › texto | Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin. | Product launches, company parties and corporate gatherings, with the logistics handled from start to finish. |
+| whatWeDo › Corporativos › texto alternativo de la foto | Montaje de evento corporativo con mesas altas y un árbol decorativo | Corporate event setup with high tables and a decorative tree |
+| Inicio › Portada › titleLead | Creando momentos | Moments made |
+| Inicio › Portada › titleWords › 1 | memorables | memorable |
+| Inicio › Portada › titleWords › 2 | elegantes | elegant |
+| Inicio › Portada › titleWords › 3 | inolvidables | unforgettable |
+| Inicio › Portada › titleWords › 4 | únicos | unique |
 | Inicio › Portada › subtítulo | Planificación de bodas y eventos sociales y corporativos en República Dominicana. | Wedding, social and corporate event planning in the Dominican Republic. |
 | Inicio › Portada › quote | Cotizar mi evento | Request a quote |
 | Inicio › Portada › work | Ver nuestro trabajo | See our work |
-| Inicio › Portada › texto alternativo de la foto | Mesa de boda con candelabros, velas encendidas y flores blancas | Wedding table with candlesticks, lit candles and white flowers |
+| Inicio › Portada › tagline | Events & Wedding Planners · República Dominicana | Events & Wedding Planners · Dominican Republic |
+| Inicio › Portada › pauseVideo | Pausar video | Pause video |
+| Inicio › Portada › playVideo | Reproducir video | Play video |
 | Inicio › Servicios › título | Nuestros servicios | Our services |
 | Inicio › Servicios › lead | Del primer boceto al último invitado: diseñamos, coordinamos y servimos cada parte de tu evento. | From the first sketch to the last guest: we design, coordinate and serve every part of your event. |
 | Inicio › Servicios › cta | Cotizar este servicio | Get a quote for this service |
-| Inicio › Servicios › ctaLabel | Cotizar el servicio {service} | Get a quote for {service} |
+| Inicio › Servicios › ctaLabel | Cotizar este servicio: {service} | Get a quote for this service: {service} |
 | Inicio › Servicios › Diseño y decoración › título | Diseño y decoración | Design and decor |
 | Inicio › Servicios › Diseño y decoración › texto alternativo de la foto | Ceremonia en un jardín bajo un arco de follaje | Garden ceremony under an arch of greenery |
 | Inicio › Servicios › Diseño y decoración › punto › 1 | Entrada y salida de proveedores. | Vendor arrival and departure. |
@@ -77,9 +95,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Servicios › Catering y coctelería › punto › 2 | Servicios de camarería y bar. | Waitstaff and bar services. |
 | Inicio › Servicios › Catering y coctelería › punto › 3 | Elaboración de brunch y desayunos. | Brunch and breakfast catering. |
 | Inicio › Servicios › Catering y coctelería › punto › 4 | Montajes de mesa. | Table settings. |
-| Inicio › Video › título | CONVERTIMOS TUS SUEÑOS EN REALIDAD | WE TURN YOUR DREAMS INTO REALITY |
-| Inicio › Video › play | Reproducir el video de GIC Events | Play the GIC Events video |
-| Inicio › Video › close | Cerrar el video | Close the video |
 | Inicio › Contadores › bodas por año › etiqueta | bodas por año | weddings a year |
 | Inicio › Contadores › bautizos › etiqueta | bautizos | baptisms |
 | Inicio › Contadores › baby showers › etiqueta | baby showers | baby showers |
@@ -99,12 +114,9 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Galería › next | Siguiente | Next |
 | Inicio › Galería › close | Cerrar | Close |
 | Inicio › Galería › counter | {current} de {total} | {current} of {total} |
-| Inicio › Galería › video | Ver video | Watch video |
-| Inicio › Galería › carouselLabel | Fotos de nuestros eventos | Photos of our events |
-| Inicio › Galería › prevSlide | Foto anterior | Previous photo |
-| Inicio › Galería › nextSlide | Foto siguiente | Next photo |
-| Inicio › Galería › pause | Pausar el carrusel | Pause the carousel |
-| Inicio › Galería › resume | Reanudar el carrusel | Resume the carousel |
+| workVideo › título | Mira cómo vivimos cada evento | See how we live every event |
+| workVideo › play | Reproducir el video: {title} | Play the video: {title} |
+| workVideo › etiqueta | Video de una boda organizada por GIC Events | Video of a wedding organized by GIC Events |
 | Inicio › Llamado a la acción › subtítulo | LET US KNOW IF YOU COMING | LET US KNOW IF YOU'RE COMING |
 | Inicio › Llamado a la acción › título | ¡CONTÁCTATE CON NOSOTROS! | GET IN TOUCH WITH US! |
 | Inicio › Llamado a la acción › botón | ¡CONTÁCTANOS! | CONTACT US! |

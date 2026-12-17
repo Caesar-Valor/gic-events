@@ -16,13 +16,13 @@ const t = useTranslations(locale);
 ---
 
 <section class="team-band band-chocolate" id={SECTIONS.team[locale]} aria-labelledby="team-band-title">
-	<div class="team-band__media curtain">
+	<div class="team-band__media">
 		<Image src={teamPhoto} alt={t.teamBand.photoAlt} widths={[540, 800, 1080]} sizes="(max-width: 859px) 100vw, 55vw" />
 	</div>
 	<div class="team-band__body">
-		<h2 class="team-band__title reveal" id="team-band-title">{t.teamBand.title}</h2>
-		<p class="team-band__quote reveal">“{t.request.phrase}”</p>
-		<Button href={routePath('team', locale)} variant="outline-light" class="team-band__cta reveal">{t.teamBand.button}</Button>
+		<h2 class="team-band__title" id="team-band-title">{t.teamBand.title}</h2>
+		<p class="team-band__quote">“{t.request.phrase}”</p>
+		<Button href={routePath('team', locale)} variant="outline-light" class="team-band__cta">{t.teamBand.button}</Button>
 	</div>
 </section>
 

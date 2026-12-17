@@ -10,8 +10,7 @@
     "astro": "astro",
     "logo": "node scripts/vectorize-logo.mjs",
     "icons": "node scripts/generate-icons.mjs",
-    "traduccion": "node scripts/translation-review.mjs",
-    "pattern": "node scripts/generate-pattern.mjs"
+    "traduccion": "node scripts/translation-review.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -20,7 +19,6 @@
     "@fontsource/inter": "^5.3.2",
     "@fontsource/outfit": "^5.3.1",
     "astro": "^7.5.2",
-    "gsap": "^3.15.1",
     "typescript": "^6.0.3",
     "zod": "^4.6.7"
   },

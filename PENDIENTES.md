@@ -5,15 +5,14 @@ Datos que faltan. En el código aparecen como `TODO(cliente)`.
 ## Material
 
 - [x] `material-cliente/` recibido (logo-oscuro, logo-claro, membrete, swatches-digital.svg). El logo se vectoriza desde `logo-oscuro.png`; `logo-claro.png` (gris claro sobre blanco) solo sirve de respaldo.
-- [ ] Logo de laurel (pie de página y CTA): no viene en el material oficial; se sigue usando el del sitio actual. Pedir el archivo en alta calidad.
-- [ ] Logo en vector (SVG, AI o PDF) y el logo con laurel en alta calidad
+- [ ] **Pedir al cliente los archivos del monograma (las letras entrelazadas) en SVG o PNG.** El logo viejo con laurel se quitó de todo el sitio (ronda 2). Mientras tanto, el favicon son las letras «GIC» recortadas del logo oficial.
+- [ ] Logo en vector (SVG, AI o PDF)
 - [x] Paleta oficial digital (Swatches Digital.svg): recibida
 - [x] Tema: se aprobó el rediseño con el manual de marca y la paleta de la ropa del equipo (rama `rediseno-marca`). La versión anterior queda en la rama `version-calco`.
 - [ ] Fotos originales en alta resolución, organizadas por tipo de evento
-- [ ] Fotos adicionales para el hero (con una sola foto queda fija; con dos o más pasa a slider con fundido)
 - [ ] Texto de la historia (desde 2020) para Nosotros y fotos del equipo actualizadas
 - [ ] Canal de YouTube o videos
-- [ ] **Subir el video a YouTube** y poner el enlace en `PUBLIC_VIDEO_URL` (el lightbox ya acepta YouTube o MP4).
+- [ ] **Subir el video a YouTube** (no listado) y poner el enlace en `PUBLIC_VIDEO_URL`; la sección «Nuestro trabajo en video» (ronda 2, fase C) se oculta mientras no exista.
 - [ ] Enlace de Facebook
 - [ ] Acceso al dominio gicevents.com.do
 
@@ -21,9 +20,7 @@ Datos que faltan. En el código aparecen como `TODO(cliente)`.
 
 - [ ] **Logo en chocolate:** ¿se puede usar el logo en chocolate `#583827` para que combine con la nueva paleta? Hoy se usan los colores oficiales: claro `#CDC9C3` y oscuro `#54483B`.
 - [ ] **Agregados sobre la propuesta aprobada (mostrárselos al cliente):**
-  - sección **Testimonios** (entre Galería y Equipo, banda champán, un testimonio a la vez);
-  - botón **"Ver video"** junto a los filtros de la galería, que abre el video promocional.
-  - **intro sin flores azules** (pedido del dueño: «se ve muy infantil»): marco fino caqui tipo invitación, firma del logo, línea y lema que se abren desde el centro, y un telón chocolate + champán que sube y descubre la foto del hero (≈ 4 s en total, antes 5,4 s).
+  - sección **Testimonios** (entre Galería y Equipo, banda arena).
 - [ ] Encabezado sólido: el brief pedía fondo `#F2F2F2` (tono del manual); se usa el marfil `#F7F3EE` de la paleta del equipo para no sumar un sexto color. Confirmar.
 
 ### Textos propuestos, falta aprobación del cliente
@@ -32,12 +29,12 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 
 - Encabezado y menú: «Cotizar evento», «Menú», «Cerrar»; navegación Nosotros · Servicios · Galería · Equipo · Contacto.
 - Pie de página: «Events & Wedding Planners en República Dominicana.», «Navegación», «Síguenos», «© {año} GIC Events & Weddings. Todos los derechos reservados.»
-- Intro: «Events & Wedding Planners · República Dominicana» (igual en ES y EN), «Saltar intro» / «Skip intro».
-- Inicio: «Creando momentos memorables» (H1), «Cotizar mi evento», «Ver nuestro trabajo», «Conócenos».
+- Lema bajo el logo del hero (fase B): «Events & Wedding Planners · República Dominicana» (igual en ES y EN).
+- Inicio: «Cotizar mi evento», «Ver nuestro trabajo», «Conócenos», «Pausar video» / «Reproducir video».
 - Valores: **Disciplina** «Cronogramas, ensayos y logística resueltos antes del gran día.» · **Detalle** «Cada proveedor, cada mesa y cada flor, revisados por nuestro equipo.» · **Elegancia** «Diseños sobrios y atemporales que se sienten tuyos.»
 - Contadores en minúscula: «bodas por año», «bautizos», «baby showers», «cumpleaños».
 - Servicios: «Nuestros servicios», «Del primer boceto al último invitado: diseñamos, coordinamos y servimos cada parte de tu evento.», «Cotizar este servicio»; títulos «Diseño y decoración», «Catering y coctelería».
-- Galería: «Momentos inolvidables», «Ver video». Equipo: «Un equipo que cuida cada detalle», «Conoce al equipo».
+- Galería: «Momentos inolvidables». Equipo: «Un equipo que cuida cada detalle», «Conoce al equipo».
 - Cotizador: «Cotiza tu evento», «Cuéntanos qué celebras y te enviaremos una propuesta a tu medida. Son tres pasos.», pasos «Evento · Fecha · Contacto», «¿Qué celebras?», «¿Cuándo y dónde?», «¿Cómo te contactamos?», «Continuar», «Atrás», «Nueva solicitud», «Elige un tipo de evento para continuar.» y la nota automática «Me interesa el servicio de {servicio}.».
 - [ ] Horario de atención mostrado en el cotizador: «8:00 a.m. – 5:00 p.m.» (sale del sitio actual). Confirmar días (¿lunes a viernes? ¿sábados?).
 - La página /nueva-solicitud usa ahora el mismo bloque que el inicio; el título anterior «¿Te interesa uno de nuestros servicios? ¡Contáctanos!» se reemplazó por «Cotiza tu evento».
@@ -55,9 +52,9 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 
 ### Fase E (control de calidad)
 
-- [ ] **Páginas legales:** el sitio actual no tiene ninguna. Como el formulario recoge nombre, correo y WhatsApp, conviene una **Política de privacidad** (y quizá Términos). Falta el texto del cliente o de su abogado; no se inventó. Cuando llegue, se arma con la cabecera champán de `PageHeader`.
+- [ ] **Páginas legales:** el sitio actual no tiene ninguna. Como el formulario recoge nombre, correo y WhatsApp, conviene una **Política de privacidad** (y quizá Términos). Falta el texto del cliente o de su abogado; no se inventó. Cuando llegue, se arma con la cabecera arena de `PageHeader`.
 - [ ] **Fotos del equipo en mayor resolución:** las de Gabriela y Lissann miden 381 × 518 px (bajadas del sitio actual). Se ven bien a ese tamaño, pero en pantallas retina se notan suaves. Pedir los originales.
-- [ ] **Lighthouse en el dominio real:** medido en local (móvil simulado): accesibilidad, buenas prácticas y SEO en 100 en todas las páginas; rendimiento 97–99 en Equipo y Contacto, 90–92 en el inicio. El inicio en inglés dio entre 65 y 92 por ruido de la máquina (con la CPU controlada mide igual que el español). La intro es la parte más pesada del inicio. Repetir con PageSpeed Insights cuando el sitio esté publicado.
+- [ ] **Lighthouse en el dominio real:** medido en local en la ronda 2 (móvil simulado, dos pasadas): accesibilidad, buenas prácticas y SEO en 100 en todas las páginas, CLS 0; rendimiento: contacto 98–100, equipo 93–98, inicio 89–91 (LCP 2,9 s). El inicio en inglés dio 74 y 94 con la misma compilación (ruido de la máquina, como en la fase E). Repetir con PageSpeed Insights cuando el sitio esté publicado.
 - Fotos que dejaron de usarse con el rediseño (testimonios, fondos, `hero-gabriela-abraham.jpg`, etc.): movidas a `originales/fotos-sin-uso/` (fuera de git); siguen en el historial y en la rama `version-calco`.
 
 ## Contenido
@@ -83,8 +80,6 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 
 ## Galería (Fase 3)
 
-- [ ] El botón «Ver video» solo aparece si hay video configurado (`PUBLIC_VIDEO_URL`). En producción no se ve hasta que el video esté en YouTube o R2.
-
 - [ ] Fotos y videos reales de la galería. Mientras tanto se usan 6 fotos del sitio actual (`src/data/gallery.ts`).
 - [ ] Confirmar la categoría de cada foto (Bodas, Eventos sociales, Corporativos): las actuales son provisionales. La galería usa por ahora las 8 fotos de la propuesta (`src/data/gallery.ts`).
 
@@ -101,10 +96,28 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 - Testimonios: cada uno abre con una frase destacada copiada tal cual de su propio texto ("Todo salió tan hermoso y perfecto." / "Fue un sueño hecho realidad."). TODO(cliente): confirmar las frases o elegir otras.
 - Nosotros usa otra vez la foto del equipo con uniformes (`nosotros-equipo.jpg`, del sitio actual). TODO(cliente): confirmar que sigue vigente o enviar una más reciente.
 - Galería: tres fotos no combinan con el resto (anillos en blanco y negro, evento corporativo con luz fluorescente, recepción con luz verde). Se quedan hasta que llegue material real. TODO(cliente): enviar fotos de tono cálido y parejo, incluida al menos una de evento corporativo.
-- Intro: ahora es clara (champán) con una cinta azul empolvado que entra deslizándose y forma un lazo, dando una vuelta sobre sí misma al entrar (se ve su revés más claro); ondea como tela, el lazo se ajusta, un brillo la recorre y al final se va volando hacia arriba. El azul está fuera de la paleta: aprobar o quitar (`--ribbon` en tokens.css).
-- Fondo con el laurel GIC repetido muy suave en las secciones claras (Nosotros, Galería, Cotiza tu evento). Es una prueba pedida por el dueño: aprobar con el cliente o quitar (clase `bg-laurel`).
 - Testimonios con la foto de boda de cada pareja (las mismas del carrusel, como en el sitio actual). TODO(cliente): confirmar que las fotos corresponden a cada pareja y que autorizan usarlas junto a su testimonio.
 - "Equipo" en el menú ahora abre la página Nuestro Equipo, que empieza con la foto de todo el equipo. TODO(cliente): esa foto mide 1080 px de ancho y se ve algo suave en pantallas de alta densidad; pedir el original en tamaño completo.
-- Portada de prueba: foto de las velas entera (vertical) junto al logo GIC events, como la imagen para compartir. Se cambia a la portada anterior con `HERO_LAYOUT = 'full'` en `src/config.ts`. Decidir cuál queda.
-- Intro sin botón "Saltar intro" (pedido del dueño); se puede cerrar con Esc.
 - Galería: ya no muestra la descripción debajo de cada foto (sigue en el visor y en el texto alternativo).
+
+
+## Ronda 2 (comentarios del cliente)
+
+Hecho en la fase A: sin intro ni cinta, sin animaciones (solo cambios de color de 150 ms al pasar el mouse y un fundido corto en el visor de fotos y el menú del celular), galería en mosaico fijo, sin el logo viejo con laurel ni su fondo repetido, y la banda rosada (champán `#F0E4D5`) reemplazada por arena `#C4B7A7` con detalles taupe `#837568`.
+
+- [ ] Monograma: ver «Material» arriba.
+- [ ] Favicon e imagen para compartir: el fondo rosado `#FFF4EF` pasó a marfil. Se rehacen con el monograma cuando llegue.
+- [ ] **Palabras del titular** (banda chocolate bajo el video): «Creando momentos memorables · elegantes · inolvidables · únicos». En inglés la palabra tiene que ir al final para que nada se mueva, así que dice «Moments made memorable · elegant · unforgettable · unique» (antes «Creating memorable moments»). Aprobar ambas.
+- [ ] **Clip del hero:** 9,8 s de la película de la boda Gabriela & Abraham (mesas con velas y decoración de la recepción, sin audio, 0,9 MB). Confirmar que se puede usar en la portada o enviar un video propio de decoración. Las otras dos opciones (ceremonia con candelabros de flores, entrada de la novia) están en `originales/hero-clip/`.
+- [ ] **Textos de «Lo que hacemos»** (borradores, en `docs/traduccion-revision.md`): título «Lo que hacemos»; Bodas «Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día.»; Eventos sociales «Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda.»; Corporativos «Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin.»; enlace «Cotizar este evento →». Aprobar o corregir.
+- [ ] **Fotos de «Lo que hacemos»:** se usan las del material actual (boda nocturna con el pastel, rincón lounge, evento corporativo). La del corporativo mide solo 500 px de ancho y se ve suave a ese tamaño. Pedir una foto en alta resolución de cada tipo de evento, sobre todo de un evento corporativo y de uno social.
+- [ ] **Video del trabajo:** título «Mira cómo vivimos cada evento» (aprobar). La sección queda oculta hasta poner el enlace de YouTube no listado en `PUBLIC_VIDEO_URL`. Su portada es un cuadro de la propia película (toma aérea de la novia bajo el arco floral).
+
+### Lo que hay que pedir o confirmar con el cliente (resumen de la ronda 2)
+
+- [ ] **Monograma** (las letras entrelazadas) en SVG o PNG: para el favicon y la imagen para compartir.
+- [ ] **Aprobar las palabras del titular** (ES memorables · elegantes · inolvidables · únicos; EN «Moments made …») y **los textos de «Lo que hacemos»**.
+- [ ] **Días del horario de atención:** el cotizador muestra «8:00 a.m. – 5:00 p.m.» sin días (¿lunes a viernes? ¿sábados?).
+- [ ] **Permiso de las parejas de los testimonios** (Daviana & Manuel, Glory & Andrés) para usar su foto de boda junto a su testimonio.
+- [ ] **Más fotos en alta resolución**, sobre todo de eventos corporativos y sociales (la foto corporativa de «Lo que hacemos» mide 500 px), y los originales del equipo.
+- [ ] **Enlace de YouTube no listado** del video del trabajo y permiso para usar la película de la boda de Gabriela & Abraham en la portada.

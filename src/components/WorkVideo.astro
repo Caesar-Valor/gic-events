@@ -1,0 +1,130 @@
+---
+/**
+ * #video — "Nuestro trabajo en video" (round 2), before Testimonios: the client's full wedding film with normal controls,
+ * no autoplay. The source is VIDEO_URL (src/config.ts):
+ * - YouTube (the plan: an unlisted video): a poster with a play button; the click swaps in the youtube-nocookie player,
+ *   so nothing from YouTube loads until the visitor asks for it. Without JS the poster is a link to YouTube.
+ * - MP4 (development: originales/gic-events-720p.mp4; phase 5: R2): a native <video controls preload="none">.
+ * - Empty: the section is not rendered.
+ * TODO(cliente): approve the title (dictionaries: workVideo.title) and send the YouTube link (PUBLIC_VIDEO_URL).
+ */
+import {getImage} from 'astro:assets';
+import {parseVideoUrl, VIDEO_URL} from '../config';
+import {fill, SECTIONS, useTranslations, type Locale} from '../i18n/utils';
+import Icon from './Icon.astro';
+// Poster: a frame of the film itself (153.5 s, aerial shot of the bride walking under the floral arch), 1920×1080.
+import posterPhoto from '../assets/fotos/video-trabajo.jpg';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const video = parseVideoUrl(VIDEO_URL);
+const poster = video.kind === 'none' ? null : await getImage({src: posterPhoto, width: 1280, height: 720, fit: 'cover', format: 'webp', quality: 78});
+---
+
+{
+	video.kind !== 'none' && poster && (
+		<section class="section work-video" id={SECTIONS.video[locale]} aria-labelledby="work-video-title">
+			<div class="container">
+				<h2 class="t-section work-video__title" id="work-video-title">
+					{t.workVideo.title}
+				</h2>
+				<div class="work-video__frame">
+					{video.kind === 'mp4' ? (
+						<video controls playsinline preload="none" poster={poster.src} aria-label={t.workVideo.label}>
+							<source src={video.src} type="video/mp4" />
+						</video>
+					) : (
+						<a
+							class="work-video__poster"
+							href={`https://www.youtube.com/watch?v=${video.id}`}
+							data-embed={video.embedUrl}
+							data-title={t.workVideo.label}
+							aria-label={fill(t.workVideo.play, {title: t.workVideo.label})}
+						>
+							<img src={poster.src} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+							<span class="work-video__play" aria-hidden="true">
+								<Icon name="play" size={26} />
+							</span>
+						</a>
+					)}
+				</div>
+			</div>
+		</section>
+	)
+}
+
+<script>
+	// YouTube: load the player only when the visitor asks for it (the click itself starts the video).
+	document.querySelectorAll<HTMLAnchorElement>('.work-video__poster[data-embed]').forEach((link) =>
+		link.addEventListener('click', (e) => {
+			e.preventDefault();
+			const iframe = document.createElement('iframe');
+			iframe.src = link.dataset.embed ?? '';
+			iframe.title = link.dataset.title ?? '';
+			iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+			iframe.allowFullscreen = true;
+			link.replaceWith(iframe);
+			iframe.focus();
+		}),
+	);
+</script>
+
+<style>
+	.work-video__title {
+		margin-bottom: 48px;
+	}
+	.work-video__frame {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		background: var(--chocolate);
+	}
+	.work-video__frame video,
+	.work-video__frame :global(iframe),
+	.work-video__poster,
+	.work-video__poster img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+	.work-video__frame video {
+		object-fit: cover;
+	}
+	.work-video__poster img {
+		object-fit: cover;
+	}
+	.work-video__play {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		display: grid;
+		place-items: center;
+		width: 80px;
+		height: 80px;
+		margin: -40px 0 0 -40px;
+		border: 1px solid var(--marfil-70);
+		background: rgb(46 28 18 / 0.55);
+		color: var(--marfil);
+		transition: background-color var(--dur-ui) ease;
+	}
+	.work-video__poster:hover .work-video__play,
+	.work-video__poster:focus-visible .work-video__play {
+		background: var(--chocolate);
+	}
+	.work-video__poster:focus-visible {
+		outline-offset: 4px;
+	}
+	@media (max-width: 859px) {
+		.work-video__title {
+			margin-bottom: 32px;
+		}
+		.work-video__play {
+			width: 64px;
+			height: 64px;
+			margin: -32px 0 0 -32px;
+		}
+	}
+</style>

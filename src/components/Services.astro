@@ -1,7 +1,7 @@
 ---
 /**
- * #servicios — champán band: title + short phrase, then three editorial rows (no card box): a large photo
- * (soft curtain reveal, animations.ts) beside the title, the list and an outline button, alternating sides.
+ * #servicios — arena band: title + short phrase, then three editorial rows (no card box): a large photo
+ * beside the title, the list and an outline button, alternating sides.
  * "Cotizar este servicio" goes to #cotizar and announces the service (event `quote:service`), so the
  * quote form (phase D) can note it.
  */
@@ -23,11 +23,11 @@ const PHOTOS: Record<string, ImageMetadata> = {decoracion: ceremonia, logistica:
 const clean = (point: string) => point.replace(/\.\s*$/, '');
 ---
 
-<section class="section services band-champan" id={SECTIONS.services[locale]}>
+<section class="section services band-arena" id={SECTIONS.services[locale]}>
 	<div class="container">
 		<div class="services__head">
-			<h2 class="t-section reveal">{t.services.title}</h2>
-			<p class="services__lead reveal">{t.services.lead}</p>
+			<h2 class="t-section">{t.services.title}</h2>
+			<p class="services__lead">{t.services.lead}</p>
 		</div>
 		<div class="services__list">
 			{
@@ -49,7 +49,7 @@ const clean = (point: string) => point.replace(/\.\s*$/, '');
 								{t.services.cta}
 							</Button>
 						</div>
-						<div class="services__media curtain">
+						<div class="services__media">
 							<Image src={PHOTOS[s.id]} alt={s.alt} widths={[480, 720, 960, 1400]} sizes="(max-width: 859px) 90vw, 680px" />
 						</div>
 					</article>
@@ -112,13 +112,6 @@ const clean = (point: string) => point.replace(/\.\s*$/, '');
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: scale 1.4s var(--ease-out);
-	}
-	/* Slow, slight zoom while the pointer is on the row (scale is separate from the GSAP transform). */
-	@media (hover: hover) {
-		.services__card:hover .services__media :global(img) {
-			scale: 1.035;
-		}
 	}
 	.services__body {
 		grid-area: body;

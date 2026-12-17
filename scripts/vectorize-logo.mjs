@@ -14,7 +14,6 @@ const out = path.join(root, 'src/assets/logo');
 const LOGOS = {
 	// logo-oscuro (dark on white) traces cleanly; logo-claro is light gray on white and is only a fallback.
 	'gic-wordmark': ['material-cliente/logo-oscuro.png', 'material-cliente/logo-claro.png', 'src/assets/logos-provisionales/logo.png'],
-	'gic-laurel': ['src/assets/logos-provisionales/logo-black.png'], // not in the official material yet: TODO(cliente)
 };
 
 const trace = (buffer) =>

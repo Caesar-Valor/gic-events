@@ -24,9 +24,6 @@
     "close": "Cerrar",
     "login": "Login"
   },
-  "intro": {
-    "tagline": "Events & Wedding Planners · República Dominicana"
-  },
   "footer": {
     "tagline": "Events & Wedding Planners en República Dominicana.",
     "contactTitle": "Contacto",
@@ -57,18 +54,52 @@
     "countersLabel": "Nuestros eventos",
     "photoAlt": "El equipo de GIC Events con sus uniformes"
   },
+  "whatWeDo": {
+    "title": "Lo que hacemos",
+    "cta": "Cotizar este evento",
+    "ctaLabel": "Cotizar este evento: {event}",
+    "eventNote": "Me interesa cotizar: {event}.",
+    "items": [
+      {
+        "id": "bodas",
+        "title": "Bodas",
+        "text": "Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día.",
+        "alt": "Novios junto al pastel en una recepción nocturna decorada con flores"
+      },
+      {
+        "id": "sociales",
+        "title": "Eventos sociales",
+        "text": "Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda.",
+        "alt": "Rincón lounge con sillones verdes y arreglos de flores"
+      },
+      {
+        "id": "corporativos",
+        "title": "Corporativos",
+        "text": "Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin.",
+        "alt": "Montaje de evento corporativo con mesas altas y un árbol decorativo"
+      }
+    ]
+  },
   "hero": {
-    "title": "Creando momentos memorables",
+    "titleLead": "Creando momentos",
+    "titleWords": [
+      "memorables",
+      "elegantes",
+      "inolvidables",
+      "únicos"
+    ],
     "subtitle": "Planificación de bodas y eventos sociales y corporativos en República Dominicana.",
     "quote": "Cotizar mi evento",
     "work": "Ver nuestro trabajo",
-    "photoAlt": "Mesa de boda con candelabros, velas encendidas y flores blancas"
+    "tagline": "Events & Wedding Planners · República Dominicana",
+    "pauseVideo": "Pausar video",
+    "playVideo": "Reproducir video"
   },
   "services": {
     "title": "Nuestros servicios",
     "lead": "Del primer boceto al último invitado: diseñamos, coordinamos y servimos cada parte de tu evento.",
     "cta": "Cotizar este servicio",
-    "ctaLabel": "Cotizar el servicio {service}",
+    "ctaLabel": "Cotizar este servicio: {service}",
     "items": [
       {
         "id": "decoracion",
@@ -107,11 +138,6 @@
       }
     ]
   },
-  "video": {
-    "title": "CONVERTIMOS TUS SUEÑOS EN REALIDAD",
-    "play": "Reproducir el video de GIC Events",
-    "close": "Cerrar el video"
-  },
   "counters": {
     "items": [
       {
@@ -149,13 +175,12 @@
     "prev": "Anterior",
     "next": "Siguiente",
     "close": "Cerrar",
-    "counter": "{current} de {total}",
-    "video": "Ver video",
-    "carouselLabel": "Fotos de nuestros eventos",
-    "prevSlide": "Foto anterior",
-    "nextSlide": "Foto siguiente",
-    "pause": "Pausar el carrusel",
-    "resume": "Reanudar el carrusel"
+    "counter": "{current} de {total}"
+  },
+  "workVideo": {
+    "title": "Mira cómo vivimos cada evento",
+    "play": "Reproducir el video: {title}",
+    "label": "Video de una boda organizada por GIC Events"
   },
   "cta": {
     "subtitle": "LET US KNOW IF YOU COMING",

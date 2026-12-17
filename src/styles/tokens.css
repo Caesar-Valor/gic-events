@@ -1,30 +1,28 @@
 /*
  * Design tokens — the single source of every color, font and spacing value.
  *
- * Palette: the colors of the team's clothing (approved by the client over the brand manual).
- * To go back to the brand manual, change only the five values below:
- *   --chocolate #54483B · --cacao #837568 · --caqui #C4B7A7 · --champan #E2DFD8 · --marfil #F2F2F2
- * (reference: docs/rediseno/referencia/inicio.dc.html).
- *
- * Measured contrast (WCAG): chocolate/marfil 9.5 · chocolate/champán 8.3 · cacao/marfil 4.9 (AA)
- * · cacao/champán 4.3 (NOT AA for text: no cacao text on champán) · caqui/marfil 2.1 (lines only).
+ * Palette (round 2, client request): the team's clothing colors, with the brand-manual arena and taupe in place
+ * of the champán (it looked pink on phones). Measured contrast (WCAG):
+ *   chocolate/marfil 9.5 · chocolate/arena 5.3 · cacao/marfil 4.9 · taupe/marfil 4.0 · white/taupe 4.5
+ *   · cacao/arena 2.8 and taupe/arena 2.3 (NOT for text on arena: text on arena is chocolate) · caqui/arena 1.2.
  */
 
 :root {
 	/* ---------- Palette ---------- */
-	--chocolate: #583827; /* main text, solid buttons, dark bands (team, intro, mobile menu) */
+	--chocolate: #583827; /* main text, solid buttons, dark bands (team, mobile menu, lightbox) */
 	--cacao: #89614a; /* form field borders, link hover on light backgrounds */
-	--caqui: #c2a68a; /* 1 px lines, chip and outline-button borders */
-	--champan: #f0e4d5; /* light bands (services, quote, footer); light text on chocolate */
-	--marfil: #f7f3ee; /* page background, cards on champán, text on photos and chocolate */
+	--caqui: #c2a68a; /* 1 px lines on marfil only (on arena it almost disappears) */
+	--arena: #c4b7a7; /* light bands (services, testimonials, quote, footer, page titles) */
+	--taupe: #837568; /* accents: chip and outline-button borders, lines on arena, icons; white text on it only ≥ 24 px */
+	--marfil: #f7f3ee; /* page background, cards on arena, text on photos and chocolate */
 	--marfil-70: rgb(247 243 238 / 0.7); /* outline buttons over photos */
 
 	/* Official logo colors — not recolored without the client's approval (PENDIENTES.md). */
 	--logo-light: #cdc9c3;
 	--logo-dark: #54483b;
-	/* Intro ribbon only (owner request, on trial): a dusty satin blue, outside the five-tone palette. */
-	--ribbon: #8fa3b8;
-	--ribbon-sheen: #c6d2de;
+
+	/* 1 px lines: caqui on marfil; inside .band-arena it becomes taupe (base.css). */
+	--rule: var(--caqui);
 
 	/* ---------- Type ---------- */
 	--font-display: 'EB Garamond', Garamond, 'Times New Roman', serif; /* large titles, echoes the GIC logo */
@@ -53,13 +51,12 @@
 	--btn-h: 48px;
 	--btn-h-sm: 44px;
 
-	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-	--dur-header: 300ms;
+	/* The only transitions left (client request, round 2): colors on hover/focus. */
+	--dur-ui: 150ms;
 
 	--z-header: 50;
 	--z-float: 80;
 	--z-overlay: 90;
-	--z-intro: 100;
 }
 
 @media (max-width: 859px) {

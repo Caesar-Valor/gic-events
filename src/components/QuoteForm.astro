@@ -1,6 +1,6 @@
 ---
 /**
- * 3-step quote form (champán panel). Same fields, validation and API contract as the previous request form:
+ * 3-step quote form (marfil panel on the arena band). Same fields, validation and API contract as the previous request form:
  * every field keeps its `name`, limits come from lib/request-options.ts (shared with POST /api/solicitudes).
  *
  *   1. ¿Qué celebras?        tipo_evento (chips with aria-pressed; the <select> is the no-JS control)
@@ -46,6 +46,7 @@ const clientConfig = {
 	stepOf: q.stepOf,
 	sent: q.sent,
 	serviceNote: q.serviceNote,
+	eventNote: t.whatWeDo.eventNote,
 };
 const stepTitles = [q.step1, q.step2, q.step3];
 ---
@@ -199,6 +200,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		stepOf: string;
 		sent: string;
 		serviceNote: string;
+		eventNote: string;
 	};
 
 	const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
@@ -305,7 +307,6 @@ const stepTitles = [q.step1, q.step2, q.step3];
 				if (root.getBoundingClientRect().top < 0) root.scrollIntoView({block: 'start'});
 				steps[index].querySelector<HTMLElement>('[data-step-title]')?.focus({preventScroll: true});
 			}
-			window.dispatchEvent(new Event('layout:changed'));
 		};
 		root.querySelectorAll('[data-next]').forEach((b) =>
 			b.addEventListener('click', () => {
@@ -317,17 +318,23 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => goTo(current - 1)));
 		goTo(0, false);
 
-		// ---- "Cotizar este servicio" (Services.astro) notes the service in the message.
-		const noteService = (label?: string) => {
-			if (!label) return;
+		// ---- "Cotizar este servicio" (Services.astro) notes the service in the message. "Cotizar este evento"
+		// (WhatWeDo.astro) preselects the event type, or notes the group when it covers several types (social events).
+		type QuoteIntent = {kind?: 'service' | 'event'; label?: string; eventType?: string};
+		const noteIntent = (intent: QuoteIntent | null) => {
+			if (!intent?.label) return;
+			if (intent.eventType && chips.some((c) => c.dataset.chip === intent.eventType)) {
+				pickEvent(intent.eventType);
+				return;
+			}
 			const message = form.querySelector<HTMLTextAreaElement>('#mensaje')!;
-			const note = fill(cfg.serviceNote, {service: label});
+			const note = intent.kind === 'event' ? fill(cfg.eventNote, {event: intent.label}) : fill(cfg.serviceNote, {service: intent.label});
 			if (!message.value.includes(note)) message.value = message.value ? `${note}\n${message.value}` : note;
 		};
-		window.addEventListener('quote:service', (e) => noteService((e as CustomEvent<{label?: string}>).detail?.label));
+		window.addEventListener('quote:service', (e) => noteIntent((e as CustomEvent<QuoteIntent>).detail));
 		try {
-			const saved = JSON.parse(sessionStorage.getItem('gic-quote-service') ?? 'null') as {label?: string} | null;
-			if (saved && location.hash) noteService(saved.label);
+			const saved = JSON.parse(sessionStorage.getItem('gic-quote-service') ?? 'null') as QuoteIntent | null;
+			if (saved && location.hash) noteIntent(saved);
 			sessionStorage.removeItem('gic-quote-service');
 		} catch {
 			/* storage unavailable */
@@ -376,7 +383,6 @@ const stepTitles = [q.step1, q.step2, q.step3];
 				status.textContent = cfg.sent;
 			}
 			result.focus();
-			window.dispatchEvent(new Event('layout:changed'));
 		};
 
 		form.addEventListener('submit', async (e) => {
@@ -431,8 +437,10 @@ const stepTitles = [q.step1, q.step2, q.step3];
 </script>
 
 <style>
+	/* Marfil card on the arena band: inside it lines and chip borders are taupe (4:1 on marfil). */
 	.quote-form {
-		background: var(--champan);
+		--rule: var(--taupe);
+		background: var(--marfil);
 		padding: 40px clamp(24px, 4vw, 48px);
 	}
 	.quote-form__progress {
@@ -464,8 +472,8 @@ const stepTitles = [q.step1, q.step2, q.step3];
 	.quote-form__bar span {
 		display: block;
 		height: 2px;
-		background: var(--caqui);
-		transition: background-color 0.3s ease;
+		background: var(--rule);
+		transition: background-color var(--dur-ui) ease;
 	}
 	.quote-form__bar.is-done span {
 		background: var(--chocolate);
@@ -484,7 +492,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 	:global(html:not(.js)) .quote-form__step + .quote-form__step {
 		margin-top: 48px;
 		padding-top: 40px;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--rule);
 	}
 	.quote-form__title {
 		margin-bottom: 24px;
@@ -515,12 +523,12 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		min-height: 44px;
 		padding: 0 16px;
 		background: var(--marfil);
-		border: 1px solid var(--caqui);
+		border: 1px solid var(--rule);
 		font-size: 14px;
 		transition:
-			background-color 0.3s ease,
-			color 0.3s ease,
-			border-color 0.3s ease;
+			background-color var(--dur-ui) ease,
+			color var(--dur-ui) ease,
+			border-color var(--dur-ui) ease;
 	}
 	.quote-form__chip:hover {
 		border-color: var(--chocolate);
@@ -579,7 +587,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		width: 92px;
 		flex: none;
 		border-right: 0;
-		background: var(--champan);
+		background: var(--arena);
 	}
 	.quote-form__trap {
 		position: absolute;
@@ -617,11 +625,8 @@ const stepTitles = [q.step1, q.step2, q.step3];
 	.quote-form__result p {
 		font-size: 16px;
 	}
-	/* Result actions are a link + a button styled like Button.astro (solid / outline), same rising fill on hover. */
+	/* Result actions are a link + a button styled like Button.astro (solid / outline). */
 	.btn-like {
-		position: relative;
-		isolation: isolate;
-		overflow: hidden;
 		display: inline-flex;
 		align-items: center;
 		min-height: var(--btn-h);
@@ -630,45 +635,25 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		font-size: var(--fs-btn);
 		letter-spacing: 0.04em;
 		transition:
-			color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-			border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	.btn-like::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: var(--btn-fill);
-		transform: scaleY(0);
-		transform-origin: 50% 0%;
-		transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	.btn-like:hover::before,
-	.btn-like:focus-visible::before {
-		transform: scaleY(1);
-		transform-origin: 50% 100%;
+			background-color var(--dur-ui) ease,
+			color var(--dur-ui) ease,
+			border-color var(--dur-ui) ease;
 	}
 	.btn-like--solid {
 		background: var(--chocolate);
 		color: var(--marfil);
-		--btn-fill: var(--cacao);
 	}
 	.btn-like--solid:hover {
+		background: var(--cacao);
 		border-color: var(--cacao);
 	}
 	.btn-like--outline {
-		border-color: var(--cacao);
-		--btn-fill: var(--chocolate);
+		border-color: var(--taupe);
 	}
 	.btn-like--outline:hover,
 	.btn-like--outline:focus-visible {
+		background: var(--chocolate);
 		border-color: var(--chocolate);
 		color: var(--marfil);
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.btn-like,
-		.btn-like::before {
-			transition: none;
-		}
 	}
 </style>

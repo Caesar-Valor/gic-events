@@ -1,7 +1,7 @@
 ---
 /**
- * Footer on a champán band: dark logo + short phrase, Contact / Navigation / Follow us columns,
- * a caqui line and the copyright (current year). Login → /admin sits next to it, small and discreet.
+ * Footer on an arena band: dark logo + short phrase, Contact / Navigation / Follow us columns,
+ * a taupe line and the copyright (current year). Login → /admin sits next to it, small and discreet.
  */
 import {BUSINESS} from '../config';
 import {fill, routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
@@ -60,8 +60,11 @@ const navLinks = [
 </footer>
 
 <style>
+	/* The top line keeps it apart from the arena quote band that ends the home and the request page. */
 	.footer {
-		background: var(--champan);
+		--rule: var(--taupe);
+		background: var(--arena);
+		border-top: 1px solid var(--taupe);
 		padding: 5rem 0 2.5rem;
 		font-size: 14px;
 	}
@@ -104,7 +107,7 @@ const navLinks = [
 		min-height: 44px;
 		text-decoration: underline;
 		text-underline-offset: 4px;
-		text-decoration-color: var(--caqui);
+		text-decoration-color: var(--rule);
 	}
 	.footer__col a:hover {
 		text-decoration-color: currentColor;
@@ -118,7 +121,7 @@ const navLinks = [
 		gap: 12px 24px;
 		margin-top: 4rem;
 		padding-top: 24px;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--rule);
 		font-size: 13px;
 	}
 	.footer__login {

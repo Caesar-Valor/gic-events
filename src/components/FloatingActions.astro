@@ -1,8 +1,8 @@
 ---
 /**
- * Always visible on public pages (outside #smooth-content):
+ * Always visible on public pages:
  * - WhatsApp: 56 px chocolate circle with a line icon (the only round element of the design, soft shadow).
- * - Back to top: square button above it; its 1 px outline fills with the scroll progress.
+ * - Back to top: square button with a taupe border above it, shown after 300 px of scroll (no animation).
  * Both are positioned so they never overlap.
  */
 import {useTranslations, type Locale} from '../i18n/utils';
@@ -24,23 +24,15 @@ const t = useTranslations(locale);
 	</svg>
 </a>
 <button type="button" class="scroll-top" data-scroll-top aria-label={t.floating.scrollTop}>
-	<svg class="scroll-top__ring" viewBox="0 0 48 48" aria-hidden="true" preserveAspectRatio="none">
-		<rect x="0.5" y="0.5" width="47" height="47" class="scroll-top__track"></rect>
-		<rect x="0.5" y="0.5" width="47" height="47" class="scroll-top__progress" data-scroll-ring pathLength="100"></rect>
-	</svg>
 	<Icon name="arrow-up" size={18} />
 </button>
 
 <script>
-	// Visibility + progress outline from the native scroll position (works with or without ScrollSmoother).
+	// Shown after 300 px of scroll (no animation).
 	const btn = document.querySelector<HTMLButtonElement>('[data-scroll-top]');
-	const ring = btn?.querySelector<SVGRectElement>('[data-scroll-ring]');
-	if (btn && ring) {
+	if (btn) {
 		let ticking = false;
 		const update = () => {
-			const max = document.documentElement.scrollHeight - window.innerHeight;
-			const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-			ring.style.strokeDashoffset = String(100 * (1 - progress));
 			btn.classList.toggle('is-visible', window.scrollY > 300);
 			ticking = false;
 		};
@@ -54,11 +46,9 @@ const t = useTranslations(locale);
 			},
 			{passive: true},
 		);
-		window.addEventListener('resize', update);
 		update();
 		btn.addEventListener('click', () => {
-			const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+			window.scrollTo({top: 0});
 			document.getElementById('main')?.focus({preventScroll: true});
 		});
 	}
@@ -78,10 +68,10 @@ const t = useTranslations(locale);
 		background: var(--chocolate);
 		color: var(--marfil);
 		box-shadow: 0 6px 20px rgb(46 28 18 / 0.25);
-		transition: transform 0.3s ease;
+		transition: background-color var(--dur-ui) ease;
 	}
 	.float-wa:hover {
-		transform: scale(1.06);
+		background: var(--cacao);
 	}
 	.float-wa:focus-visible {
 		outline-color: var(--chocolate);
@@ -98,38 +88,11 @@ const t = useTranslations(locale);
 		place-items: center;
 		background: var(--marfil);
 		color: var(--chocolate);
-		opacity: 0;
 		visibility: hidden;
-		translate: 0 12px;
-		transition:
-			opacity 0.3s ease,
-			translate 0.3s ease,
-			visibility 0.3s;
+		border: 1px solid var(--taupe);
 	}
 	.scroll-top.is-visible {
-		opacity: 1;
 		visibility: visible;
-		translate: 0 0;
-	}
-	.scroll-top__ring {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-	}
-	.scroll-top__ring rect {
-		fill: none;
-		stroke-width: 1;
-		vector-effect: non-scaling-stroke;
-	}
-	.scroll-top__track {
-		stroke: var(--caqui);
-	}
-	.scroll-top__ring .scroll-top__progress {
-		stroke: var(--chocolate);
-		stroke-width: 2;
-		stroke-dasharray: 100;
-		stroke-dashoffset: 100;
 	}
 	@media (max-width: 575px) {
 		.float-wa {

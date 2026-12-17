@@ -24,9 +24,6 @@
     "close": "Close",
     "login": "Login"
   },
-  "intro": {
-    "tagline": "Events & Wedding Planners · República Dominicana"
-  },
   "footer": {
     "tagline": "Events & Wedding Planners in the Dominican Republic.",
     "contactTitle": "Contact",
@@ -57,18 +54,52 @@
     "countersLabel": "Our events",
     "photoAlt": "The GIC Events team in their uniforms"
   },
+  "whatWeDo": {
+    "title": "What we do",
+    "cta": "Quote this event",
+    "ctaLabel": "Quote this event: {event}",
+    "eventNote": "I would like a quote for: {event}.",
+    "items": [
+      {
+        "id": "bodas",
+        "title": "Weddings",
+        "text": "We design and coordinate your wedding from start to finish: the ceremony, the reception and every detail of the day.",
+        "alt": "Bride and groom next to the cake at an evening reception decorated with flowers"
+      },
+      {
+        "id": "sociales",
+        "title": "Social events",
+        "text": "Birthdays, baptisms, baby showers and marriage proposals, with the same care as a wedding.",
+        "alt": "Lounge corner with green armchairs and flower arrangements"
+      },
+      {
+        "id": "corporativos",
+        "title": "Corporate",
+        "text": "Product launches, company parties and corporate gatherings, with the logistics handled from start to finish.",
+        "alt": "Corporate event setup with high tables and a decorative tree"
+      }
+    ]
+  },
   "hero": {
-    "title": "Creating memorable moments",
+    "titleLead": "Moments made",
+    "titleWords": [
+      "memorable",
+      "elegant",
+      "unforgettable",
+      "unique"
+    ],
     "subtitle": "Wedding, social and corporate event planning in the Dominican Republic.",
     "quote": "Request a quote",
     "work": "See our work",
-    "photoAlt": "Wedding table with candlesticks, lit candles and white flowers"
+    "tagline": "Events & Wedding Planners · Dominican Republic",
+    "pauseVideo": "Pause video",
+    "playVideo": "Play video"
   },
   "services": {
     "title": "Our services",
     "lead": "From the first sketch to the last guest: we design, coordinate and serve every part of your event.",
     "cta": "Get a quote for this service",
-    "ctaLabel": "Get a quote for {service}",
+    "ctaLabel": "Get a quote for this service: {service}",
     "items": [
       {
         "id": "decoracion",
@@ -107,11 +138,6 @@
       }
     ]
   },
-  "video": {
-    "title": "WE TURN YOUR DREAMS INTO REALITY",
-    "play": "Play the GIC Events video",
-    "close": "Close the video"
-  },
   "counters": {
     "items": [
       {
@@ -149,13 +175,12 @@
     "prev": "Previous",
     "next": "Next",
     "close": "Close",
-    "counter": "{current} of {total}",
-    "video": "Watch video",
-    "carouselLabel": "Photos of our events",
-    "prevSlide": "Previous photo",
-    "nextSlide": "Next photo",
-    "pause": "Pause the carousel",
-    "resume": "Resume the carousel"
+    "counter": "{current} of {total}"
+  },
+  "workVideo": {
+    "title": "See how we live every event",
+    "play": "Play the video: {title}",
+    "label": "Video of a wedding organized by GIC Events"
   },
   "cta": {
     "subtitle": "LET US KNOW IF YOU'RE COMING",

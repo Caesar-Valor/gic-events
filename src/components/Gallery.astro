@@ -1,18 +1,13 @@
 ---
 /**
- * #galeria — "Momentos inolvidables": title, category filters (aria-pressed, the active one is solid chocolate)
- * and a "Ver video" button that opens the promo video lightbox (VideoLightbox.astro; hidden when VIDEO_URL is empty).
- * Carousel (owner's choice): a sideways strip of tall photos that bleeds off the right edge and drifts slowly in an
- * endless loop (the slides are cloned once, clones are aria-hidden). Pressing and holding a photo stops it; it can be
- * dragged with the mouse or swiped, and it resumes a moment after it is released. It also stops while the strip has
- * keyboard focus, while the lightbox is open and while it is off screen, and never moves with reduced motion.
- * A pause/play button (WCAG 2.2.2), a "03 / 08" counter, a 1 px progress line and previous/next buttons sit below.
- * `formato: wide` gives a wider slide. Filtering hides the other slides and goes back to the first one. A short tap
- * on a photo opens the lightbox (keyboard and swipe), which navigates through the visible items.
+ * #galeria — "Momentos inolvidables": title, category filters (aria-pressed, the active one is solid chocolate) and
+ * a fixed mosaic (client request, round 2: nothing moves). Desktop: 4 columns, 240 px rows, grid-auto-flow: dense;
+ * `formato: tall` spans two rows and `wide` two columns. Phones: 2 columns. Filtering hides the other photos.
+ * A tap on a photo opens the lightbox (keyboard and swipe), which navigates through the visible items.
  * Data: placeholder items shaped like the `galeria` table; phase 5 loads them from GET /api/galeria.
  */
 import {getImage, Image} from 'astro:assets';
-import {parseVideoUrl, VIDEO_URL} from '../config';
+import {parseVideoUrl} from '../config';
 import {GALLERY_CATEGORIES, PLACEHOLDER_GALLERY, type GalleryItem} from '../data/gallery';
 import {fill, SECTIONS, useTranslations, type Locale} from '../i18n/utils';
 import Icon from './Icon.astro';
@@ -44,14 +39,12 @@ const lightboxData = entries.map(({item, title, alt, youtubeId, full}) => ({
 	alt,
 }));
 const filters = ['todas', ...GALLERY_CATEGORIES] as const;
-const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 ---
 
-<section class="section gallery bg-laurel" id={SECTIONS.gallery[locale]} data-gallery>
+<section class="section gallery" id={SECTIONS.gallery[locale]} data-gallery>
 	<div class="container">
 		<div class="gallery__head">
-			<h2 class="t-section reveal">{t.gallery.title}</h2>
-			<div class="gallery__tools">
+			<h2 class="t-section">{t.gallery.title}</h2>
 			<div class="gallery__filters" role="group" aria-label={t.gallery.filtersLabel}>
 				{
 					filters.map((f, i) => (
@@ -61,40 +54,22 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 					))
 				}
 			</div>
-			{
-				hasVideo && (
-					<button type="button" class="gallery__video" data-video-open aria-haspopup="dialog">
-						<Icon name="play" size={14} />
-						{t.gallery.video}
-					</button>
-				)
-			}
-			</div>
 		</div>
-	</div>
-	<div class="gallery__viewport">
-		<div class="gallery__track" data-gallery-track tabindex="0" role="region" aria-label={t.gallery.carouselLabel}>
-		<ul class="gallery__list">
+		<ul class="gallery__grid">
 			{
 				entries.map(({item, title, alt, youtubeId}, i) => (
-					<li class:list={['gallery__slide', item.formato === 'wide' && 'is-wide']} data-category={item.categoria}>
-						<button
-							type="button"
-							class="gallery__item"
-							data-open={i}
-							aria-label={fill(youtubeId ? t.gallery.playVideo : t.gallery.open, {title})}
-						>
+					<li class:list={['gallery__cell', item.formato && `is-${item.formato}`]} data-category={item.categoria}>
+						<button type="button" class="gallery__item" data-open={i} aria-label={fill(youtubeId ? t.gallery.playVideo : t.gallery.open, {title})}>
 							{item.image ? (
 								<Image
 									src={item.image}
 									alt={alt}
 									widths={[400, 600, 900, 1200]}
-									sizes={item.formato === 'wide' ? '(max-width: 575px) 88vw, 760px' : '(max-width: 575px) 72vw, 420px'}
-									loading={i < 3 ? 'eager' : 'lazy'}
-									draggable="false"
+									sizes={item.formato === 'wide' ? '(max-width: 859px) 90vw, 580px' : '(max-width: 859px) 45vw, 290px'}
+									loading="lazy"
 								/>
 							) : (
-								youtubeId && <img src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt={alt} loading="lazy" draggable="false" />
+								youtubeId && <img src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt={alt} loading="lazy" />
 							)}
 							{youtubeId && (
 								<span class="gallery__play" aria-hidden="true">
@@ -106,21 +81,6 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 				))
 			}
 		</ul>
-		</div>
-	</div>
-	<div class="container">
-		<div class="gallery__controls" data-gallery-controls>
-			<button type="button" class="gallery__arrow gallery__toggle" data-gallery-toggle data-label-pause={t.gallery.pause} data-label-play={t.gallery.resume} aria-label={t.gallery.pause}>
-				<span class="gallery__toggle-pause"><Icon name="pause" size={18} /></span>
-				<span class="gallery__toggle-play"><Icon name="play" size={14} /></span>
-			</button>
-			<p class="gallery__count t-number" aria-hidden="true"><span data-gallery-current>01</span><span class="gallery__count-sep">/</span><span data-gallery-total>{String(entries.length).padStart(2, '0')}</span></p>
-			<div class="gallery__progress" aria-hidden="true"><span data-gallery-bar></span></div>
-			<div class="gallery__arrows">
-				<button type="button" class="gallery__arrow" data-gallery-prev aria-label={t.gallery.prevSlide}><Icon name="chevron-left" size={20} /></button>
-				<button type="button" class="gallery__arrow" data-gallery-next aria-label={t.gallery.nextSlide}><Icon name="chevron-right" size={20} /></button>
-			</div>
-		</div>
 		<p class="gallery__empty" data-gallery-empty hidden>{t.gallery.empty}</p>
 	</div>
 
@@ -137,16 +97,7 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 	type Entry = {id: string; type: 'photo' | 'video'; src: string | null; embed: string | null; title: string; alt: string};
 
 	document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
-		const track = root.querySelector<HTMLElement>('[data-gallery-track]')!;
-		const cells = [...track.querySelectorAll<HTMLElement>('.gallery__slide')];
-		const controls = root.querySelector<HTMLElement>('[data-gallery-controls]')!;
-		const currentEl = root.querySelector<HTMLElement>('[data-gallery-current]')!;
-		const totalEl = root.querySelector<HTMLElement>('[data-gallery-total]')!;
-		const bar = root.querySelector<HTMLElement>('[data-gallery-bar]')!;
-		const prevBtn = root.querySelector<HTMLButtonElement>('[data-gallery-prev]')!;
-		const nextBtn = root.querySelector<HTMLButtonElement>('[data-gallery-next]')!;
-		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const pad = (n: number) => String(n).padStart(2, '0');
+		const cells = [...root.querySelectorAll<HTMLElement>('.gallery__cell')];
 		const empty = root.querySelector<HTMLElement>('[data-gallery-empty]')!;
 		const dialog = root.querySelector<HTMLDialogElement>('[data-gallery-lightbox]')!;
 		const stage = dialog.querySelector<HTMLElement>('[data-stage]')!;
@@ -155,217 +106,16 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 		const counterText = dialog.dataset.counterText ?? '{current} / {total}';
 		const data = JSON.parse(dialog.dataset.items ?? '[]') as Entry[];
 
-		// ---- Endless strip: every slide is cloned once after the originals; when the drift passes one full set
-		// it jumps back by exactly that width, which looks seamless.
-		const LOOP = {speed: 28, resumeDelay: 1600}; // px per second; ms after the visitor lets go
-		const toggle = root.querySelector<HTMLButtonElement>('[data-gallery-toggle]')!;
-		const list = track.querySelector<HTMLElement>('.gallery__list')!;
-		const clones = cells.map((cell) => {
-			const clone = cell.cloneNode(true) as HTMLElement;
-			clone.dataset.clone = '';
-			clone.setAttribute('aria-hidden', 'true');
-			clone.querySelectorAll('button').forEach((b) => (b.tabIndex = -1));
-			list.append(clone);
-			return clone;
-		});
-		let visible: number[] = cells.map((_, i) => i);
-		/** Visible slides in strip order: originals, then their clones. */
-		const strip = () => [...visible.map((i) => cells[i]), ...visible.map((i) => clones[i])];
-		/** Width of one full set of visible slides (distance from an original to its clone). */
-		let loopable = true;
-		const setWidth = () => (loopable && visible.length ? clones[visible[0]].offsetLeft - cells[visible[0]].offsetLeft : 0);
-		/** Few photos (e.g. one category) fit on screen: repeating them would look like a mistake, so they stand still. */
-		const measureLoop = () => {
-			visible.forEach((i) => (clones[i].hidden = true));
-			// Width of the photos themselves (the strip side padding aligns them with the page, it is not content).
-			const cs = getComputedStyle(track);
-			const content = track.scrollWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-			loopable = visible.length > 1 && content > track.clientWidth;
-			visible.forEach((i) => (clones[i].hidden = !loopable));
-		};
-
-		const firstInView = () => {
-			const left = track.getBoundingClientRect().left;
-			let best = 0;
-			let bestDist = Infinity;
-			strip().forEach((el, k) => {
-				const dist = Math.abs(el.getBoundingClientRect().left - left);
-				if (dist < bestDist) {
-					bestDist = dist;
-					best = k;
-				}
-			});
-			return best;
-		};
-		const update = () => {
-			const n = visible.length;
-			const width = setWidth();
-			currentEl.textContent = pad(n ? (firstInView() % n) + 1 : 0);
-			totalEl.textContent = pad(n);
-			bar.style.transform = `scaleX(${width > 0 ? ((track.scrollLeft % width) / width).toFixed(4) : 0})`;
-			controls.hidden = !loopable;
-		};
-		let ticking = false;
-		track.addEventListener('scroll', () => {
-			if (ticking) return;
-			ticking = true;
-			requestAnimationFrame(() => {
-				ticking = false;
-				update();
-			});
-		});
-		window.addEventListener('resize', () => {
-			measureLoop();
-			update();
-		});
-
-		// ---- Drift. "Holds" are independent reasons to stand still; it moves only when none is active.
-		const holds = new Set<string>();
-		let userPaused = reduce.matches; // reduced motion: never moves on its own
-		let pos = 0;
-		let last = 0;
-		let resumeTimer = 0;
-		const moving = () => loopable && !userPaused && holds.size === 0;
-		const wrap = () => {
-			const width = setWidth();
-			if (width <= 0) return;
-			if (pos >= width) pos -= width;
-			if (pos < 0) pos += width;
-		};
-		const tick = (now: number) => {
-			const dt = last ? Math.min(64, now - last) : 0;
-			last = now;
-			// Any scroll we did not cause (swipe, wheel, keyboard, momentum) wins: follow it and wait a moment.
-			if (Math.abs(track.scrollLeft - pos) > 2) {
-				pos = track.scrollLeft;
-				holdFor('scrolling');
-			}
-			if (moving()) {
-				pos += (LOOP.speed * dt) / 1000;
-				wrap();
-				track.scrollLeft = pos;
-			} else if (!pressing && !holds.has('scrolling') && setWidth() > 0 && track.scrollLeft > setWidth()) {
-				// Keep the visitor inside the first set so the clones never run out.
-				pos = track.scrollLeft - setWidth();
-				track.scrollLeft = pos;
-			}
-			requestAnimationFrame(tick);
-		};
-		/** Stand still now and resume LOOP.resumeDelay ms after the last call. */
-		function holdFor(reason: string) {
-			holds.add(reason);
-			clearTimeout(resumeTimer);
-			resumeTimer = window.setTimeout(() => {
-				holds.delete(reason);
-				holds.delete('scrolling');
-				holds.delete('press');
-				last = 0;
-			}, LOOP.resumeDelay);
-		}
-		const syncToggle = () => {
-			track.classList.toggle('is-looping', !userPaused);
-			toggle.classList.toggle('is-paused', userPaused);
-			toggle.setAttribute('aria-label', (userPaused ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? '');
-		};
-		toggle.addEventListener('click', () => {
-			userPaused = !userPaused;
-			holds.delete('scrolling');
-			holds.delete('press');
-			last = 0;
-			syncToggle();
-		});
-		syncToggle();
-		requestAnimationFrame(tick);
-
-		// Off screen, keyboard focus on the strip, lightbox open: stand still.
-		new IntersectionObserver(([entry]) => (entry.isIntersecting ? holds.delete('offscreen') : holds.add('offscreen'))).observe(track);
-		// Only keyboard focus holds it (a mouse press also focuses the photo button, but that is not reading).
-		track.addEventListener('focusin', (e) => {
-			if ((e.target as HTMLElement).matches(':focus-visible')) holds.add('focus');
-		});
-		track.addEventListener('focusout', () => holds.delete('focus'));
-
-		const scrollToSlide = (k: number) => {
-			const slides = strip();
-			if (!slides.length) return;
-			if (k < 0) {
-				// Before the first photo: jump to the same spot one set later, then step back.
-				pos += setWidth();
-				track.scrollLeft = pos;
-				k += visible.length;
-			}
-			const target = slides[Math.min(slides.length - 1, k)];
-			const left = target.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
-			holdFor('press');
-			track.scrollTo({left, behavior: reduce.matches ? 'auto' : 'smooth'});
-		};
-		prevBtn.addEventListener('click', () => scrollToSlide(firstInView() - 1));
-		nextBtn.addEventListener('click', () => scrollToSlide(firstInView() + 1));
-
-		// Press and hold stops the strip; with the mouse it can also be dragged. A drag is not a click.
-		let dragX = 0;
-		let dragLeft = 0;
-		let pressing = false;
-		let dragged = false;
-		track.addEventListener('pointerdown', (e) => {
-			if (e.button !== 0) return;
-			holds.add('press');
-			clearTimeout(resumeTimer);
-			pressing = true;
-			dragged = false;
-			dragX = e.clientX;
-			dragLeft = track.scrollLeft;
-		});
-		window.addEventListener('pointermove', (e) => {
-			if (!pressing || e.pointerType !== 'mouse') return; // touch scrolls natively
-			const dx = e.clientX - dragX;
-			if (!dragged && Math.abs(dx) > 6) {
-				dragged = true;
-				track.classList.add('is-dragging');
-			}
-			if (dragged) {
-				track.scrollLeft = dragLeft - dx;
-				pos = track.scrollLeft;
-			}
-		});
-		const release = () => {
-			if (!pressing) return;
-			pressing = false;
-			track.classList.remove('is-dragging');
-			holdFor('press');
-		};
-		window.addEventListener('pointerup', release);
-		window.addEventListener('pointercancel', release);
-		track.addEventListener(
-			'click',
-			(e) => {
-				if (dragged) {
-					e.stopPropagation();
-					e.preventDefault();
-					dragged = false;
-				}
-			},
-			true,
-		);
-
-		// ---- Filters: show matching slides (and their clones), fade them in and go back to the first one.
-		const applyFilter = (filter: string) => {
+		// ---- Filters: hide the photos of the other categories (indexes of the visible ones feed the lightbox).
+		let visible = cells.map((_, i) => i);
+		const applyFilter = (category: string) => {
 			visible = [];
 			cells.forEach((cell, i) => {
-				const show = filter === 'todas' || cell.dataset.category === filter;
+				const show = category === 'todas' || cell.dataset.category === category;
 				cell.hidden = !show;
-				clones[i].hidden = true;
-				cell.classList.remove('is-in');
 				if (show) visible.push(i);
 			});
-			void track.offsetWidth; // restart the fade animation
-			visible.forEach((idx) => cells[idx].classList.add('is-in'));
-			pos = 0;
-			track.scrollLeft = 0;
-			measureLoop();
 			empty.hidden = visible.length > 0;
-			update();
-			window.dispatchEvent(new Event('layout:changed')); // animations.ts refreshes ScrollTrigger
 		};
 		root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn, _, all) =>
 			btn.addEventListener('click', () => {
@@ -373,8 +123,6 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 				applyFilter(btn.dataset.filter ?? 'todas');
 			}),
 		);
-		measureLoop();
-		update();
 
 		// ---- Lightbox: navigates through the currently visible items.
 		let lbPos = 0;
@@ -410,7 +158,6 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 			btn.addEventListener('click', () => {
 				lbPos = Math.max(0, visible.indexOf(Number(btn.dataset.open)));
 				render();
-				holds.add('lightbox');
 				dialog.showModal();
 			}),
 		);
@@ -419,7 +166,6 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 		dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
 		dialog.addEventListener('close', () => {
 			stage.replaceChildren(); // also stops videos
-			holds.delete('lightbox');
 		});
 		dialog.addEventListener('click', (e) => {
 			if (e.target === dialog || e.target === stage) dialog.close();
@@ -459,232 +205,70 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 		flex-wrap: wrap;
 		margin-bottom: 48px;
 	}
-	.gallery__tools {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 8px 20px;
-	}
+	/* The filters wrap onto a second line when they do not fit: never cut off. */
 	.gallery__filters {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
 	}
-	.gallery__filter,
-	.gallery__video {
+	.gallery__filter {
 		display: inline-flex;
-		flex: none;
 		align-items: center;
-		gap: 10px;
 		min-height: 44px;
 		padding: 0 18px;
-		border: 1px solid var(--caqui);
+		border: 1px solid var(--taupe);
 		font-size: 14px;
 		transition:
-			background-color 0.3s ease,
-			color 0.3s ease,
-			border-color 0.3s ease;
+			background-color var(--dur-ui) ease,
+			color var(--dur-ui) ease,
+			border-color var(--dur-ui) ease;
 	}
 	.gallery__filter:hover {
 		border-color: var(--chocolate);
-	}
-	/* The video button is an action, not a filter: no box, a play mark and a quiet underline. */
-	.gallery__video {
-		padding: 0 4px;
-		border: 0;
-		text-decoration: underline;
-		text-underline-offset: 6px;
-		text-decoration-color: var(--caqui);
-	}
-	.gallery__video:hover,
-	.gallery__video:focus-visible {
-		text-decoration-color: currentColor;
-		text-decoration-thickness: 2px;
-	}
-	/* Phones: filters stay on one row that scrolls sideways (edge to edge). */
-	@media (max-width: 575px) {
-		.gallery__tools {
-			width: 100%;
-		}
-		.gallery__filters {
-			flex-wrap: nowrap;
-			overflow-x: auto;
-			/* The container side padding is 5 % of the viewport. */
-			width: calc(100% + 10vw);
-			margin-inline: -5vw;
-			padding-inline: 5vw;
-			scrollbar-width: none;
-		}
-		.gallery__filters::-webkit-scrollbar {
-			display: none;
-		}
 	}
 	.gallery__filter[aria-pressed='true'] {
 		background: var(--chocolate);
 		border-color: var(--chocolate);
 		color: var(--marfil);
 	}
-	/* Strip: starts at the container's left edge and bleeds off the right edge of the screen. */
-	.gallery__viewport {
-		/* Same left edge as .container: width min(1180px, 100% - 2 × 5 %), centered. */
-		--edge: max(var(--pad-x), calc((100% - var(--container)) / 2));
-	}
-	.gallery__track {
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		scroll-snap-type: x mandatory;
-		scroll-padding-inline: var(--edge);
-		padding-inline: var(--edge);
-		scrollbar-width: none;
-		cursor: grab;
-	}
-	.gallery__list {
-		display: flex;
-		gap: 16px;
-		width: max-content;
-	}
-	.gallery__track::-webkit-scrollbar {
-		display: none;
-	}
-	/* While it drifts (and while it is dragged) snapping would fight the movement. */
-	.gallery__track.is-looping,
-	.gallery__track.is-dragging {
-		scroll-snap-type: none;
-	}
-	.gallery__track.is-dragging {
-		cursor: grabbing;
-	}
-	.gallery__track.is-dragging .gallery__item {
-		cursor: grabbing;
-	}
-	.gallery__track:focus-visible {
-		outline-offset: 4px;
-	}
-	.gallery__slide {
-		flex: none;
-		width: clamp(260px, 30vw, 420px);
-		scroll-snap-align: start;
-	}
-	.gallery__slide.is-wide {
-		width: clamp(320px, 54vw, 760px);
-	}
-	.gallery__slide[hidden] {
-		display: none;
-	}
-	.gallery__slide.is-in {
-		animation: gallery-in 0.5s ease both;
-	}
-	@keyframes gallery-in {
-		from {
-			opacity: 0;
-		}
-	}
-	.gallery__slide .gallery__item {
-		height: clamp(360px, 34vw, 500px);
-		overflow: hidden;
-		background: var(--champan);
-	}
 
-	/* Controls: counter, progress line, arrows. */
-	.gallery__controls {
+	/* Fixed mosaic. */
+	.gallery__grid {
 		display: grid;
-		grid-template-columns: auto auto 1fr auto;
-		align-items: center;
-		gap: 28px;
-		margin-top: 40px;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-auto-rows: 240px;
+		grid-auto-flow: dense;
+		gap: 12px;
 	}
-	.gallery__controls[hidden] {
+	.gallery__cell.is-tall {
+		grid-row: span 2;
+	}
+	.gallery__cell.is-wide {
+		grid-column: span 2;
+	}
+	.gallery__cell[hidden] {
 		display: none;
-	}
-	.gallery__count {
-		display: flex;
-		align-items: baseline;
-		gap: 10px;
-		font-size: 22px;
-		line-height: 1;
-	}
-	.gallery__count-sep {
-		color: var(--caqui);
-	}
-	.gallery__progress {
-		position: relative;
-		height: 1px;
-		background: var(--caqui);
-	}
-	.gallery__progress span {
-		position: absolute;
-		inset: -0.5px 0;
-		background: var(--chocolate);
-		transform-origin: left center;
-		transform: scaleX(0);
-	}
-	/* Pause/play: one icon at a time. */
-	.gallery__toggle-play,
-	.gallery__toggle.is-paused .gallery__toggle-pause {
-		display: none;
-	}
-	.gallery__toggle.is-paused .gallery__toggle-play {
-		display: contents;
-	}
-	.gallery__toggle-pause {
-		display: contents;
-	}
-	.gallery__arrows {
-		display: flex;
-		gap: 8px;
-	}
-	.gallery__arrow {
-		width: 48px;
-		height: 48px;
-		display: grid;
-		place-items: center;
-		border: 1px solid var(--caqui);
-		transition:
-			border-color 0.3s ease,
-			background-color 0.3s ease,
-			color 0.3s ease;
-	}
-	.gallery__arrow:hover:not(:disabled) {
-		background: var(--chocolate);
-		border-color: var(--chocolate);
-		color: var(--marfil);
-	}
-	.gallery__arrow:disabled {
-		opacity: 0.35;
-		cursor: default;
 	}
 	.gallery__item {
 		position: relative;
 		display: block;
 		width: 100%;
 		height: 100%;
-		cursor: zoom-in;
+		overflow: hidden;
+		background: var(--arena);
 	}
 	.gallery__item :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: scale 0.8s var(--ease-out);
-	}
-	.gallery__item:hover :global(img),
-	.gallery__item:focus-visible :global(img) {
-		scale: 1.03;
-	}
-	.gallery__item:focus-visible {
-		outline-offset: -4px;
-		outline-color: var(--marfil);
 	}
 	.gallery__play {
 		position: absolute;
-		left: 50%;
-		top: 50%;
-		translate: -50% -50%;
-		width: 64px;
-		height: 64px;
+		inset: 0;
 		display: grid;
 		place-items: center;
-		background: var(--marfil);
-		color: var(--chocolate);
+		color: var(--marfil);
+		background: rgb(46 28 18 / 0.3);
 	}
 	.gallery__empty {
 		margin-top: 24px;
@@ -705,7 +289,9 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 	.glb::backdrop {
 		background: transparent;
 	}
+	/* Short fade when it opens (no movement). */
 	.glb[open] {
+		animation: glb-in 0.2s ease-out;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -733,7 +319,7 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 	.glb__caption {
 		margin-top: 16px;
 		font-size: 14px;
-		color: var(--champan);
+		color: var(--marfil);
 	}
 	.glb__btn {
 		position: absolute;
@@ -743,6 +329,7 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 		place-items: center;
 		border: 1px solid var(--caqui);
 		color: var(--marfil);
+		transition: border-color var(--dur-ui) ease;
 	}
 	.glb__btn[hidden] {
 		display: none;
@@ -785,30 +372,32 @@ const hasVideo = parseVideoUrl(VIDEO_URL).kind !== 'none';
 			right: calc(50% - 60px);
 		}
 	}
-</style>
+	@keyframes glb-in {
+		from {
+			opacity: 0;
+		}
+	}
 
-<style>
-	@media (max-width: 575px) {
-		.gallery__slide {
-			width: 72vw;
+	@media (max-width: 859px) {
+		.gallery__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-auto-rows: 200px;
+			gap: 8px;
 		}
-		.gallery__slide.is-wide {
-			width: 88vw;
+		.glb {
+			padding: 72px 12px 84px;
 		}
-		.gallery__slide .gallery__item {
-			height: 112vw;
-			max-height: 480px;
+		.glb__btn--prev,
+		.glb__btn--next {
+			top: auto;
+			bottom: 16px;
+			translate: none;
 		}
-		.gallery__count {
-			font-size: 18px;
+		.glb__btn--prev {
+			left: calc(50% - 60px);
 		}
-		/* Phones swipe the strip; the arrows would sit under the floating WhatsApp button. */
-		.gallery__controls {
-			grid-template-columns: auto auto 1fr;
-			gap: 16px;
-		}
-		.gallery__arrows {
-			display: none;
+		.glb__btn--next {
+			right: calc(50% - 60px);
 		}
 	}
 </style>

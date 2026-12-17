@@ -1,8 +1,8 @@
 ---
 /**
- * Site header, fixed at the top (lives outside #smooth-content).
- * - Over the home hero (`overHero`): transparent, light logo and marfil text. After 80 px of scroll it turns
- *   solid (marfil background, dark logo, chocolate text, 1 px caqui bottom line) with a 300 ms transition.
+ * Site header, fixed at the top.
+ * - Over the home hero (`overHero`): transparent, marfil text, navigation only (the hero shows the big logo). After 80 px of scroll it turns
+ *   solid (marfil background, dark logo, chocolate text, 1 px caqui bottom line), colors only, no movement.
  * - Other pages: solid from the start (BaseLayout adds a spacer under it).
  * - Below 860 px: logo + "Menú" button that opens MobileMenu (full-screen chocolate panel).
  */
@@ -46,7 +46,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 </header>
 
 <script>
-	// Transparent → solid after 80 px. Native scroll position (also valid with ScrollSmoother), no GSAP needed.
+	// Transparent → solid after 80 px of native scroll.
 	const SOLID_AFTER = 80;
 	const header = document.querySelector<HTMLElement>('[data-header][data-over-hero]');
 	if (header) {
@@ -84,10 +84,9 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		border-bottom: 1px solid transparent;
 		color: var(--marfil);
 		transition:
-			background-color var(--dur-header) ease,
-			border-color var(--dur-header) ease,
-			color var(--dur-header) ease,
-			min-height var(--dur-header) ease;
+			background-color var(--dur-ui) ease,
+			border-color var(--dur-ui) ease,
+			color var(--dur-ui) ease;
 	}
 	.header.is-solid {
 		min-height: var(--header-h-solid);
@@ -107,7 +106,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		height: 38px;
 		width: auto;
 		color: var(--logo-light);
-		transition: color var(--dur-header) ease;
+		transition: color var(--dur-ui) ease;
 	}
 	.header .header__logo :global(svg) {
 		width: auto;
@@ -115,6 +114,16 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 	}
 	.header.is-solid .header__logo :global(.logo) {
 		color: var(--logo-dark);
+	}
+	/* Over the hero the logo is hidden (the hero shows it large); it fades in when the header turns solid. */
+	.header__logo {
+		transition:
+			opacity var(--dur-ui) ease,
+			visibility var(--dur-ui);
+	}
+	.header[data-over-hero]:not(.is-solid) .header__logo {
+		opacity: 0;
+		visibility: hidden;
 	}
 
 	.header__nav ul {
@@ -129,7 +138,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		letter-spacing: var(--ls-label);
 		text-transform: uppercase;
 	}
-	/* Hover: a hairline grows from the center under the link. */
+	/* Hover / current page: a hairline under the link (fades in, no movement). */
 	.header__nav a {
 		position: relative;
 	}
@@ -141,13 +150,13 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		bottom: 8px;
 		height: 1px;
 		background: currentColor;
-		transform: scaleX(0);
-		transition: transform 0.45s var(--ease-out);
+		opacity: 0;
+		transition: opacity var(--dur-ui) ease;
 	}
 	.header__nav a:hover::after,
 	.header__nav a:focus-visible::after,
 	.header__nav a[aria-current='page']::after {
-		transform: scaleX(1);
+		opacity: 1;
 	}
 
 	.header__actions {
@@ -165,7 +174,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		font-size: 13px;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		transition: border-color var(--dur-header) ease;
+		transition: border-color var(--dur-ui) ease;
 	}
 	.header.is-solid .header__menu {
 		border-color: var(--caqui);

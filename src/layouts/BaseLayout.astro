@@ -14,7 +14,6 @@ import {alternatePath, LOCALES, localeFromUrl, useTranslations, withBase} from '
 import {fontFaceCss, preloadFonts} from '../lib/fonts';
 import {LOCALE_TAGS} from '../lib/format';
 import type {WhatsappContext} from '../lib/whatsapp';
-import laurelTile from '../assets/patterns/laurel-tile.webp';
 
 interface Props {
 	title?: string;
@@ -40,7 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang={LOCALE_TAGS[locale]} style={`--pattern-laurel: url("${laurelTile.src}")`}>
+<html lang={LOCALE_TAGS[locale]}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -84,11 +83,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<slot name="overlays" />
 		<FloatingActions locale={locale} whatsapp={whatsapp} />
 		<MobileMenu locale={locale} />
-		<script>
-			// GSAP is loaded on demand, after the page is interactive.
-			const start = () => import('../scripts/animations').then((m) => m.initAnimations());
-			if ('requestIdleCallback' in window) requestIdleCallback(start, {timeout: 1200});
-			else setTimeout(start, 200);
-		</script>
 	</body>
 </html>

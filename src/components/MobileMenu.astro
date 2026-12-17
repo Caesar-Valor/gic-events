@@ -88,7 +88,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 	}
 	.mobile-menu[open] {
 		display: flex;
-		animation: menu-in 0.3s ease both;
+		animation: menu-in 0.2s ease-out both;
 	}
 	.mobile-menu::backdrop {
 		background: var(--chocolate);
@@ -136,7 +136,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		line-height: 1.2;
 	}
 	.mobile-menu__links a:hover {
-		color: var(--champan);
+		color: var(--arena);
 	}
 	.mobile-menu__foot {
 		margin-top: auto;
@@ -145,7 +145,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		align-items: center;
 		justify-content: space-between;
 		gap: 16px;
-		color: var(--champan);
+		color: var(--arena);
 	}
 	.mobile-menu__login {
 		display: inline-flex;

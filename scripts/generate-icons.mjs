@@ -1,4 +1,4 @@
-// Builds favicon (GIC monogram), apple-touch-icon and the Open Graph image from the vector logo.
+// Builds favicon (the GIC letters of the wordmark; TODO(cliente): the official monogram), apple-touch-icon and the Open Graph image from the vector logo.
 // Usage: npm run icons   (run `npm run logo` first)
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -6,7 +6,8 @@ import sharp from 'sharp';
 
 const root = path.resolve(import.meta.dirname, '..');
 const BROWN = '#54483B';
-const BLUSH = '#FFF4EF';
+const MARFIL = '#F7F3EE'; // page background (round 2: the pinkish #FFF4EF is gone)
+const TAUPE = '#837568';
 
 const wordmark = await readFile(path.join(root, 'src/assets/logo/gic-wordmark.svg'), 'utf8');
 const [, vw, vh] = wordmark.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number);
@@ -35,21 +36,21 @@ const monogram = (bg) =>
 	(bg ? `<rect x="${cx - side / 2}" y="${cy - side / 2}" width="${side}" height="${side}" fill="${bg}"/>` : '') +
 	`<path fill="${BROWN}" fill-rule="evenodd" d="${kept.join(' ')}"/></svg>`;
 
-await writeFile(path.join(root, 'public/favicon.svg'), monogram(BLUSH));
+await writeFile(path.join(root, 'public/favicon.svg'), monogram(MARFIL));
 // sharp's density is DPI over a 72-unit inch: pick it so the raster is ~2× the target size.
 const dens = (px) => Math.max(1, (72 * px * 2) / side);
-await sharp(Buffer.from(monogram(BLUSH)), {density: dens(32)}).resize(32, 32).png().toFile(path.join(root, 'public/favicon-32.png'));
-await sharp(Buffer.from(monogram(BLUSH)), {density: dens(180)}).resize(180, 180).png().toFile(path.join(root, 'public/apple-touch-icon.png'));
+await sharp(Buffer.from(monogram(MARFIL)), {density: dens(32)}).resize(32, 32).png().toFile(path.join(root, 'public/favicon-32.png'));
+await sharp(Buffer.from(monogram(MARFIL)), {density: dens(180)}).resize(180, 180).png().toFile(path.join(root, 'public/apple-touch-icon.png'));
 console.log(`✔ favicon.svg, favicon-32.png, apple-touch-icon.png (kept ${kept.length}/${subpaths.length} sub-paths)`);
 
-// --- Open Graph 1200×630: client photo + blush panel + wordmark.
-const photo = await sharp(path.join(root, 'src/assets/fotos/hero-velas-vertical.jpg')).resize(600, 630, {fit: 'cover'}).toBuffer();
+// --- Open Graph 1200×630: client photo + marfil panel + wordmark.
+const photo = await sharp(path.join(root, 'scripts/assets/og-photo.jpg')).resize(600, 630, {fit: 'cover', position: 'centre'}).toBuffer();
 const logo = await sharp(Buffer.from(wordmark.replace('fill="currentColor"', `fill="${BROWN}"`)), {density: (72 * 880) / vw}).resize({width: 440}).png().toBuffer();
 const logoMeta = await sharp(logo).metadata();
 const tagline = Buffer.from(
-	`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120"><text x="300" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#666861">Events &amp; Wedding Planners</text><text x="300" y="98" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="3" fill="#C7AB84">DOMINICAN REPUBLIC</text></svg>`,
+	`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120"><text x="300" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="${BROWN}">Events &amp; Wedding Planners</text><text x="300" y="98" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="3" fill="${TAUPE}">DOMINICAN REPUBLIC</text></svg>`,
 );
-await sharp({create: {width: 1200, height: 630, channels: 3, background: BLUSH}})
+await sharp({create: {width: 1200, height: 630, channels: 3, background: MARFIL}})
 	.composite([
 		{input: photo, left: 0, top: 0},
 		{input: logo, left: 600 + (600 - 440) / 2, top: 170},

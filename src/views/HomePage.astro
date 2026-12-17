@@ -1,23 +1,23 @@
 ---
 /**
  * Home page, shared by / (es) and /en/ (en). Section order of the approved proposal:
- * intro → hero → about (values + counters) → services → gallery → testimonials (added) → team → quote.
+ * hero (video) → headline band (H1) → about (values + counters) → what we do → services → gallery → work video
+ * (hidden without VIDEO_URL) → testimonials → team → quote.
  */
 import About from '../components/About.astro';
 import BusinessSchema from '../components/BusinessSchema.astro';
 import Gallery from '../components/Gallery.astro';
+import HeadlineBand from '../components/HeadlineBand.astro';
 import Hero from '../components/Hero.astro';
-import HeroSplit from '../components/HeroSplit.astro';
-import {HERO_LAYOUT} from '../config';
-import Intro from '../components/Intro.astro';
-import IntroGate from '../components/IntroGate.astro';
+import {HERO_VIDEO} from '../config';
 import QuoteSection from '../components/QuoteSection.astro';
 import Services from '../components/Services.astro';
 import TeamBand from '../components/TeamBand.astro';
 import Testimonials from '../components/Testimonials.astro';
-import VideoLightbox from '../components/VideoLightbox.astro';
+import WhatWeDo from '../components/WhatWeDo.astro';
+import WorkVideo from '../components/WorkVideo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import type {Locale} from '../i18n/utils';
+import {withBase, type Locale} from '../i18n/utils';
 
 interface Props {
 	locale: Locale;
@@ -25,16 +25,17 @@ interface Props {
 const {locale} = Astro.props;
 ---
 
-<BaseLayout headerOverHero={HERO_LAYOUT === 'full'}>
-	<IntroGate slot="head" />
+<BaseLayout headerOverHero>
 	<BusinessSchema locale={locale} slot="head" />
-	{HERO_LAYOUT === 'split' ? <HeroSplit locale={locale} /> : <Hero locale={locale} />}
+	<link rel="preload" as="image" href={withBase(HERO_VIDEO.poster)} fetchpriority="high" slot="head" />
+	<Hero locale={locale} />
+	<HeadlineBand locale={locale} />
 	<About locale={locale} />
+	<WhatWeDo locale={locale} />
 	<Services locale={locale} />
 	<Gallery locale={locale} />
+	<WorkVideo locale={locale} />
 	<Testimonials locale={locale} />
 	<TeamBand locale={locale} />
 	<QuoteSection locale={locale} />
-	<VideoLightbox locale={locale} slot="overlays" />
-	<Intro locale={locale} slot="overlays" />
 </BaseLayout>

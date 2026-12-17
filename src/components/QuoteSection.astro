@@ -1,8 +1,8 @@
 ---
 /**
  * #cotizar — the quote block, shared by the home (h2) and /nueva-solicitud · /en/request (h1).
- * Left: title, short phrase and the contact list (WhatsApp, e-mail, hours) separated by caqui lines.
- * Right: the 3-step form on a champán panel (QuoteForm.astro).
+ * Left: title, short phrase and the contact list (WhatsApp, e-mail, hours) separated by taupe lines.
+ * Right: the 3-step form on a marfil panel (QuoteForm.astro), on the arena band.
  */
 import {BUSINESS} from '../config';
 import {SECTIONS, useTranslations, type Locale} from '../i18n/utils';
@@ -20,12 +20,12 @@ const q = t.quote;
 const Title = as === 'page' ? 'h1' : 'h2';
 ---
 
-<section class="section quote bg-laurel" id={SECTIONS.quote[locale]} aria-labelledby="quote-title">
+<section class="section quote band-arena" id={SECTIONS.quote[locale]} aria-labelledby="quote-title">
 	<div class="container quote__grid">
 		<div class="quote__intro">
-			<Title class="t-section reveal" id="quote-title">{q.title}</Title>
-			<p class="quote__lead reveal">{q.lead}</p>
-			<dl class="quote__contact reveal" aria-label={q.contactLabel}>
+			<Title class="t-section" id="quote-title">{q.title}</Title>
+			<p class="quote__lead">{q.lead}</p>
+			<dl class="quote__contact" aria-label={q.contactLabel}>
 				<div>
 					<dt>{q.whatsapp}</dt>
 					<dd><a href={whatsappUrl(t.floating.messages[as === 'page' ? 'request' : 'home'])} target="_blank" rel="noopener">{BUSINESS.whatsappDisplay}</a></dd>
@@ -75,10 +75,10 @@ const Title = as === 'page' ? 'h1' : 'h2';
 		gap: 0 16px;
 		min-height: 53px;
 		padding: 4px 0;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--rule);
 	}
 	.quote__contact div:last-child {
-		border-bottom: 1px solid var(--caqui);
+		border-bottom: 1px solid var(--rule);
 	}
 	.quote__contact dd {
 		margin: 0;
@@ -89,7 +89,7 @@ const Title = as === 'page' ? 'h1' : 'h2';
 		min-height: 44px;
 		text-decoration: underline;
 		text-underline-offset: 4px;
-		text-decoration-color: var(--caqui);
+		text-decoration-color: var(--rule);
 	}
 	.quote__contact a:hover,
 	.quote__contact a:focus-visible {

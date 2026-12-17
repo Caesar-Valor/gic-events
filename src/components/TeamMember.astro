@@ -15,7 +15,7 @@ const t = useTranslations(locale);
 ---
 
 <article class:list={['member', reverse && 'member--reverse']} aria-labelledby={`member-${member.id}`}>
-	<div class="member__photo curtain">
+	<div class="member__photo">
 		<Image
 			src={photo}
 			alt={fill(t.team.photoAlt, {name: member.name, role: member.role.toLowerCase()})}
@@ -24,9 +24,9 @@ const t = useTranslations(locale);
 		/>
 	</div>
 	<div class="member__body">
-		<h2 class="member__name reveal" id={`member-${member.id}`}>{member.name}</h2>
-		<p class="t-label member__role reveal">{member.role}</p>
-		<div class="member__bio reveal">
+		<h2 class="member__name" id={`member-${member.id}`}>{member.name}</h2>
+		<p class="t-label member__role">{member.role}</p>
+		<div class="member__bio">
 			{member.bio.map((p) => <p>{p}</p>)}
 		</div>
 	</div>
@@ -42,7 +42,7 @@ const t = useTranslations(locale);
 	.member + .member {
 		margin-top: 120px;
 		padding-top: 120px;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--rule);
 	}
 	.member--reverse {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 381px);
@@ -72,7 +72,7 @@ const t = useTranslations(locale);
 		max-width: 620px;
 		margin-top: 32px;
 		padding-top: 32px;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--rule);
 	}
 	.member__bio p + p {
 		margin-top: 18px;

@@ -42,8 +42,10 @@ export type RouteKey = keyof typeof ROUTES;
 /** Home sections and their anchor id per language. */
 export const SECTIONS = {
 	about: {es: 'nosotros', en: 'about'},
+	whatWeDo: {es: 'lo-que-hacemos', en: 'what-we-do'},
 	services: {es: 'servicios', en: 'services'},
 	gallery: {es: 'galeria', en: 'gallery'},
+	video: {es: 'video', en: 'video'},
 	team: {es: 'equipo', en: 'team'},
 	quote: {es: 'cotizar', en: 'quote'},
 } as const satisfies Record<string, Record<Locale, string>>;
