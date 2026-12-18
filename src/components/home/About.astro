@@ -1,0 +1,100 @@
+---
+/**
+ * #nosotros (reference video, sections 4–5): a collage that climbs into the chocolate band above — a large photo with a
+ * marfil frame and a smaller one overlapping its lower right corner — then the spaced kicker, the title, the about text and
+ * "Cotizar mi evento →". The photos drift at different speeds while scrolling (data-parallax, HomePage.astro).
+ */
+import {Image} from 'astro:assets';
+import {SECTIONS, sectionHref, useTranslations, type Locale} from '../../i18n/utils';
+import velas from '../../assets/fotos/servicio-velas.jpg';
+import arco from '../../assets/fotos/servicio-decoracion.jpg';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const a = t.home.about;
+---
+
+<section class="about" id={SECTIONS.about[locale]} aria-labelledby="about-title">
+	<div class="about__collage">
+		<div class="about__photo about__photo--main" data-parallax="-0.06">
+			<Image src={velas} alt={a.photoAlt} widths={[400, 640, 900]} sizes="(max-width: 575px) 76vw, 460px" />
+		</div>
+		<div class="about__photo about__photo--detail" data-parallax="0.12">
+			<Image src={arco} alt={a.detailAlt} widths={[240, 400]} sizes="(max-width: 575px) 34vw, 210px" />
+		</div>
+	</div>
+	<div class="container about__text">
+		<p class="t-kicker about__kicker">{a.kicker}</p>
+		<h2 class="t-section" id="about-title">{a.title}</h2>
+		<p class="about__lead">{t.about.text}</p>
+		<a class="arrow-btn" href={sectionHref('quote', locale)}>{t.hero.quote}<span class="arrow" aria-hidden="true"></span></a>
+	</div>
+</section>
+
+<style>
+	.about {
+		padding-bottom: var(--section-y);
+		text-align: center;
+	}
+	.about__collage {
+		position: relative;
+		width: min(520px, 82vw);
+		margin: -220px auto 0;
+		padding-right: 60px;
+	}
+	.about__photo {
+		background: var(--marfil);
+		padding: 10px;
+		box-shadow: 0 0 0 1px rgb(88 56 39 / 0.08);
+	}
+	.about__photo :global(img) {
+		width: 100%;
+	}
+	.about__photo--main :global(img) {
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+	.about__photo--detail {
+		position: absolute;
+		right: 0;
+		bottom: -64px;
+		width: 42%;
+	}
+	.about__photo--detail :global(img) {
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+	}
+	.about__text {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 28px;
+		margin-top: 136px;
+	}
+	.about__kicker {
+		max-width: 30em;
+	}
+	.about__lead {
+		max-width: 34em;
+		font-weight: 300;
+		letter-spacing: 0.03em;
+	}
+	@media (max-width: 575px) {
+		.about__collage {
+			margin-top: -160px;
+			padding-right: 36px;
+		}
+		.about__photo {
+			padding: 7px;
+		}
+		.about__photo--detail {
+			bottom: -44px;
+		}
+		.about__text {
+			margin-top: 104px;
+		}
+	}
+</style>

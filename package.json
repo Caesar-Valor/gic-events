@@ -10,14 +10,15 @@
     "astro": "astro",
     "logo": "node scripts/vectorize-logo.mjs",
     "icons": "node scripts/generate-icons.mjs",
+    "pattern": "node scripts/generate-pattern.mjs",
     "traduccion": "node scripts/translation-review.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/eb-garamond": "^5.3.1",
-    "@fontsource/inter": "^5.3.2",
-    "@fontsource/outfit": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/mrs-saint-delafield": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
     "astro": "^7.5.2",
     "typescript": "^6.0.3",
     "zod": "^4.6.7"

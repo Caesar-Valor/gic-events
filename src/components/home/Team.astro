@@ -1,0 +1,58 @@
+---
+/**
+ * #equipo on the home (reference video, section 6 "Our job"): small spaced label, the italic statement, an arrow link to
+ * the Our Team page and the team photo.
+ */
+import {Image} from 'astro:assets';
+import {routePath, SECTIONS, useTranslations, type Locale} from '../../i18n/utils';
+import equipo from '../../assets/fotos/nosotros-equipo.jpg';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="team" id={SECTIONS.team[locale]} aria-labelledby="team-title">
+	<div class="container team__inner">
+		<h2 class="t-kicker team__label" id="team-title">{t.home.team.label}</h2>
+		<p class="t-statement team__statement">{t.teamBand.title}</p>
+		<a class="arrow-link" href={routePath('team', locale)}>{t.teamBand.button}<span class="arrow" aria-hidden="true"></span></a>
+		<div class="team__photo">
+			<Image src={equipo} alt={t.home.team.photoAlt} widths={[480, 800, 1180, 1600]} sizes="(max-width: 1240px) 90vw, 1080px" />
+		</div>
+	</div>
+</section>
+
+<style>
+	.team {
+		padding-bottom: 0;
+		text-align: center;
+	}
+	.team__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 22px;
+	}
+	.team__label {
+		font-weight: 500;
+	}
+	.team__statement {
+		max-width: 18em;
+	}
+	.team__photo {
+		width: 100%;
+		max-width: 1080px;
+		margin-top: 48px;
+		margin-bottom: -96px; /* the photo overlaps the top of the cacao band below */
+		position: relative;
+		z-index: 1;
+	}
+	.team__photo :global(img) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+</style>

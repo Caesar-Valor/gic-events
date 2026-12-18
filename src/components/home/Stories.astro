@@ -1,0 +1,171 @@
+---
+/**
+ * Testimonials, told like the reference video (sections 9 and 11):
+ * - the first couple: their photo in an oval (drifting slightly while scrolling), the fragment in thin capitals, the full
+ *   text and their names in script;
+ * - a wide photo with "Explora la galería →" under it (to the gallery that follows);
+ * - the second couple: their text in italics over a darkened photo, names in script.
+ * TODO(cliente): confirm the fragments and the permission to show each couple's photo next to their words (PENDIENTES.md).
+ */
+import {Image} from 'astro:assets';
+import {sectionHref, useTranslations, type Locale} from '../../i18n/utils';
+import bodaPalmas from '../../assets/fotos/galeria-boda-palmas.jpg';
+import recepcion from '../../assets/fotos/video-portada.png';
+import ceremonia from '../../assets/fotos/video-trabajo.jpg';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const [first, second] = t.testimonials.items;
+const st = t.home.stories;
+---
+
+<section class="stories" aria-labelledby="stories-title">
+	<h2 class="visually-hidden" id="stories-title">{t.testimonials.title}</h2>
+
+	<figure class="container story">
+		<div class="story__oval" data-parallax="-0.05">
+			<Image src={bodaPalmas} alt={first.photoAlt} widths={[320, 520]} sizes="(max-width: 575px) 62vw, 320px" />
+		</div>
+		<blockquote class="story__quote">
+			<p class="t-section story__highlight">“{first.highlight}”</p>
+			<p class="story__text">{first.text}</p>
+		</blockquote>
+		<figcaption class="t-script story__names">{first.name}</figcaption>
+	</figure>
+
+	<div class="story-wide">
+		<Image src={recepcion} alt={st.galleryAlt} widths={[800, 1321]} sizes="100vw" class="story-wide__img" />
+		<div class="container story-wide__link">
+			<a class="arrow-link story-wide__a" href={sectionHref('gallery', locale)}>{st.galleryLink}<span class="arrow" aria-hidden="true"></span></a>
+		</div>
+	</div>
+
+	{
+		second && (
+			<figure class="story-dark">
+				<Image src={ceremonia} alt="" widths={[800, 1400, 1920]} sizes="100vw" class="story-dark__img" />
+				<div class="story-dark__veil" aria-hidden="true" />
+				<div class="container story-dark__body">
+					<blockquote class="story-dark__quote">
+						<p>{second.text}</p>
+					</blockquote>
+					<figcaption class="t-script story-dark__names">{second.name}</figcaption>
+				</div>
+			</figure>
+		)
+	}
+</section>
+
+<style>
+	.stories {
+		padding-top: var(--section-y);
+	}
+	.story {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 40px;
+		margin: 0 auto;
+		text-align: center;
+	}
+	.story__oval {
+		width: min(320px, 62vw);
+		aspect-ratio: 4 / 5;
+		border-radius: 50%;
+		overflow: hidden;
+	}
+	.story__oval :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.story__quote {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 32px;
+		margin: 0;
+	}
+	.story__highlight {
+		max-width: 14em;
+	}
+	.story__text {
+		max-width: 34em;
+		font-size: var(--fs-body-sm);
+		font-weight: 300;
+		text-align: justify;
+		hyphens: auto;
+	}
+	.story__names {
+		color: var(--cacao);
+	}
+
+	.story-wide {
+		margin-top: var(--section-y);
+	}
+	.story-wide :global(.story-wide__img) {
+		width: 100%;
+		height: clamp(280px, 52vw, 640px);
+		object-fit: cover;
+	}
+	.story-wide__link {
+		display: flex;
+		justify-content: flex-end;
+		padding-top: 16px;
+		padding-bottom: 16px;
+	}
+	.story-wide__a {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: 17px;
+		letter-spacing: 0;
+		border-bottom: 0;
+	}
+
+	.story-dark {
+		position: relative;
+		display: grid;
+		margin: 0;
+		min-height: 620px;
+		color: var(--marfil);
+		place-items: center;
+		text-align: center;
+	}
+	.story-dark :global(.story-dark__img),
+	.story-dark__veil {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	/* Functional veil: keeps the italic text readable over the photo. */
+	.story-dark__veil {
+		background: rgb(46 28 18 / 0.62);
+	}
+	.story-dark__body {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 28px;
+		padding-top: 120px;
+		padding-bottom: 120px;
+	}
+	.story-dark__quote {
+		max-width: 32em;
+		margin: 0;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+		line-height: 1.6;
+	}
+	.story-dark__names {
+		color: var(--marfil);
+	}
+</style>

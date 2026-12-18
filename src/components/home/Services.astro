@@ -1,0 +1,93 @@
+---
+/**
+ * #servicios (reference video, section 10: the list band): arena band, centered. The section title as a small spaced
+ * label, the lead, then each service as a name in thin capitals, its points in one small line and
+ * "Cotizar este servicio →", which adds a note to the quote form (event `quote:service`, kept in sessionStorage).
+ */
+import {fill, SECTIONS, sectionHref, useTranslations, type Locale} from '../../i18n/utils';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const s = t.services;
+---
+
+<section class="section services band-arena" id={SECTIONS.services[locale]} aria-labelledby="services-title">
+	<div class="container services__inner">
+		<h2 class="t-kicker services__label" id="services-title">{s.title}</h2>
+		<p class="services__lead">{s.lead}</p>
+		<ul class="services__list">
+			{
+				s.items.map((item) => (
+					<li class="services__item">
+						<h3 class="t-card">{item.title}</h3>
+						<p class="services__points">{item.points.join(' · ')}</p>
+						<a
+							class="arrow-link"
+							href={sectionHref('quote', locale)}
+							data-quote-service={item.id}
+							data-quote-service-label={item.title}
+							aria-label={fill(s.ctaLabel, {service: item.title})}
+						>
+							{s.cta}<span class="arrow" aria-hidden="true"></span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-quote-service]').forEach((link) =>
+		link.addEventListener('click', () => {
+			const detail = {kind: 'service', label: link.dataset.quoteServiceLabel};
+			sessionStorage.setItem('gic-quote-service', JSON.stringify(detail));
+			window.dispatchEvent(new CustomEvent('quote:service', {detail}));
+		}),
+	);
+</script>
+
+<style>
+	.services {
+		text-align: center;
+	}
+	.services__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+	}
+	.services__label {
+		font-weight: 500;
+	}
+	.services__lead {
+		max-width: 32em;
+		font-weight: 300;
+	}
+	.services__list {
+		width: 100%;
+		max-width: 860px;
+		margin: 32px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.services__item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		padding: 40px 0;
+		border-top: 1px solid var(--rule);
+	}
+	.services__item:last-child {
+		border-bottom: 1px solid var(--rule);
+	}
+	.services__points {
+		max-width: 44em;
+		font-size: var(--fs-body-sm);
+		font-weight: 300;
+	}
+</style>

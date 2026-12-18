@@ -7,7 +7,9 @@ gallery by event type, FAQ, request form with e-mail notice, WhatsApp button, ad
 
 The full brief lives in the prompt the owner gave (sections 0–12). Key rules are repeated here.
 
-**Current stage: round 2 (client comments)** on branch `rediseno-marca`, phases A–D (see "Round 2" under Phases).
+**Current stage: home redesign after the reference video** (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
+`rediseno-marca`: the owner asked to recreate that page's layout, motion and look with GIC's palette, photos, video and texts
+(fonts and layout free). That overrides round 2's "nothing moves" for the motions listed under "Home redesign" in Phases.
 The client's round 2 comments override everything below that disagrees: **nothing moves on the page**, no intro,
 no laurel logo, arena + taupe instead of champán. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
 The previous "calco" version (replica of the current site, two themes) lives in the branch `version-calco`.
@@ -37,7 +39,7 @@ treat its inline styles, sizes, texts, section order, keyframes and flower SVG a
 | Part | Tech |
 | --- | --- |
 | Site | Astro + TypeScript, own CSS with custom properties (no Bootstrap, no jQuery) |
-| Animations | None (round 2). GSAP was uninstalled. Only 150 ms color transitions on hover/focus (`--dur-ui`) and a short opacity fade for the lightbox and the mobile menu |
+| Animations | No library (GSAP stays uninstalled). Home only: hero entrance, changing word, sticky photo under the offer cards, slow parallax (`data-parallax`, script in `HomePage.astro`). Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades. All off with reduced motion |
 | i18n | Astro i18n: Spanish at `/` (default), English at `/en/` |
 | Backend | Cloudflare Pages Functions (`/functions/api`) |
 | Database | Cloudflare D1 (SQLite), migrations in `/migrations` |
@@ -68,20 +70,20 @@ Only one design exists (no themes). All values are CSS variables in `src/styles/
   must come from the client: never hand-draw it (PENDIENTES.md). Favicon = the "GIC" letters cut from the wordmark, on marfil.
 - The solid header is marfil (the brief said `#F2F2F2`).
 
-**Type** (Fontsource static files, latin, `src/lib/fonts.ts`). Changed after phase E at the owner's request ("más profesional y estética"):
-display titles in **EB Garamond** 400 (+ italic, `--font-display`), a Garamond that echoes the GIC logo and the current site;
-Outfit 300/400 for small UI headings (`--font-heading`: values, form steps); Inter 400/500 for text.
-Cormorant Garamond was tried and dropped: its acute accents render off-center (ó, á, í).
-- H1 `.t-hero` (home: the chocolate headline band): Garamond 400, `--fs-hero`, lh .95.
-- H2 section `.t-section`: Garamond 400, `--fs-h2`, lh 1. Service titles `.t-card`: `--fs-h3`.
-- About phrase `.t-statement`: Garamond 400, `--fs-statement`, lh 1.2. Testimonial highlight: Garamond italic `--fs-quote`.
-- Counters `.t-number` (Garamond). Secondary text `.t-muted` = cacao, only on marfil (on arena it turns chocolate).
-- Body 15–17 px, lh 1.6. Nav and small labels `.t-label`: 12 px, uppercase, `.2em`.
-- **No small labels above titles.**
+**Type** (Fontsource static files, latin, `src/lib/fonts.ts`), chosen to match the reference video (all render Spanish accents well):
+**Newsreader** 200 for thin uppercase titles and 300 italic for statements, quotes and the changing word (`--font-display`);
+**Montserrat** 300/400/500 for text, spaced labels and buttons (`--font-body`, `--font-heading`); **Mrs Saint Delafield**
+(`--font-script`, `.t-script`) for one or two words only (card words, couple names, "¿Conversamos?"). EB Garamond, Outfit and
+Inter were removed.
+- `.t-hero` / `.t-section` / `.t-card`: Newsreader 200 uppercase. `.t-statement`: Newsreader 300 italic. `.t-kicker`: 11 px spaced
+  capitals (the small sentences of the reference). `.t-number`: Newsreader 200.
+- Body 15 px, lh 1.75, Montserrat 300–400. Secondary text `.t-muted` = cacao, only on marfil (on arena it turns chocolate).
+- Calls to action of the redesign: `.arrow-btn` (chocolate; `--light` marfil) and `.arrow-link` (line under text), both with a long
+  thin `.arrow` (base.css). `.band-cacao`: marfil text on cacao (4.9:1), the reference's slate band.
 
 **Components**
 - Square corners everywhere; the only round element is the floating WhatsApp button.
-- `Button.astro`: min height 48 px (`size="sm"` = 44 px, header), padding 22–28 px, Inter 14 px.
+- `Button.astro`: min height 48 px (`size="sm"` = 44 px, header), padding 22–28 px, Montserrat 12 px.
   Variants `solid` (chocolate → cacao on hover), `light` (marfil → arena, over photos), `outline` (taupe border → chocolate fill,
   marfil text), `outline-light` (marfil 70 % border → marfil fill). Hover is a plain 150 ms color change, nothing moves.
   The quote form's `.btn-like` result buttons copy it.
@@ -90,24 +92,25 @@ Cormorant Garamond was tried and dropped: its acute accents render off-center (�
 - Gallery (`Gallery.astro`): fixed mosaic (round 2). Desktop 4 columns, 240 px rows, `grid-auto-flow: dense`; `formato: tall` spans
   2 rows, `wide` 2 columns. Phones: 2 columns, 200 px rows. Filters (taupe chips, wrap onto a second line, never cut) hide cells.
   A click opens the lightbox (short fade). No autoplay, no counter, no captions under the photos (the lightbox shows the title).
-- "Lo que hacemos" (`WhatWeDo.astro`, `#lo-que-hacemos`, between about and services): Bodas / Eventos sociales / Corporativos,
-  a 560 px photo with a marfil card over it (right, left, right: the couple stands on the left of the wedding photo); on phones the
-  photo, then the text. "Cotizar este evento →" sends `{kind: 'event', label, eventType}` like "Cotizar este servicio": the quote
-  form presses the chip `boda` / `corporativo`; social events (several types) only add the note `whatWeDo.eventNote` to the message.
+- Home sections live in `src/components/home/` (order in `HomePage.astro`): Intro (chocolate, H1 = hero.subtitle, sentence with the
+  changing italic word), About (`#nosotros`: framed collage climbing into the band above, kicker, title, text, arrow button), Team
+  (`#equipo`: label, italic statement, link, photo overlapping the next band), Proof (cacao: counters, "Ver nuestro trabajo",
+  WorkVideo `bare`), Offer (`#lo-que-hacemos`: marfil cards with a script word over a sticky photo; "Cotizar este evento" sends
+  `{kind: 'event', label, eventType}`, social events only add the note `whatWeDo.eventNote`), Services (`#servicios`, arena list
+  band, "Cotizar este servicio"), Stories (testimonials: oval photo + capitals quote + script names; wide photo + "Explora la
+  galería"; second text on a darkened photo), then Gallery, Manifesto (chocolate, values in large capitals), Instagram, QuoteSection.
+  New texts: dictionaries `home.*` and `whatWeDo.items[].script`.
 - "Nuestro trabajo en video" (`WorkVideo.astro`, `#video`, before testimonials): `VIDEO_URL` (`PUBLIC_VIDEO_URL`). YouTube → a poster
   link that swaps in the youtube-nocookie player on click (nothing from YouTube loads before); MP4 → `<video controls preload="none">`;
   empty → not rendered (production until the client sends the unlisted link). Poster `video-trabajo.jpg` = a 1080p frame of the film.
-- Services are editorial rows (photo 7/12 + text 5/12, alternating), no card box. About = statement + team photo, counters in a lined band.
-- Header: fixed; transparent over the home hero (`BaseLayout headerOverHero`) with navigation only (no logo: the hero shows it),
-  solid after 80 px (marfil, dark logo fades in,
-  caqui bottom line; colors only, no movement). Solid from the start on other pages. Below 860 px: logo + "Menú" → `MobileMenu.astro`
-  (full-screen chocolate `<dialog>`, short opacity fade, links in Garamond 34 px). Login → `/admin` only in that panel and the footer.
-- Testimonials: each couple's wedding photo (4:5, same files as the gallery, as on the current site; map `PHOTOS` in
-  `Testimonials.astro`) with a marfil panel overlapping its lower edge; the second column sits 120 px lower (desktop).
+- Header: a thin fixed chocolate bar (64 px, 56 on phones) on every page, light logo left, spaced capital links, ES/EN and a
+  "Cotizar evento" outline box; below 860 px logo + "Menú ≡" → `MobileMenu.astro`. BaseLayout always adds the spacer under it.
 - Nav "Equipo" (header, mobile menu, footer) opens the Our Team page (marked `aria-current` there); the other nav items are
   home sections. Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
   title band.
-- Footer on arena with a 1 px taupe top line (it follows the arena quote band on the home and the request page); floating WhatsApp (56 px chocolate circle, line icon, the only shadow; cacao on hover) and a square back-to-top
+- Footer (reference video): marfil with the monogram pattern (taupe 7 %), big dark logo, tagline and contact in spaced capitals,
+  numbered menu between two lines, "¿Conversamos?" in script, Instagram / WhatsApp / e-mail icons, copyright + Login, and a
+  full-width chocolate "Volver arriba" bar. Floating WhatsApp (56 px chocolate circle, line icon, the only shadow; cacao on hover) and a square back-to-top
   above it (taupe border, appears after 300 px without animation).
 
 **Spacing**: container 1180 px with 5 % side padding (`.container`); sections 144 px vertical padding (96 px on mobile, `.section`).
@@ -145,18 +148,21 @@ Do not copy it into this project. Original and compressed videos live in `origin
 
 - Astro scopes component styles. A class passed to a child component is styled from the parent with `:global(.x)`,
   and when the child already sets the same property, raise specificity (`.parent :global(.x)`).
-- Home hero (`Hero.astro`): full-screen background clip `public/video/hero.mp4` (`HERO_VIDEO` in `src/config.ts`, how it was cut is
-  noted there) under a flat 50 % chocolate veil, light logo + tagline in the center, no buttons. `<video autoplay muted loop
+- Home hero (`Hero.astro`): background clip under the header bar (100svh − header), `public/video/hero.mp4` (`HERO_VIDEO` in `src/config.ts`, how it was cut is
+  noted there) under a flat 50 % chocolate veil, the tagline in Newsreader capitals above the light logo, no buttons. Entrance: the
+  text fades in over an almost black veil that lightens to 50 % once the clip plays (the clip is never hidden, so its poster counts
+  for LCP). `<video autoplay muted loop
   playsinline preload="metadata" poster>` whose `<source>` only has `data-src`: the script gives it the URL after `load` +
   `requestIdleCallback`, so the clip never competes with the first paint (with reduced motion it is never attached until the
-  visitor presses play; without JS the poster stays). The poster is preloaded (`HomePage.astro`); Chrome does not count a
-  full-screen image as LCP, so the LCP is the tagline (Inter 400, preloaded: keep it that weight). "Pausar video" sits bottom right, left of the WhatsApp circle,
+  visitor presses play; without JS the poster stays). The poster is preloaded (`HomePage.astro`); the LCP is the clip (≈3 s simulated mobile). "Pausar video" sits bottom right, left of the WhatsApp circle,
   and fires `hero:motion`, which also stops the changing word. The ffmpeg bundled with Remotion is minimal (no fps, tile or
   setpts filters): cut segments with `-ss/-t` and join them with the concat demuxer (`-f concat -c copy`).
-- `HeadlineBand.astro`: chocolate band under the hero with the page H1. ES "Creando momentos <word>", EN "Moments made <word>"
-  (the word must be last so nothing shifts); words stacked in one grid cell, 3 s each, 400 ms opacity fade, only while the band is
-  on screen (IntersectionObserver); hidden words are also `visibility: hidden` so contrast checkers skip them. The full H1 is a
-  visually hidden text, the visible parts are aria-hidden.
+- `home/Intro.astro`: the changing word (hero.titleWords) cross-fades every 2.6 s, only while on screen (IntersectionObserver) and
+  while the hero clip plays (`hero:motion`); hidden words are also `visibility: hidden` so contrast checkers skip them. The full
+  sentence is a visually hidden text, the visible parts are aria-hidden.
+- `home/Offer.astro`: the fixed photo is `position: sticky` (background-attachment: fixed does not work on phones); the cards sit
+  in a container pulled up by one screen height. Full-page screenshots cannot show the effect: check it in the viewport.
+- Parallax (`data-parallax="<speed>"`, HomePage script): transform only, one rAF per scroll, skipped off screen and with reduced motion.
 - `scripts/assets/og-photo.jpg` (the candles photo) is used only by `npm run icons` for og-image.jpg.
 - "Cotizar este servicio" / "Cotizar este evento" store `{kind, label, eventType?}` in `sessionStorage['gic-quote-service']` and fire
   `quote:service`; the quote form reads it (`noteIntent` in `QuoteForm.astro`).
@@ -214,3 +220,10 @@ D. Review of the other pages, leftover grep, screenshots in `docs/rediseno/ronda
    Link names start with the visible text (WCAG 2.5.3): "Cotizar este servicio: …", "Cotizar este evento: …".
    Lighthouse locally: `npx -y lighthouse@12 <url>` with `CHROME_PATH` set to Playwright's Chromium; the home TBT is noisy on
    this machine (run it two or three times).
+
+### Home redesign after the reference video (branch `rediseno-marca`)
+
+The owner sent `copiaesto.mp4` (a phone recording of another planner's site, kept out of git) and asked to recreate its layout,
+motion and design with GIC's palette, photos, video and texts; fonts and layout free. Their texts, logo and press claims are not copied.
+Palette mapping: their teal → chocolate, slate → cacao, white → marfil. Screenshots: `docs/rediseno/ronda3/`.
+Lighthouse (simulated mobile): home 83–91 performance, 100 accessibility / best practices / SEO; team 97, request 99.

@@ -318,8 +318,8 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => goTo(current - 1)));
 		goTo(0, false);
 
-		// ---- "Cotizar este servicio" (Services.astro) notes the service in the message. "Cotizar este evento"
-		// (WhatWeDo.astro) preselects the event type, or notes the group when it covers several types (social events).
+		// ---- "Cotizar este servicio" (home/Services.astro) notes the service in the message. "Cotizar este evento"
+		// (home/Offer.astro) preselects the event type, or notes the group when it covers several types (social events).
 		type QuoteIntent = {kind?: 'service' | 'event'; label?: string; eventType?: string};
 		const noteIntent = (intent: QuoteIntent | null) => {
 			if (!intent?.label) return;
