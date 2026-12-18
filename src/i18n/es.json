@@ -62,21 +62,18 @@
     "items": [
       {
         "id": "bodas",
-        "script": "A tu medida",
         "title": "Bodas",
         "text": "Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día.",
         "alt": "Novios junto al pastel en una recepción nocturna decorada con flores"
       },
       {
         "id": "sociales",
-        "script": "Con cariño",
         "title": "Eventos sociales",
         "text": "Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda.",
         "alt": "Rincón lounge con sillones verdes y arreglos de flores"
       },
       {
         "id": "corporativos",
-        "script": "Impecables",
         "title": "Corporativos",
         "text": "Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin.",
         "alt": "Montaje de evento corporativo con mesas altas y un árbol decorativo"
@@ -426,48 +423,5 @@
     "text": "Puede que el enlace esté mal escrito o que la página haya cambiado de dirección.",
     "home": "Ir al inicio",
     "quote": "Cotizar evento"
-  },
-  "home": {
-    "intro": {
-      "lead": "Bodas y eventos hay todos los días. Nosotros creamos momentos",
-      "tail": "— celebraciones que tus invitados recordarán por años."
-    },
-    "about": {
-      "kicker": "No eres un cliente más, y nosotros no somos un equipo más.",
-      "title": "Somos GIC Events & Weddings",
-      "photoAlt": "Mesa de banquete con candelabros, velas y flores blancas",
-      "detailAlt": "Arco floral blanco preparado para una ceremonia"
-    },
-    "team": {
-      "label": "Nuestro equipo",
-      "photoAlt": "El equipo de GIC Events con sus uniformes"
-    },
-    "proof": {
-      "byline": "— {name}"
-    },
-    "services": {
-      "label": "Nuestros servicios"
-    },
-    "stories": {
-      "galleryLink": "Explora la galería",
-      "galleryAlt": "Novios junto al pastel en una recepción nocturna decorada con flores",
-      "quoteAlt": "Novia caminando hacia un arco de flores en una ceremonia al aire libre"
-    },
-    "manifesto": {
-      "kicker": "Cuando planificamos tu evento, se ve más o menos así —"
-    },
-    "instagram": {
-      "title": "En Instagram",
-      "text": "Síguenos para ver más bodas, eventos y lo que pasa detrás de escena.",
-      "photoAlt": [
-        "Salón con techo de flores y candelabros",
-        "Anillos e invitaciones sobre una mesa de madera",
-        "Novios sentados en una escalinata de piedra"
-      ]
-    },
-    "footer": {
-      "connect": "¿Conversamos?",
-      "backToTop": "Volver arriba"
-    }
   }
 }

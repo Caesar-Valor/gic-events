@@ -1,26 +1,21 @@
 ---
 /**
- * Home page, shared by / (es) and /en/ (en). Layout, rhythm and motion follow the reference video the owner chose
- * (docs/rediseno/referencia-video/), with GIC's palette, photos, video and texts:
- * hero (video) → intro band (H1 + changing word) → about (collage) → team → figures + work video (cacao) →
- * what we do (cards over a fixed photo) → services (arena) → testimonials → gallery → manifesto → Instagram → quote.
- * Motion: the hero entrance, the changing word, the fixed photo of the cards and a slow parallax on a few photos
- * (data-parallax). Everything stops with prefers-reduced-motion.
+ * Home page, shared by / (es) and /en/ (en). Section order of the approved proposal:
+ * hero (video) → headline band (H1) → about (values + counters) → what we do → services → gallery → work video
+ * (hidden without VIDEO_URL) → testimonials → team → quote.
  */
+import About from '../components/About.astro';
 import BusinessSchema from '../components/BusinessSchema.astro';
 import Gallery from '../components/Gallery.astro';
+import HeadlineBand from '../components/HeadlineBand.astro';
 import Hero from '../components/Hero.astro';
-import About from '../components/home/About.astro';
-import Instagram from '../components/home/Instagram.astro';
-import Intro from '../components/home/Intro.astro';
-import Manifesto from '../components/home/Manifesto.astro';
-import Offer from '../components/home/Offer.astro';
-import Proof from '../components/home/Proof.astro';
-import Services from '../components/home/Services.astro';
-import Stories from '../components/home/Stories.astro';
-import Team from '../components/home/Team.astro';
-import QuoteSection from '../components/QuoteSection.astro';
 import {HERO_VIDEO} from '../config';
+import QuoteSection from '../components/QuoteSection.astro';
+import Services from '../components/Services.astro';
+import TeamBand from '../components/TeamBand.astro';
+import Testimonials from '../components/Testimonials.astro';
+import WhatWeDo from '../components/WhatWeDo.astro';
+import WorkVideo from '../components/WorkVideo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {withBase, type Locale} from '../i18n/utils';
 
@@ -30,47 +25,17 @@ interface Props {
 const {locale} = Astro.props;
 ---
 
-<BaseLayout>
+<BaseLayout headerOverHero>
 	<BusinessSchema locale={locale} slot="head" />
 	<link rel="preload" as="image" href={withBase(HERO_VIDEO.poster)} fetchpriority="high" slot="head" />
 	<Hero locale={locale} />
-	<Intro locale={locale} />
+	<HeadlineBand locale={locale} />
 	<About locale={locale} />
-	<Team locale={locale} />
-	<Proof locale={locale} />
-	<Offer locale={locale} />
+	<WhatWeDo locale={locale} />
 	<Services locale={locale} />
-	<Stories locale={locale} />
 	<Gallery locale={locale} />
-	<Manifesto locale={locale} />
-	<Instagram locale={locale} />
+	<WorkVideo locale={locale} />
+	<Testimonials locale={locale} />
+	<TeamBand locale={locale} />
 	<QuoteSection locale={locale} />
 </BaseLayout>
-
-<script>
-	// Slow parallax: [data-parallax="<speed>"] moves by speed × its distance from the middle of the screen (transform only,
-	// one rAF per scroll). Negative = slower than the page, positive = faster. Off with reduced motion.
-	const items = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
-	if (items.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		let ticking = false;
-		const update = () => {
-			const mid = window.innerHeight / 2;
-			for (const el of items) {
-				const r = el.getBoundingClientRect();
-				if (r.bottom < -200 || r.top > window.innerHeight + 200) continue;
-				const offset = (r.top + r.height / 2 - mid) * Number(el.dataset.parallax);
-				el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-			}
-			ticking = false;
-		};
-		const onScroll = () => {
-			if (!ticking) {
-				ticking = true;
-				requestAnimationFrame(update);
-			}
-		};
-		window.addEventListener('scroll', onScroll, {passive: true});
-		window.addEventListener('resize', onScroll);
-		update();
-	}
-</script>

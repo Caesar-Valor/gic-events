@@ -2,8 +2,7 @@
 /**
  * #cotizar — the quote block, shared by the home (h2) and /nueva-solicitud · /en/request (h1).
  * Left: title, short phrase and the contact list (WhatsApp, e-mail, hours) separated by taupe lines.
- * Right: the 3-step form on a marfil panel (QuoteForm.astro), on the arena band. The monogram pattern (white 18 %)
- * fills the area around the panel only (to the section edges, never behind the title or the texts on the left).
+ * Right: the 3-step form on a marfil panel (QuoteForm.astro), on the arena band.
  */
 import {BUSINESS} from '../config';
 import {SECTIONS, useTranslations, type Locale} from '../i18n/utils';
@@ -41,7 +40,7 @@ const Title = as === 'page' ? 'h1' : 'h2';
 				</div>
 			</dl>
 		</div>
-		<div class="quote__panel pattern-monogram">
+		<div class="quote__panel">
 			<QuoteForm locale={locale} stepHeading={as === 'page' ? 'h2' : 'h3'} />
 		</div>
 	</div>
@@ -97,15 +96,9 @@ const Title = as === 'page' ? 'h1' : 'h2';
 		text-decoration-color: currentColor;
 		text-decoration-thickness: 2px;
 	}
-	.quote {
-		overflow: clip; /* the pattern around the panel bleeds to the section edges */
-	}
 	.quote__panel {
 		flex: 1.4 1 460px;
 		min-width: 0;
-		position: relative;
-		/* up to the section top and bottom, into the 64 px gap on the left, out to the right edge */
-		--pattern-inset: calc(-1 * var(--section-y)) -100vw calc(-1 * var(--section-y)) -40px;
 	}
 	@media (max-width: 575px) {
 		.quote__grid {
@@ -113,8 +106,6 @@ const Title = as === 'page' ? 'h1' : 'h2';
 		}
 		.quote__panel {
 			flex-basis: 100%;
-			/* stacked under the texts: from half the gap above the panel, edge to edge */
-			--pattern-inset: -24px -100vw calc(-1 * var(--section-y)) -100vw;
 		}
 	}
 </style>

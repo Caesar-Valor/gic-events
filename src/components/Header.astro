@@ -1,18 +1,21 @@
 ---
 /**
- * Site header (home redesign after the reference video): a thin chocolate bar fixed at the top of every page.
- * Light logo on the left; on the right the section links in small spaced capitals, the language switcher and "Cotizar evento".
- * Below 860 px: logo + "Menú" with three lines, which opens MobileMenu (full-screen chocolate panel).
- * BaseLayout always adds a spacer under it, so the hero starts below the bar (as in the reference).
+ * Site header, fixed at the top.
+ * - Over the home hero (`overHero`): transparent, marfil text, navigation only (the hero shows the big logo). After 80 px of scroll it turns
+ *   solid (marfil background, dark logo, chocolate text, 1 px caqui bottom line), colors only, no movement.
+ * - Other pages: solid from the start (BaseLayout adds a spacer under it).
+ * - Below 860 px: logo + "Menú" button that opens MobileMenu (full-screen chocolate panel).
  */
 import {routePath, sectionHref, useTranslations, type Locale} from '../i18n/utils';
+import Button from './Button.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 
 interface Props {
 	locale: Locale;
+	overHero?: boolean;
 }
-const {locale} = Astro.props;
+const {locale, overHero = false} = Astro.props;
 const t = useTranslations(locale);
 const links = [
 	{href: sectionHref('about', locale), label: t.nav.about},
@@ -26,7 +29,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 ---
 
-<header class="header" data-header>
+<header class:list={['header', !overHero && 'is-solid']} data-header data-over-hero={overHero ? '' : undefined}>
 	<a href={routePath('home', locale)} class="header__logo"><Logo label={t.a11y.home} /></a>
 	<nav class="header__nav" aria-label={t.a11y.mainNav}>
 		<ul>
@@ -35,53 +38,99 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 	</nav>
 	<div class="header__actions">
 		<LanguageSwitcher locale={locale} class="header__lang" />
-		<a href={sectionHref('quote', locale)} class="header__cta">{t.nav.cta}</a>
+		<Button href={sectionHref('quote', locale)} size="sm" class="header__cta">{t.nav.cta}</Button>
 		<button type="button" class="header__menu" data-menu-open aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
-			<span>{t.nav.menu}</span>
-			<span class="header__burger" aria-hidden="true"><i></i><i></i><i></i></span>
+			{t.nav.menu}
 		</button>
 	</div>
 </header>
+
+<script>
+	// Transparent → solid after 80 px of native scroll.
+	const SOLID_AFTER = 80;
+	const header = document.querySelector<HTMLElement>('[data-header][data-over-hero]');
+	if (header) {
+		let ticking = false;
+		const update = () => {
+			header.classList.toggle('is-solid', window.scrollY > SOLID_AFTER);
+			ticking = false;
+		};
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (!ticking) {
+					ticking = true;
+					requestAnimationFrame(update);
+				}
+			},
+			{passive: true},
+		);
+		update();
+	}
+</script>
 
 <style>
 	.header {
 		position: fixed;
 		inset: 0 0 auto;
 		z-index: var(--z-header);
-		display: flex;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
-		justify-content: space-between;
 		gap: 24px;
-		height: var(--header-h);
+		min-height: var(--header-h);
 		padding: 0 var(--pad-x);
-		background: var(--chocolate);
+		background: transparent;
+		border-bottom: 1px solid transparent;
 		color: var(--marfil);
+		transition:
+			background-color var(--dur-ui) ease,
+			border-color var(--dur-ui) ease,
+			color var(--dur-ui) ease;
 	}
+	.header.is-solid {
+		min-height: var(--header-h-solid);
+		background: var(--marfil);
+		border-bottom-color: var(--caqui);
+		color: var(--chocolate);
+	}
+
 	.header__logo {
+		justify-self: start;
 		display: flex;
 		align-items: center;
 		min-height: 44px;
 		line-height: 0;
 	}
 	.header__logo :global(.logo) {
-		height: 30px;
+		height: 38px;
 		width: auto;
 		color: var(--logo-light);
+		transition: color var(--dur-ui) ease;
 	}
 	.header .header__logo :global(svg) {
 		width: auto;
 		height: 100%;
 	}
-	.header__nav {
-		margin-left: auto;
+	.header.is-solid .header__logo :global(.logo) {
+		color: var(--logo-dark);
 	}
+	/* Over the hero the logo is hidden (the hero shows it large); it fades in when the header turns solid. */
+	.header__logo {
+		transition:
+			opacity var(--dur-ui) ease,
+			visibility var(--dur-ui);
+	}
+	.header[data-over-hero]:not(.is-solid) .header__logo {
+		opacity: 0;
+		visibility: hidden;
+	}
+
 	.header__nav ul {
 		display: flex;
-		gap: 34px;
+		gap: 36px;
 	}
-	.header__nav a,
-	.header__cta,
-	.header__menu {
+	.header__nav a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
@@ -89,7 +138,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		letter-spacing: var(--ls-label);
 		text-transform: uppercase;
 	}
-	/* Hover / current page: a hairline under the link (colors only). */
+	/* Hover / current page: a hairline under the link (fades in, no movement). */
 	.header__nav a {
 		position: relative;
 	}
@@ -97,8 +146,8 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		content: '';
 		position: absolute;
 		left: 0;
-		right: 0.24em;
-		bottom: 10px;
+		right: 0;
+		bottom: 8px;
 		height: 1px;
 		background: currentColor;
 		opacity: 0;
@@ -109,54 +158,50 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 	.header__nav a[aria-current='page']::after {
 		opacity: 1;
 	}
+
 	.header__actions {
+		justify-self: end;
 		display: flex;
 		align-items: center;
-		gap: 24px;
-	}
-	.header__cta {
-		padding: 0 18px;
-		border: 1px solid var(--marfil-70);
-		transition:
-			background-color var(--dur-ui) ease,
-			color var(--dur-ui) ease;
-	}
-	.header__cta:hover,
-	.header__cta:focus-visible {
-		background: var(--marfil);
-		color: var(--chocolate);
+		gap: 18px;
 	}
 	.header__menu {
 		display: none;
-		gap: 14px;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 16px;
+		border: 1px solid var(--marfil-70);
+		font-size: 13px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		transition: border-color var(--dur-ui) ease;
 	}
-	.header__burger {
-		display: grid;
-		gap: 5px;
-		width: 22px;
-	}
-	.header__burger i {
-		display: block;
-		height: 1px;
-		background: currentColor;
+	.header.is-solid .header__menu {
+		border-color: var(--caqui);
 	}
 
 	@media (max-width: 1099px) {
 		.header__nav ul {
 			gap: 22px;
 		}
+		.header__nav a {
+			letter-spacing: 0.14em;
+		}
 	}
 	@media (max-width: 859px) {
+		.header {
+			grid-template-columns: 1fr auto;
+		}
 		.header__nav,
 		.header__actions :global(.header__lang),
-		.header__cta {
+		.header__actions :global(.header__cta) {
 			display: none;
 		}
 		.header__menu {
 			display: inline-flex;
 		}
 		.header__logo :global(.logo) {
-			height: 26px;
+			height: 32px;
 		}
 	}
 </style>

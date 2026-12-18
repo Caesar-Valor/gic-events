@@ -116,17 +116,8 @@ Hecho en la fase A: sin intro ni cinta, sin animaciones (solo cambios de color d
 ### Lo que hay que pedir o confirmar con el cliente (resumen de la ronda 2)
 
 - [ ] **Monograma** (las letras entrelazadas) en SVG o PNG: para el favicon y la imagen para compartir.
-- [ ] **Pedir el monograma oficial en SVG para el favicon.** (El patrón de fondo usa la cápsula GC vectorizada desde `Patron-Impresion-19.png`; un SVG oficial la reemplazaría con trazo exacto.)
 - [ ] **Aprobar las palabras del titular** (ES memorables · elegantes · inolvidables · únicos; EN «Moments made …») y **los textos de «Lo que hacemos»**.
 - [ ] **Días del horario de atención:** el cotizador muestra «8:00 a.m. – 5:00 p.m.» sin días (¿lunes a viernes? ¿sábados?).
 - [ ] **Permiso de las parejas de los testimonios** (Daviana & Manuel, Glory & Andrés) para usar su foto de boda junto a su testimonio.
 - [ ] **Más fotos en alta resolución**, sobre todo de eventos corporativos y sociales (la foto corporativa de «Lo que hacemos» mide 500 px), y los originales del equipo.
 - [ ] **Enlace de YouTube no listado** del video del trabajo y permiso para usar la película de la boda de Gabriela & Abraham en la portada.
-
-## Rediseño del inicio según el video de referencia
-
-- [ ] **Aprobar los textos nuevos** (diccionarios `home.*`): la frase de la banda oscura («Bodas y eventos hay todos los días. Nosotros creamos momentos … — celebraciones que tus invitados recordarán por años.»), «No eres un cliente más…», «Somos GIC Events & Weddings», «Cuando planificamos tu evento, se ve más o menos así —», el texto de Instagram y «¿Conversamos?».
-- [ ] **Aprobar las palabras manuscritas de las tarjetas** (`whatWeDo.items[].script`): «A tu medida», «Con cariño», «Impecables».
-- [ ] **Fotos de Instagram:** hoy son tres fotos de la galería; si prefieren, enviar publicaciones recientes.
-- [ ] **Prensa, premios o destinos:** la referencia tiene logos de prensa, un reconocimiento y una lista de destinos. No se pusieron porque GIC no los ha enviado; si existen, se agregan.
-- [ ] **Permiso de las parejas** para usar su foto y su testimonio (ahora en óvalo y sobre foto) — mismo pendiente de la ronda 2.

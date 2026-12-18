@@ -197,20 +197,18 @@ const filters = ['todas', ...GALLERY_CATEGORIES] as const;
 </script>
 
 <style>
-	/* Centered title over the filters, like every title of the home redesign. */
 	.gallery__head {
 		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 28px;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
 		margin-bottom: 48px;
-		text-align: center;
 	}
 	/* The filters wrap onto a second line when they do not fit: never cut off. */
 	.gallery__filters {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
 		gap: 8px;
 	}
 	.gallery__filter {

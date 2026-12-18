@@ -1,11 +1,8 @@
 ---
 /**
- * Home hero (redesign after the reference video): the background clip (HERO_VIDEO in config.ts, no audio) fills the
- * screen under the thin header, with a flat dark veil; in the center the tagline in thin capitals above the light logo.
- * Entrance: the text fades in over an almost black veil, then the veil lightens to its normal 50 % once the clip plays
- * (900 ms / 1.4 s). The clip itself is never hidden, so its poster counts as painted from the start (LCP). Without JS,
- * with reduced motion or when autoplay is refused, the veil starts at 50 %.
- * The H1 lives in the chocolate band right below (home/Intro.astro).
+ * Home hero (round 2): a full-screen background clip (HERO_VIDEO in config.ts, no audio) under a flat dark veil,
+ * with the official light logo and the tagline in the center. No buttons here: the H1 and the calls to action live in
+ * the chocolate band right below (HeadlineBand.astro). The header sits over it without its logo.
  * - The poster (first frame of the clip) is preloaded from <head> (HomePage.astro). The clip's <source> gets its URL only
  *   after the page has loaded and the browser is idle, so its 0.9 MB and its decoding never compete with the poster,
  *   the fonts and the text (Lighthouse).
@@ -42,8 +39,8 @@ const t = useTranslations(locale);
 	</video>
 	<div class="hero__veil" aria-hidden="true"></div>
 	<div class="hero__brand">
-		<p class="hero__tagline">{t.hero.tagline}</p>
 		<Logo class="hero__logo" label={t.meta.siteName} />
+		<p class="hero__tagline">{t.hero.tagline}</p>
 	</div>
 	<button type="button" class="hero__toggle" data-hero-toggle data-label-pause={t.hero.pauseVideo} data-label-play={t.hero.playVideo}>
 		<span class="hero__toggle-icon hero__toggle-icon--pause"><Icon name="pause" size={16} /></span>
@@ -65,22 +62,16 @@ const t = useTranslations(locale);
 			source.src = source.dataset.src ?? '';
 			video.load();
 		};
-		/** Shows the clip (it fades in over the dark background) or, failing that, its poster. */
-		const reveal = () => root.classList.add('is-video');
-		video.addEventListener('playing', reveal, {once: true});
 		const start = () => {
 			attach();
 			video.play().catch(() => {
 				// Browsers that refuse autoplay (e.g. power saving): show "Reproducir video" instead of a dead pause button.
 				playing = false;
 				render();
-				reveal();
 			});
 		};
 		// Reduced motion starts paused; after that the visitor's choice wins.
 		let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		root.classList.add('is-ready'); // the text fades in
-		if (!playing) reveal();
 		const render = () => {
 			toggle.classList.toggle('is-paused', !playing);
 			label.textContent = (playing ? toggle.dataset.labelPause : toggle.dataset.labelPlay) ?? '';
@@ -108,9 +99,9 @@ const t = useTranslations(locale);
 		position: relative;
 		display: grid;
 		place-items: center;
-		height: calc(100vh - var(--header-h));
-		height: calc(100svh - var(--header-h));
-		min-height: 520px;
+		height: 100vh;
+		height: 100svh;
+		min-height: 560px;
 		overflow: hidden;
 		background: #2e1c12; /* chocolate in shadow: shown only before the poster loads */
 		color: var(--marfil);
@@ -123,21 +114,6 @@ const t = useTranslations(locale);
 		height: 100%;
 		object-fit: cover;
 	}
-	/* Entrance (only with JS; html.js is set in <head>): text first, then the veil lightens over the clip. */
-	:global(html.js) .hero__brand {
-		opacity: 0;
-		transition: opacity var(--dur-fade) ease;
-	}
-	:global(html.js) .hero.is-ready .hero__brand {
-		opacity: 1;
-	}
-	:global(html.js) .hero__veil {
-		background: rgb(30 18 12 / 0.94);
-		transition: background-color 1400ms ease;
-	}
-	:global(html.js) .hero.is-video .hero__veil {
-		background: rgb(46 28 18 / 0.5);
-	}
 	/* Functional veil (flat, not decorative): keeps the light logo and the tagline readable over every frame. */
 	.hero__veil {
 		position: absolute;
@@ -149,22 +125,19 @@ const t = useTranslations(locale);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 36px;
+		gap: 28px;
 		padding: 0 var(--pad-x);
 		text-align: center;
 	}
 	.hero__brand :global(.hero__logo) {
-		width: min(420px, 68vw);
+		width: min(520px, 72vw);
 		color: var(--logo-light);
 	}
-	/* Newsreader 200 (preloaded): thin capitals above the logo, as in the reference. */
+	/* Inter 400 (preloaded), not 500: this line is the first text painted on the home page. */
 	.hero__tagline {
-		max-width: 26em;
-		font-family: var(--font-display);
-		font-size: clamp(1.125rem, 1.6vw, 1.5rem);
-		font-weight: 200;
-		line-height: 1.25;
-		letter-spacing: 0.04em;
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: var(--ls-label);
 		text-transform: uppercase;
 	}
 	/* Bottom right, just left of the floating WhatsApp circle (24 px + 56 px from the edge). */
@@ -202,7 +175,8 @@ const t = useTranslations(locale);
 			gap: 20px;
 		}
 		.hero__tagline {
-			max-width: 16em;
+			max-width: 22em;
+			line-height: 1.8;
 		}
 		/* Phones: the WhatsApp circle is 16 px from the edges. */
 		.hero__toggle {

@@ -1,0 +1,124 @@
+---
+/**
+ * Chocolate band right below the home hero (round 2): the page H1 "Creando momentos <word>", the subtitle and the two
+ * calls to action. Only the last word changes, every 3 s and only while the band is on screen, with a 400 ms fade out
+ * and in (no movement). The words are stacked in one grid cell, so the widest one sets the size and nothing around them moves.
+ * Accessibility: the H1 is read in full from a visually hidden text; the visible parts are aria-hidden. With reduced
+ * motion, or after "Pausar video" in the hero (event `hero:motion`), the word stays put.
+ * TODO(cliente): approve the words (dictionaries: hero.titleLead, hero.titleWords).
+ */
+import {sectionHref, useTranslations, type Locale} from '../i18n/utils';
+import Button from './Button.astro';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const {titleLead, titleWords} = t.hero;
+---
+
+<section class="headline band-chocolate" aria-labelledby="headline-title">
+	<div class="container headline__inner">
+		<h1 class="t-hero headline__title" id="headline-title">
+			<span class="visually-hidden">{`${titleLead} ${titleWords[0]}`}</span>
+			<span class="headline__lead" aria-hidden="true">{titleLead}</span>
+			<span class="headline__words" aria-hidden="true" data-headline-words>
+				{titleWords.map((w, i) => <span class:list={['headline__word', i === 0 && 'is-active']}>{w}</span>)}
+			</span>
+		</h1>
+		<div class="headline__body">
+			<p class="headline__subtitle">{t.hero.subtitle}</p>
+			<div class="headline__actions">
+				<Button href={sectionHref('quote', locale)} variant="light">{t.hero.quote}</Button>
+				<Button href={sectionHref('gallery', locale)} variant="outline-light">{t.hero.work}</Button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const INTERVAL = 3000; // ms each word stays
+	const FADE = 400; // ms, matches the CSS transition
+	const box = document.querySelector<HTMLElement>('[data-headline-words]');
+	const words = box ? [...box.querySelectorAll<HTMLElement>('.headline__word')] : [];
+	if (words.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		let current = 0;
+		let timer = 0;
+		const next = () => {
+			words[current].classList.remove('is-active');
+			current = (current + 1) % words.length;
+			window.setTimeout(() => words[current].classList.add('is-active'), FADE);
+		};
+		// The word only changes while the band is on screen and the visitor has not paused the hero.
+		let allowed = true;
+		let inView = false;
+		const update = () => {
+			if (allowed && inView) {
+				if (!timer) timer = window.setInterval(next, INTERVAL);
+			} else {
+				window.clearInterval(timer);
+				timer = 0;
+			}
+		};
+		window.addEventListener('hero:motion', (e) => {
+			allowed = (e as CustomEvent<{playing: boolean}>).detail.playing;
+			update();
+		});
+		new IntersectionObserver(([entry]) => {
+			inView = entry.isIntersecting;
+			update();
+		}).observe(box!);
+	}
+</script>
+
+<style>
+	.headline {
+		padding-block: 112px;
+	}
+	.headline__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		align-items: end;
+		gap: 48px clamp(48px, 7vw, 112px);
+	}
+	.headline__lead,
+	.headline__words {
+		display: block;
+	}
+	.headline__words {
+		display: grid;
+	}
+	/* Hidden words are also visibility: hidden (after their fade), so contrast checkers skip them. */
+	.headline__word {
+		grid-area: 1 / 1;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 400ms ease,
+			visibility 400ms;
+	}
+	.headline__word.is-active {
+		opacity: 1;
+		visibility: visible;
+	}
+	.headline__subtitle {
+		max-width: 30em;
+		font-size: 17px;
+		line-height: 1.6;
+	}
+	.headline__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 32px;
+	}
+	@media (max-width: 859px) {
+		.headline {
+			padding-block: 80px;
+		}
+		.headline__inner {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

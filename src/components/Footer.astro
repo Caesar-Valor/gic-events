@@ -1,14 +1,11 @@
 ---
 /**
- * Footer (home redesign after the reference video, section 15), marfil with the monogram pattern (taupe 7 %):
- * the dark logo, the tagline and contact in spaced capitals, a numbered menu between two lines, "¿Conversamos?" in script
- * with the Instagram / WhatsApp / e-mail icons, the copyright with Login → /admin, and a full-width chocolate
- * "Volver arriba" bar.
+ * Footer on an arena band: dark logo + short phrase, Contact / Navigation / Follow us columns,
+ * a taupe line and the copyright (current year). Login → /admin sits next to it, small and discreet.
  */
 import {BUSINESS} from '../config';
 import {fill, routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
 import {whatsappUrl, type WhatsappContext} from '../lib/whatsapp';
-import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 
 interface Props {
@@ -20,7 +17,6 @@ const t = useTranslations(locale);
 const year = new Date().getFullYear();
 const navLinks = [
 	{href: sectionHref('about', locale), label: t.nav.about},
-	{href: sectionHref('whatWeDo', locale), label: t.whatWeDo.title},
 	{href: sectionHref('services', locale), label: t.nav.services},
 	{href: sectionHref('gallery', locale), label: t.nav.gallery},
 	{href: routePath('team', locale), label: t.nav.team},
@@ -28,194 +24,119 @@ const navLinks = [
 ];
 ---
 
-<footer class="footer pattern-monogram">
-	<div class="container footer__inner">
-		<a href={routePath('home', locale)} class="footer__logo"><Logo label={t.a11y.home} /></a>
-		<p class="t-kicker footer__tagline">{t.footer.tagline}</p>
-		<p class="t-kicker footer__contact">
-			<a href={whatsappUrl(t.floating.messages[whatsapp])} target="_blank" rel="noopener">{BUSINESS.whatsappDisplay}</a>
-			<span aria-hidden="true">·</span>
-			<a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
-		</p>
-		<nav class="footer__nav" aria-labelledby="footer-nav-title">
-			<h2 class="visually-hidden" id="footer-nav-title">{t.footer.navTitle}</h2>
-			<ol>
-				{
-					navLinks.map((l, i) => (
-						<li>
-							<a href={l.href}>
-								<span aria-hidden="true">{String(i + 1).padStart(2, '0')}.</span> {l.label}
-							</a>
-						</li>
-					))
-				}
-			</ol>
-		</nav>
-		<p class="t-script footer__connect">{t.home.footer.connect}</p>
-		<ul class="footer__icons">
-			<li>
-				<a href={BUSINESS.instagramUrl} target="_blank" rel="noopener" aria-label={t.a11y.instagram}><Icon name="instagram" size={22} /></a>
-			</li>
-			<li>
-				<a href={whatsappUrl(t.floating.messages[whatsapp])} target="_blank" rel="noopener" aria-label={t.floating.whatsapp}><Icon name="whatsapp" size={22} /></a>
-			</li>
-			<li>
-				<a href={`mailto:${BUSINESS.email}`} aria-label={t.a11y.email}><Icon name="mail" size={22} /></a>
-			</li>
-		</ul>
+<footer class="footer">
+	<div class="container">
+		<div class="footer__grid">
+			<div class="footer__brand">
+				<a href={routePath('home', locale)} class="footer__logo"><Logo label={t.a11y.home} /></a>
+				<p>{t.footer.tagline}</p>
+			</div>
+			<div class="footer__col">
+				<h2 class="t-label footer__title">{t.footer.contactTitle}</h2>
+				<ul>
+					<li><a href={whatsappUrl(t.floating.messages[whatsapp])} target="_blank" rel="noopener">{BUSINESS.whatsappDisplay}</a></li>
+					<li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
+					<li>{t.footer.address}</li>
+				</ul>
+			</div>
+			<nav class="footer__col" aria-labelledby="footer-nav-title">
+				<h2 class="t-label footer__title" id="footer-nav-title">{t.footer.navTitle}</h2>
+				<ul>
+					{navLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+				</ul>
+			</nav>
+			<div class="footer__col">
+				<h2 class="t-label footer__title">{t.footer.followTitle}</h2>
+				<ul>
+					<li><a href={BUSINESS.instagramUrl} target="_blank" rel="noopener">{t.footer.instagram}</a></li>
+				</ul>
+			</div>
+		</div>
 		<div class="footer__bottom">
 			<p>{fill(t.footer.copyright, {year})}</p>
 			<a class="footer__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>
 		</div>
 	</div>
-	<button type="button" class="footer__top" data-back-to-top>{t.home.footer.backToTop}</button>
 </footer>
 
-<script>
-	document.querySelector('[data-back-to-top]')?.addEventListener('click', () => {
-		window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-		document.querySelector<HTMLElement>('main, [tabindex="-1"]')?.focus({preventScroll: true});
-	});
-</script>
-
 <style>
+	/* The top line keeps it apart from the arena quote band that ends the home and the request page. */
 	.footer {
-		position: relative;
-		--pattern-color: var(--taupe);
-		--pattern-opacity: 0.07;
-		border-top: 1px solid var(--caqui);
-		text-align: center;
+		--rule: var(--taupe);
+		background: var(--arena);
+		border-top: 1px solid var(--taupe);
+		padding: 5rem 0 2.5rem;
+		font-size: 14px;
 	}
-	.footer__inner {
+	.footer__grid {
 		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 22px;
-		padding-top: 96px;
-		padding-bottom: 40px;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 48px;
+	}
+	.footer__brand {
+		flex: 1 1 260px;
+	}
+	.footer__brand p {
+		max-width: 280px;
+		margin-top: 20px;
+		line-height: 1.6;
 	}
 	.footer__logo {
 		display: inline-block;
 		line-height: 0;
 	}
 	.footer__logo :global(.logo) {
-		height: 64px;
+		height: 48px;
 		color: var(--logo-dark);
 	}
 	.footer .footer__logo :global(svg) {
 		width: auto;
 		height: 100%;
 	}
-	.footer__tagline {
-		max-width: 30em;
-		margin-top: 12px;
-		font-weight: 500;
+	.footer__col {
+		flex: 0 1 200px;
+		line-height: 1.6;
 	}
-	.footer__contact {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: center;
-		gap: 0 14px;
+	.footer__title {
+		margin-bottom: 12px;
 	}
-	.footer__contact a {
+	.footer__col a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-	}
-	.footer__contact a:hover,
-	.footer__contact a:focus-visible {
 		text-decoration: underline;
 		text-underline-offset: 4px;
+		text-decoration-color: var(--rule);
 	}
-	.footer__nav {
-		width: min(420px, 100%);
-		margin-top: 16px;
-		padding: 24px 0;
-		border-top: 1px solid var(--rule);
-		border-bottom: 1px solid var(--rule);
-	}
-	.footer__nav ol {
-		display: grid;
-		gap: 2px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		text-align: left;
-	}
-	.footer__nav a {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		min-height: 40px;
-		font-size: var(--fs-label);
-		letter-spacing: var(--ls-label);
-		text-transform: uppercase;
-	}
-	.footer__nav a:hover,
-	.footer__nav a:focus-visible {
-		text-decoration: underline;
-		text-underline-offset: 5px;
-	}
-	.footer__connect {
-		margin-top: 24px;
-		color: var(--cacao);
-	}
-	.footer__icons {
-		display: flex;
-		gap: 8px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.footer__icons a {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		transition: color var(--dur-ui) ease;
-	}
-	.footer__icons a:hover,
-	.footer__icons a:focus-visible {
-		color: var(--cacao);
+	.footer__col a:hover {
+		text-decoration-color: currentColor;
+		text-decoration-thickness: 2px;
 	}
 	.footer__bottom {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
+		justify-content: space-between;
 		align-items: center;
-		gap: 4px 20px;
-		margin-top: 12px;
-		font-size: 12px;
+		gap: 12px 24px;
+		margin-top: 4rem;
+		padding-top: 24px;
+		border-top: 1px solid var(--rule);
+		font-size: 13px;
 	}
 	.footer__login {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
+		font-size: 12px;
 		letter-spacing: 0.08em;
 	}
 	.footer__login:hover {
 		text-decoration: underline;
 	}
-	.footer__top {
-		display: block;
-		width: 100%;
-		min-height: 56px;
-		background: var(--chocolate);
-		color: var(--marfil);
-		font-size: var(--fs-label);
-		letter-spacing: var(--ls-label);
-		text-transform: uppercase;
-		transition: background-color var(--dur-ui) ease;
-	}
-	.footer__top:hover,
-	.footer__top:focus-visible {
-		background: var(--cacao);
-	}
-	/* Phones: taller bar; the floating WhatsApp circle sits on its right end, clear of the centered text. */
 	@media (max-width: 859px) {
-		.footer__top {
-			min-height: 88px;
+		.footer {
+			padding-bottom: 6.5rem; /* room for the floating buttons */
 		}
 	}
 </style>

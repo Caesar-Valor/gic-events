@@ -6,7 +6,6 @@
  *   so nothing from YouTube loads until the visitor asks for it. Without JS the poster is a link to YouTube.
  * - MP4 (development: originales/gic-events-720p.mp4; phase 5: R2): a native <video controls preload="none">.
  * - Empty: the section is not rendered.
- * `bare` (home redesign): only the frame and a small italic caption, inside the cacao band of home/Proof.astro.
  * TODO(cliente): approve the title (dictionaries: workVideo.title) and send the YouTube link (PUBLIC_VIDEO_URL).
  */
 import {getImage} from 'astro:assets';
@@ -18,9 +17,8 @@ import posterPhoto from '../assets/fotos/video-trabajo.jpg';
 
 interface Props {
 	locale: Locale;
-	bare?: boolean;
 }
-const {locale, bare = false} = Astro.props;
+const {locale} = Astro.props;
 const t = useTranslations(locale);
 const video = parseVideoUrl(VIDEO_URL);
 const poster = video.kind === 'none' ? null : await getImage({src: posterPhoto, width: 1280, height: 720, fit: 'cover', format: 'webp', quality: 78});
@@ -28,9 +26,9 @@ const poster = video.kind === 'none' ? null : await getImage({src: posterPhoto, 
 
 {
 	video.kind !== 'none' && poster && (
-		<section class:list={['work-video', !bare && 'section', bare && 'work-video--bare']} id={SECTIONS.video[locale]} aria-labelledby="work-video-title">
-			<div class:list={[!bare && 'container']}>
-				<h2 class:list={[bare ? 'work-video__caption' : 't-section work-video__title']} id="work-video-title">
+		<section class="section work-video" id={SECTIONS.video[locale]} aria-labelledby="work-video-title">
+			<div class="container">
+				<h2 class="t-section work-video__title" id="work-video-title">
 					{t.workVideo.title}
 				</h2>
 				<div class="work-video__frame">
@@ -77,19 +75,6 @@ const poster = video.kind === 'none' ? null : await getImage({src: posterPhoto, 
 <style>
 	.work-video__title {
 		margin-bottom: 48px;
-	}
-	/* Bare: the caption sits under the frame in small italics (reference: "Sound ON for a better experience"). */
-	.work-video--bare > div {
-		display: flex;
-		flex-direction: column-reverse;
-		gap: 14px;
-	}
-	.work-video__caption {
-		font-family: var(--font-display);
-		font-style: italic;
-		font-weight: 300;
-		font-size: 15px;
-		text-align: right;
 	}
 	.work-video__frame {
 		position: relative;
