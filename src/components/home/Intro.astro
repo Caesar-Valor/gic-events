@@ -1,0 +1,123 @@
+---
+/**
+ * Chocolate band under the hero (reference video, section 3): the page H1 in thin centered capitals, then a short
+ * sentence whose italic word changes every 2.6 s with a cross-fade (both words fade at once, as in the reference).
+ * The words are stacked in one grid cell, so the widest one sets the size and nothing around them moves.
+ * Accessibility: the sentence is read in full from a visually hidden text; the visible parts are aria-hidden. With reduced
+ * motion, after "Pausar video" in the hero (event `hero:motion`) or off screen, the word stays put.
+ * TODO(cliente): approve the words and the sentence (dictionaries: hero.titleWords, home.intro).
+ */
+import {useTranslations, type Locale} from '../../i18n/utils';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const words = t.hero.titleWords;
+const {lead, tail} = t.home.intro;
+---
+
+<section class="intro band-chocolate" aria-labelledby="intro-title">
+	<div class="container intro__inner">
+		<h1 class="t-hero intro__title" id="intro-title">{t.hero.subtitle}</h1>
+		<p class="intro__sentence">
+			<span class="visually-hidden">{`${lead} ${words[0]} ${tail}`}</span>
+			<span class="intro__lead" aria-hidden="true">{lead}</span>
+			<span class="intro__words" aria-hidden="true" data-intro-words>
+				{words.map((w, i) => <span class:list={['intro__word', i === 0 && 'is-active']}>{w}</span>)}
+			</span>
+			<span class="intro__tail" aria-hidden="true">{tail}</span>
+		</p>
+	</div>
+</section>
+
+<script>
+	const INTERVAL = 2600; // ms each word stays
+	const box = document.querySelector<HTMLElement>('[data-intro-words]');
+	const words = box ? [...box.querySelectorAll<HTMLElement>('.intro__word')] : [];
+	if (box && words.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		let current = 0;
+		let timer = 0;
+		let allowed = true;
+		let inView = false;
+		const next = () => {
+			words[current].classList.remove('is-active');
+			current = (current + 1) % words.length;
+			words[current].classList.add('is-active');
+		};
+		const update = () => {
+			if (allowed && inView) {
+				if (!timer) timer = window.setInterval(next, INTERVAL);
+			} else {
+				window.clearInterval(timer);
+				timer = 0;
+			}
+		};
+		window.addEventListener('hero:motion', (e) => {
+			allowed = (e as CustomEvent<{playing: boolean}>).detail.playing;
+			update();
+		});
+		new IntersectionObserver(([entry]) => {
+			inView = entry.isIntersecting;
+			update();
+		}).observe(box);
+	}
+</script>
+
+<style>
+	.intro {
+		padding: 136px 0 300px; /* the about collage climbs into the last 220 px */
+		text-align: center;
+	}
+	.intro__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 72px;
+	}
+	.intro__title {
+		max-width: 15em;
+	}
+	.intro__sentence {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 18px;
+		max-width: 24em;
+		font-size: 14px;
+		font-weight: 300;
+		letter-spacing: 0.08em;
+		line-height: 1.8;
+	}
+	.intro__words {
+		display: grid;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: clamp(2rem, 3.4vw, 3rem);
+		letter-spacing: 0;
+		line-height: 1.2;
+	}
+	/* Hidden words are also visibility: hidden (after their fade), so contrast checkers skip them. */
+	.intro__word {
+		grid-area: 1 / 1;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity var(--dur-fade) ease,
+			visibility var(--dur-fade);
+	}
+	.intro__word.is-active {
+		opacity: 1;
+		visibility: visible;
+	}
+	@media (max-width: 575px) {
+		.intro {
+			padding: 96px 0 220px;
+		}
+		.intro__inner {
+			gap: 56px;
+		}
+	}
+</style>

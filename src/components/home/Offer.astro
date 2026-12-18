@@ -1,0 +1,122 @@
+---
+/**
+ * #lo-que-hacemos (reference video, section 8): a photo that stays fixed while marfil cards (Bodas, Eventos sociales,
+ * Corporativos) scroll over it, alternating left and right. The fixed photo is a sticky element (not background-attachment:
+ * fixed, which phones ignore). Each card: a word in script, the title in thin capitals, the text and "Cotizar este evento →",
+ * which preselects the event type in the quote form (event `quote:service`, also kept in sessionStorage); social events
+ * cover several types, so the form only notes the group.
+ * TODO(cliente): approve the script words (dictionaries: whatWeDo.items[].script).
+ */
+import {Image} from 'astro:assets';
+import {fill, SECTIONS, sectionHref, useTranslations, type Locale} from '../../i18n/utils';
+import type {EventType} from '../../lib/request-options';
+import fondo from '../../assets/fotos/servicio-ceremonia.jpg';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const w = t.whatWeDo;
+/** The quote form's event type of each card (null: several types, the visitor chooses). */
+const TYPES: Record<string, EventType | null> = {bodas: 'boda', sociales: null, corporativos: 'corporativo'};
+---
+
+<section class="offer" id={SECTIONS.whatWeDo[locale]} aria-labelledby="offer-title">
+	<h2 class="visually-hidden" id="offer-title">{w.title}</h2>
+	<div class="offer__bg" aria-hidden="true">
+		<Image src={fondo} alt="" widths={[800, 1400]} sizes="100vw" loading="lazy" />
+	</div>
+	<div class="offer__cards">
+		{
+			w.items.map((item, i) => (
+				<article class:list={['offer__card', i % 2 === 1 && 'is-right']} aria-labelledby={`offer-${item.id}`}>
+					<p class="t-script offer__script" aria-hidden="true">{item.script}</p>
+					<h3 class="t-card" id={`offer-${item.id}`}>{item.title}</h3>
+					<p class="offer__text">{item.text}</p>
+					<a
+						class="arrow-link offer__cta"
+						href={sectionHref('quote', locale)}
+						data-quote-event={TYPES[item.id] ?? ''}
+						data-quote-event-label={item.title}
+						aria-label={fill(w.ctaLabel, {event: item.title})}
+					>
+						{w.cta}<span class="arrow" aria-hidden="true"></span>
+					</a>
+				</article>
+			))
+		}
+	</div>
+</section>
+
+<script>
+	// Tell the quote form which kind of event the visitor wants (it lives further down the same page).
+	document.querySelectorAll<HTMLElement>('[data-quote-event]').forEach((link) =>
+		link.addEventListener('click', () => {
+			const detail = {kind: 'event', label: link.dataset.quoteEventLabel, eventType: link.dataset.quoteEvent || undefined};
+			sessionStorage.setItem('gic-quote-service', JSON.stringify(detail));
+			window.dispatchEvent(new CustomEvent('quote:service', {detail}));
+		}),
+	);
+</script>
+
+<style>
+	.offer {
+		--stage: calc(100svh - var(--header-h));
+		position: relative;
+	}
+	.offer__bg {
+		position: sticky;
+		top: var(--header-h);
+		height: var(--stage);
+		overflow: hidden;
+	}
+	.offer__bg :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.offer__cards {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 40vh;
+		width: min(1080px, 90%);
+		margin: calc(-1 * var(--stage)) auto 0;
+		padding: 30vh 0 40vh;
+	}
+	.offer__card {
+		align-self: flex-start;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 18px;
+		width: min(440px, 100%);
+		padding: 56px 48px 48px;
+		background: var(--marfil);
+		text-align: center;
+	}
+	.offer__card.is-right {
+		align-self: flex-end;
+	}
+	.offer__script {
+		margin-bottom: -26px;
+		color: var(--cacao);
+	}
+	.offer__text {
+		font-size: var(--fs-body-sm);
+		font-weight: 300;
+		text-align: left;
+	}
+	@media (max-width: 575px) {
+		.offer__cards {
+			gap: 32vh;
+			padding: 24vh 0 32vh;
+		}
+		.offer__card,
+		.offer__card.is-right {
+			align-self: center;
+			padding: 44px 28px 36px;
+		}
+	}
+</style>

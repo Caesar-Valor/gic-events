@@ -1,0 +1,93 @@
+---
+/**
+ * "En Instagram" (reference video, section 14): title in thin capitals, the handle spaced out, one italic line and three
+ * photos that open the client's Instagram.
+ * TODO(cliente): replace the three photos with recent posts if they prefer (they are gallery photos).
+ */
+import {Image} from 'astro:assets';
+import {BUSINESS} from '../../config';
+import {useTranslations, type Locale} from '../../i18n/utils';
+import salon from '../../assets/fotos/galeria-1.png';
+import anillos from '../../assets/fotos/galeria-2.png';
+import piedra from '../../assets/fotos/galeria-boda-piedra.jpg';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const ig = t.home.instagram;
+const photos = [salon, anillos, piedra];
+const handle = new URL(BUSINESS.instagramUrl).pathname.replaceAll('/', '');
+---
+
+<section class="section instagram" aria-labelledby="instagram-title">
+	<div class="container instagram__inner">
+		<h2 class="t-section" id="instagram-title">{ig.title}</h2>
+		<a class="t-kicker instagram__handle" href={BUSINESS.instagramUrl} target="_blank" rel="noopener">@{handle}</a>
+		<p class="instagram__text">{ig.text}</p>
+		<ul class="instagram__grid">
+			{
+				photos.map((p, i) => (
+					<li>
+						<a href={BUSINESS.instagramUrl} target="_blank" rel="noopener" aria-label={`${ig.photoAlt[i]} · Instagram @${handle}`}>
+							<Image src={p} alt="" widths={[240, 420]} sizes="(max-width: 575px) 30vw, 300px" />
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.instagram {
+		text-align: center;
+	}
+	.instagram__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 18px;
+	}
+	.instagram__handle {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 500;
+	}
+	.instagram__text {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: 18px;
+	}
+	.instagram__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px;
+		width: 100%;
+		max-width: 960px;
+		margin: 32px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.instagram__grid a {
+		display: block;
+	}
+	.instagram__grid :global(img) {
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+		transition: opacity var(--dur-ui) ease;
+	}
+	.instagram__grid a:hover :global(img),
+	.instagram__grid a:focus-visible :global(img) {
+		opacity: 0.85;
+	}
+	@media (max-width: 575px) {
+		.instagram__grid {
+			gap: 6px;
+		}
+	}
+</style>

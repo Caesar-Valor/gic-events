@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 277 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 301 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - Las preguntas frecuentes son un borrador: faltan las preguntas y respuestas reales del cliente.
@@ -51,12 +51,15 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | whatWeDo › cta | Cotizar este evento | Quote this event |
 | whatWeDo › ctaLabel | Cotizar este evento: {event} | Quote this event: {event} |
 | whatWeDo › eventNote | Me interesa cotizar: {event}. | I would like a quote for: {event}. |
+| whatWeDo › Bodas › script | A tu medida | Made for you |
 | whatWeDo › Bodas › título | Bodas | Weddings |
 | whatWeDo › Bodas › texto | Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día. | We design and coordinate your wedding from start to finish: the ceremony, the reception and every detail of the day. |
 | whatWeDo › Bodas › texto alternativo de la foto | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
+| whatWeDo › Eventos sociales › script | Con cariño | With care |
 | whatWeDo › Eventos sociales › título | Eventos sociales | Social events |
 | whatWeDo › Eventos sociales › texto | Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda. | Birthdays, baptisms, baby showers and marriage proposals, with the same care as a wedding. |
 | whatWeDo › Eventos sociales › texto alternativo de la foto | Rincón lounge con sillones verdes y arreglos de flores | Lounge corner with green armchairs and flower arrangements |
+| whatWeDo › Corporativos › script | Impecables | Flawless |
 | whatWeDo › Corporativos › título | Corporativos | Corporate |
 | whatWeDo › Corporativos › texto | Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin. | Product launches, company parties and corporate gatherings, with the logistics handled from start to finish. |
 | whatWeDo › Corporativos › texto alternativo de la foto | Montaje de evento corporativo con mesas altas y un árbol decorativo | Corporate event setup with high tables and a decorative tree |
@@ -259,6 +262,27 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | notFound › texto | Puede que el enlace esté mal escrito o que la página haya cambiado de dirección. | The link may be mistyped, or the page may have moved. |
 | notFound › home | Ir al inicio | Go to the home page |
 | notFound › quote | Cotizar evento | Get a quote |
+| home › saludo › lead | Bodas y eventos hay todos los días. Nosotros creamos momentos | Weddings and events happen every day. We create moments |
+| home › saludo › tail | — celebraciones que tus invitados recordarán por años. | — celebrations your guests will remember for years. |
+| home › about › kicker | No eres un cliente más, y nosotros no somos un equipo más. | You are not just another client, and we are not just another team. |
+| home › about › título | Somos GIC Events & Weddings | We are GIC Events & Weddings |
+| home › about › texto alternativo de la foto | Mesa de banquete con candelabros, velas y flores blancas | Banquet table with candelabras, candles and white flowers |
+| home › about › detailAlt | Arco floral blanco preparado para una ceremonia | White floral arch set up for a ceremony |
+| home › team › etiqueta | Nuestro equipo | Our team |
+| home › team › texto alternativo de la foto | El equipo de GIC Events con sus uniformes | The GIC Events team in their uniforms |
+| home › proof › byline | — {name} | — {name} |
+| home › services › etiqueta | Nuestros servicios | Our services |
+| home › stories › galleryLink | Explora la galería | Explore the gallery |
+| home › stories › galleryAlt | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
+| home › stories › quoteAlt | Novia caminando hacia un arco de flores en una ceremonia al aire libre | Bride walking towards a floral arch at an outdoor ceremony |
+| home › manifesto › kicker | Cuando planificamos tu evento, se ve más o menos así — | When we plan your event, it goes a little something like this — |
+| home › instagram › título | En Instagram | On Instagram |
+| home › instagram › texto | Síguenos para ver más bodas, eventos y lo que pasa detrás de escena. | Follow along for more weddings, events and what happens behind the scenes. |
+| home › instagram › texto alternativo de la foto › 1 | Salón con techo de flores y candelabros | Ballroom with a ceiling of flowers and chandeliers |
+| home › instagram › texto alternativo de la foto › 2 | Anillos e invitaciones sobre una mesa de madera | Rings and invitations on a wooden table |
+| home › instagram › texto alternativo de la foto › 3 | Novios sentados en una escalinata de piedra | Bride and groom sitting on stone steps |
+| home › footer › connect | ¿Conversamos? | Shall we talk? |
+| home › footer › backToTop | Volver arriba | Back to top |
 | Inicio › Galería › foto g1 › título | Boda entre palmas | Wedding among palm trees |
 | Inicio › Galería › foto g1 › texto alternativo | Novios caminando entre palmas | Couple walking among palm trees |
 | Inicio › Galería › foto g2 › título | Salón floral | Floral ballroom |

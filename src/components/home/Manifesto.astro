@@ -1,0 +1,74 @@
+---
+/**
+ * Chocolate manifesto band (reference video, section 13): a small spaced lead-in, then our three values in large thin
+ * capitals, each with its sentence, and "Cotizar mi evento →".
+ */
+import {sectionHref, useTranslations, type Locale} from '../../i18n/utils';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="section manifesto band-chocolate" aria-labelledby="manifesto-title">
+	<div class="container manifesto__inner">
+		<h2 class="t-kicker manifesto__kicker" id="manifesto-title">{t.home.manifesto.kicker}</h2>
+		<ul class="manifesto__list">
+			{
+				t.about.values.map((v) => (
+					<li>
+						<span class="manifesto__value">{v.title}</span>
+						<span class="manifesto__text">{v.text}</span>
+					</li>
+				))
+			}
+		</ul>
+		<a class="arrow-link" href={sectionHref('quote', locale)}>{t.hero.quote}<span class="arrow" aria-hidden="true"></span></a>
+	</div>
+</section>
+
+<style>
+	.manifesto {
+		--rule: var(--marfil-70);
+		text-align: center;
+	}
+	.manifesto__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 48px;
+	}
+	.manifesto__kicker {
+		max-width: 26em;
+		font-weight: 500;
+	}
+	.manifesto__list {
+		display: flex;
+		flex-direction: column;
+		gap: 36px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.manifesto__list li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+	}
+	.manifesto__value {
+		font-family: var(--font-display);
+		font-weight: 200;
+		font-size: clamp(2.25rem, 4.4vw, 4rem);
+		line-height: 1.05;
+		text-transform: uppercase;
+	}
+	.manifesto__text {
+		max-width: 30em;
+		font-size: var(--fs-body-sm);
+		font-weight: 300;
+		letter-spacing: 0.04em;
+	}
+</style>

@@ -62,18 +62,21 @@
     "items": [
       {
         "id": "bodas",
+        "script": "Made for you",
         "title": "Weddings",
         "text": "We design and coordinate your wedding from start to finish: the ceremony, the reception and every detail of the day.",
         "alt": "Bride and groom next to the cake at an evening reception decorated with flowers"
       },
       {
         "id": "sociales",
+        "script": "With care",
         "title": "Social events",
         "text": "Birthdays, baptisms, baby showers and marriage proposals, with the same care as a wedding.",
         "alt": "Lounge corner with green armchairs and flower arrangements"
       },
       {
         "id": "corporativos",
+        "script": "Flawless",
         "title": "Corporate",
         "text": "Product launches, company parties and corporate gatherings, with the logistics handled from start to finish.",
         "alt": "Corporate event setup with high tables and a decorative tree"
@@ -423,5 +426,48 @@
     "text": "The link may be mistyped, or the page may have moved.",
     "home": "Go to the home page",
     "quote": "Get a quote"
+  },
+  "home": {
+    "intro": {
+      "lead": "Weddings and events happen every day. We create moments",
+      "tail": "— celebrations your guests will remember for years."
+    },
+    "about": {
+      "kicker": "You are not just another client, and we are not just another team.",
+      "title": "We are GIC Events & Weddings",
+      "photoAlt": "Banquet table with candelabras, candles and white flowers",
+      "detailAlt": "White floral arch set up for a ceremony"
+    },
+    "team": {
+      "label": "Our team",
+      "photoAlt": "The GIC Events team in their uniforms"
+    },
+    "proof": {
+      "byline": "— {name}"
+    },
+    "services": {
+      "label": "Our services"
+    },
+    "stories": {
+      "galleryLink": "Explore the gallery",
+      "galleryAlt": "Bride and groom next to the cake at an evening reception decorated with flowers",
+      "quoteAlt": "Bride walking towards a floral arch at an outdoor ceremony"
+    },
+    "manifesto": {
+      "kicker": "When we plan your event, it goes a little something like this —"
+    },
+    "instagram": {
+      "title": "On Instagram",
+      "text": "Follow along for more weddings, events and what happens behind the scenes.",
+      "photoAlt": [
+        "Ballroom with a ceiling of flowers and chandeliers",
+        "Rings and invitations on a wooden table",
+        "Bride and groom sitting on stone steps"
+      ]
+    },
+    "footer": {
+      "connect": "Shall we talk?",
+      "backToTop": "Back to top"
+    }
   }
 }
