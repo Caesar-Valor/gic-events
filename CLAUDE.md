@@ -105,8 +105,9 @@ Inter were removed.
   empty → not rendered (production until the client sends the unlisted link). Poster `video-trabajo.jpg` = a 1080p frame of the film.
 - Header: a thin fixed chocolate bar (64 px, 56 on phones) on every page, light logo left, spaced capital links, ES/EN and a
   "Cotizar evento" outline box; below 860 px logo + "Menú ≡" → `MobileMenu.astro`. BaseLayout always adds the spacer under it.
+  `BaseLayout header="catalog"` switches it to the catalog variant (see "Catálogo").
 - Nav "Equipo" (header, mobile menu, footer) opens the Our Team page (marked `aria-current` there); the other nav items are
-  home sections. Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
+  home sections. The website never links to the catalog (see "Catálogo"). Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
   title band.
 - Footer (reference video): marfil with the monogram pattern (taupe 7 %), big dark logo, tagline and contact in spaced capitals,
   numbered menu between two lines, "¿Conversamos?" in script, Instagram / WhatsApp / e-mail icons, copyright + Login, and a
@@ -127,6 +128,7 @@ Inter were removed.
 | `npm run preview` | Preview the build |
 | `npm run logo` | Vectorize the logos with potrace → `src/assets/logo/*.svg` (uses `material-cliente/` when present) |
 | `npm run icons` | Favicon (GIC letters of the wordmark, marfil background), apple-touch-icon and `og-image.jpg` from the vector logo |
+| `npm run qr` | Catalog QR → `docs/catalogo-qr.svg` + `.png` (1024 px, chocolate on marfil, level H). URL from `CATALOGO_URL` (default: the GitHub Pages preview) |
 
 Video compression uses the ffmpeg bundled with Remotion (not installed globally), called from its path:
 `C:\Users\Cesar Valenzuela\OneDrive\Desktop\Videos\node_modules\@remotion\compositor-win32-x64-msvc\ffmpeg.exe`.
@@ -143,6 +145,8 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - `src/i18n/` — dictionaries (es/en must have the same keys; `en satisfies Dictionary` enforces it) and route helpers.
 - `src/lib/fonts.ts` — brand @font-face rules + preloads.
 - `PENDIENTES.md` — data still missing from the client.
+- `src/data/catalogo.ts` — catalog products, categories, photos and `CATALOGO_CONFIG` (see "Catálogo").
+- `docs/catalogo-qr.*` — printable catalog QR (`npm run qr`). `docs/rediseno/catalogo/` — catalog screenshots (git-ignored).
 
 ## Gotchas
 
@@ -170,6 +174,11 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - Logo: the wordmark is defined once per page as `<symbol id="gic-wordmark">` (`LogoSprite.astro`, in `BaseLayout`) and `Logo.astro`
   draws it with `<use>`. `src/lib/svg.ts` rounds the potrace path data to whole units (half the size, invisible at the sizes used).
 - CSS is inlined into each page (`build.inlineStylesheets: always`) to avoid render-blocking requests.
+- Security: `security.csp` in `astro.config.mjs` writes a Content-Security-Policy `<meta>` on every page with the hashes of Astro's
+  scripts and styles. Consequences: no `style="…"` attributes and no inline `<script>`/`<style>` that Astro does not process (use
+  classes; set styles from JS instead), and every new outside service (Turnstile in phase 5, a CDN for photos…) must be added to its
+  directives. `public/_headers` adds the headers a `<meta>` cannot carry (frame-ancestors, HSTS, nosniff…) on Cloudflare Pages.
+  External links use `rel="noopener noreferrer"`.
 - 404: `src/pages/404.astro` (es) and `src/pages/en/404.astro` (en). Cloudflare Pages serves the closest `404.html`, so an
   integration in `astro.config.mjs` moves `/en/404/index.html` to `/en/404.html` after the build. `astro preview` always shows the root one.
 - WhatsApp links go through `whatsappUrl()` (`src/lib/whatsapp.ts`) with the page's first message (`floating.messages`);
@@ -195,7 +204,7 @@ Do not copy it into this project. Original and compressed videos live in `origin
 4. Full English version + language switcher.
 5. Backend: D1, API, Turnstile, Resend, auth, admin panel, tests (Vitest + Playwright).
 6. SEO, performance, accessibility, `_headers`, redirects, `DEPLOY.md`.
-7. Catalog with WhatsApp orders.
+7. Catalog with WhatsApp orders (done with example data, quote 003-2026: see "Catálogo").
 
 ### Brand redesign (branch `rediseno-marca`)
 
@@ -227,3 +236,49 @@ The owner sent `copiaesto.mp4` (a phone recording of another planner's site, kep
 motion and design with GIC's palette, photos, video and texts; fonts and layout free. Their texts, logo and press claims are not copied.
 Palette mapping: their teal → chocolate, slate → cacao, white → marfil. Screenshots: `docs/rediseno/ronda3/`.
 Lighthouse (simulated mobile): home 83–91 performance, 100 accessibility / best practices / SEO; team 97, request 99.
+
+## Catálogo (phase 7, quote 003-2026)
+
+Rental / decoration catalog with orders sent by WhatsApp, after Fecafe's menu (`C:\dev\_referencias\fecafe-web`, reference only)
+without its table mode, open/closed state, dark mode or animations. Routes `/catalogo` and `/en/catalog` (`ROUTES.catalog`).
+
+**Separate product**: the catalog shares the repo, the build and the brand, but it is not connected to the website. No website page
+links to it (header, menu, footer) and it is not in the sitemap; the catalog links to nothing of the website (logo is not a link, no
+"back to the site", its own footer with only the logo and copyright: `BaseLayout header="catalog"` renders `<slot name="footer">`
+instead of the site footer and skips the mobile menu). It is reached only by its URL / the QR. Keep it that way.
+
+**Changing products** — everything lives in `src/data/catalogo.ts`:
+- `CATALOGO_CONFIG.demo`: `true` while the data is the example (arena notice on top + `noindex`). Set `false` with the real list.
+- `CATALOGO_CONFIG.maxCantidad` caps one line; `CATALOGO_CONFIG.foto` is the wide cover photo.
+- Categories: `{id, nombre {es,en}, foto {src, alt {es,en}, pos?}, prefijo? {es,en}, productos}`. The category order is the page order;
+  `prefijo` is added to the name in the WhatsApp message ("Paquete Baby shower").
+- Products: `{id, nombre {es,en}, descripcion {es,en}, precio (RD$, whole number), unidad, desde?, activo?}`.
+  `unidad` is one of `unidad | persona | docena | set | evento` (labels in `catalog.units`). `desde: true` prints "desde RD$ X".
+  `activo: false` hides a product without deleting it; a category with no visible product disappears.
+- **Never change an `id`** once published: the order saved in visitors' browsers (`localStorage['gic-catalogo-pedido-v1']`, `[{id, q}]`)
+  points to it; unknown ids are dropped on load.
+- Photos go in `src/assets/` and are imported at the top of the file (Astro optimizes them). `foto.pos: 'izquierda' | 'derecha'`
+  keeps that side when the photo is cropped (a class, because the CSP blocks style attributes).
+
+**Files**: `src/views/CatalogPage.astro` (markup + styles; `data-config` passes texts, products and the WhatsApp number to the script),
+`src/lib/catalog-app.ts` (browser behaviour), `src/lib/catalog.ts` (pure helpers: prices, search, highlight, WhatsApp message),
+texts in `catalog.*` of the dictionaries (the message format is `catalog.message`), thin pages `src/pages/catalogo.astro` and
+`src/pages/en/catalog.astro`. Header variant `catalog` (logo, ES/EN, WhatsApp; no mobile menu).
+
+**Behaviour**: sticky search (quick searches while the field is empty, accent-insensitive, matches names and descriptions, phrase first then
+every word, `<mark>` highlight, Escape clears) and category chips (solid chocolate = section on screen). Row "+" → "− n +"; the name opens
+a `<dialog>` sheet ("Agregar 2 · RD$ 350"). Chocolate order bar → order panel (− / +, typed quantities, "Vaciar" with "Deshacer" toast,
+estimated total, price note, name + date required, place / guests / notes optional) → WhatsApp (`BUSINESS.whatsappNumber`) → thanks view.
+Without JS: the full list with prices and a general WhatsApp link. The floating WhatsApp / back-to-top move up while the order bar shows
+(`html.has-order`). Product lists use `content-visibility: auto` (performance); chip jumps re-aim on the next two frames for that reason.
+Data checks: the WhatsApp number must be 8–15 digits or the script does not start; the saved order keeps only known ids with whole
+quantities 1…`maxCantidad`; free text (name 80, place 120, notes 500 characters) loses control characters and line breaks; guests
+1–5000; the date must be YYYY-MM-DD and not past. Everything the script writes as HTML is escaped (`esc`, `highlight`).
+
+**QR**: `npm run qr` (`scripts/generate-qr.mjs`, `qrcode` + `opentype.js` to draw "Catálogo · GIC Events" in Newsreader as outlines).
+Regenerate with `CATALOGO_URL=https://gicevents.com.do/catalogo npm run qr` when the site moves to the final domain.
+
+QA (Dec 2026): Playwright flow at 1440 / 390 (ES + EN), keyboard (dialogs keep Tab inside, focus returns), axe-core clean except the
+site-wide `region` note on the floating WhatsApp, no-JS view. Lighthouse simulated mobile: performance 89–93, accessibility / best
+practices 100, SEO 100 with `demo: false` (63 while `noindex` is on, by design).
+

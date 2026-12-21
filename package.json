@@ -11,6 +11,7 @@
     "logo": "node scripts/vectorize-logo.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "pattern": "node scripts/generate-pattern.mjs",
+    "qr": "node scripts/generate-qr.mjs",
     "traduccion": "node scripts/translation-review.mjs"
   },
   "dependencies": {
@@ -24,7 +25,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "opentype.js": "^1.3.4",
     "potrace": "^2.1.8",
+    "qrcode": "^1.5.4",
     "sharp": "^0.35.6"
   }
 }

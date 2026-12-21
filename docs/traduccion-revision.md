@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 301 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 380 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - Las preguntas frecuentes son un borrador: faltan las preguntas y respuestas reales del cliente.
@@ -154,6 +154,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Botones flotantes › messages › home | Hola, GIC Events. Vi su página web y quiero información para mi evento. | Hi GIC Events, I saw your website and would like information about my event. |
 | Botones flotantes › messages › team | Hola, GIC Events. Conocí a su equipo en la página web y quiero información para mi evento. | Hi GIC Events, I met your team on your website and would like information about my event. |
 | Botones flotantes › messages › request | Hola, GIC Events. Prefiero contarles de mi evento por aquí. | Hi GIC Events, I would rather tell you about my event here. |
+| Botones flotantes › messages › catalog | Hola, GIC Events. Vi su catálogo y quiero información para mi evento. | Hi GIC Events, I saw your catalog and would like information about my event. |
 | Nuestro Equipo › título en Google | Nuestro Equipo | Our Team |
 | Nuestro Equipo › descripción en Google | Conoce a Gabriela y Lissann, el equipo detrás de GIC Events & Weddings en República Dominicana. | Meet Gabriela and Lissann, the team behind GIC Events & Weddings in the Dominican Republic. |
 | Nuestro Equipo › título | Nuestro Equipo | Our Team |
@@ -283,6 +284,84 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | home › instagram › texto alternativo de la foto › 3 | Novios sentados en una escalinata de piedra | Bride and groom sitting on stone steps |
 | home › footer › connect | ¿Conversamos? | Shall we talk? |
 | home › footer › backToTop | Volver arriba | Back to top |
+| catalog › título en Google | Catálogo de alquiler y decoración | Rental and decor catalog |
+| catalog › descripción en Google | Catálogo de GIC Events para tu evento en República Dominicana: mobiliario, mantelería, vajilla, decoración floral, iluminación y paquetes. Arma tu pedido y envíalo por WhatsApp. | GIC Events catalog for your event in the Dominican Republic: furniture, linens, tableware, floral design, lighting and packages. Build your order and send it by WhatsApp. |
+| catalog › brand | GIC Events | GIC Events |
+| catalog › título | Catálogo | Catalog |
+| catalog › demoNotice | Productos y precios de ejemplo. El catálogo final se completa con la información de GIC. | Sample products and prices. The final catalog will be completed with GIC’s information. |
+| catalog › mensaje de WhatsApp | WhatsApp | WhatsApp |
+| catalog › whatsappLabel | Escribir a GIC Events por WhatsApp | Message GIC Events on WhatsApp |
+| catalog › searchLabel | Buscar en el catálogo | Search the catalog |
+| catalog › searchPlaceholder | Busca sillas, flores, luces… | Search chairs, flowers, lights… |
+| catalog › clearSearch | Borrar la búsqueda | Clear the search |
+| catalog › tryWith | Prueba con | Try |
+| catalog › suggestions › 1 | Sillas | Chairs |
+| catalog › suggestions › 2 | Centro de mesa | Centerpiece |
+| catalog › suggestions › 3 | Arco | Arch |
+| catalog › suggestions › 4 | Baby shower | Baby shower |
+| catalog › suggestions › 5 | Luces | Lights |
+| catalog › categoriesLabel | Categorías del catálogo | Catalog categories |
+| catalog › resultsOne | 1 producto | 1 product |
+| catalog › resultsMany | {n} productos | {n} products |
+| catalog › resultsNone | Sin resultados | No results |
+| catalog › empty | No encontramos «{q}». | We found nothing for “{q}”. |
+| catalog › emptyHint | Prueba con otra palabra o con una de estas: | Try another word or one of these: |
+| catalog › from | desde | from |
+| catalog › units › unidad | c/u | each |
+| catalog › units › persona | por persona | per person |
+| catalog › units › docena | la docena | per dozen |
+| catalog › units › set | por set | per set |
+| catalog › units › evento | por evento | per event |
+| catalog › addLabel | Agregar {name} | Add {name} |
+| catalog › addMoreLabel | Agregar otro: {name} | Add one more: {name} |
+| catalog › removeLabel | Quitar uno: {name} | Remove one: {name} |
+| catalog › qtyLabel | Cantidad de {name} | Quantity of {name} |
+| catalog › inOrder | {n} en tu pedido | {n} in your order |
+| catalog › close | Cerrar | Close |
+| catalog › quantity | Cantidad | Quantity |
+| catalog › less | Uno menos | One less |
+| catalog › more | Uno más | One more |
+| catalog › add | Agregar | Add |
+| catalog › addCount | Agregar {n} | Add {n} |
+| catalog › orderBar | Ver mi pedido | View my order |
+| catalog › orderTitle | Tu pedido | Your order |
+| catalog › unitPrice | {price} {unit} | {price} {unit} |
+| catalog › total | Total estimado | Estimated total |
+| catalog › priceNote | Precios de alquiler por evento. Transporte, montaje e ITBIS se confirman por WhatsApp. | Rental prices per event. Delivery, setup and ITBIS (sales tax) are confirmed on WhatsApp. |
+| catalog › detailsTitle | Datos del evento | Event details |
+| catalog › nombre | Tu nombre | Your name |
+| catalog › date | Fecha del evento | Event date |
+| catalog › place | Lugar o ciudad | Venue or city |
+| catalog › guests | Cantidad de invitados | Number of guests |
+| catalog › notes | Notas | Notes |
+| catalog › optional | (opcional) | (optional) |
+| catalog › error › nombre | Escribe tu nombre. | Write your name. |
+| catalog › error › date | Elige la fecha del evento. | Choose the event date. |
+| catalog › error › datePast | Esa fecha ya pasó: elige una fecha futura. | That date has passed: choose a future date. |
+| catalog › error › guests | Escribe un número de invitados válido. | Write a valid number of guests. |
+| catalog › clear | Vaciar | Clear |
+| catalog › send | Enviar por WhatsApp | Send by WhatsApp |
+| catalog › thanksTitle | ¡Gracias! Te responderemos por WhatsApp | Thank you! We will reply on WhatsApp |
+| catalog › thanksText | Si WhatsApp no se abrió, toca el botón de abajo. | If WhatsApp did not open, tap the button below. |
+| catalog › reopen | Abrir WhatsApp otra vez | Open WhatsApp again |
+| catalog › backToOrder | Volver a mi pedido | Back to my order |
+| catalog › clearOrder | Vaciar el pedido | Clear the order |
+| catalog › toastAdded | Agregado: {item} | Added: {item} |
+| catalog › toastCleared | Pedido vaciado | Order cleared |
+| catalog › toastEmpty | Tu pedido quedó vacío | Your order is empty |
+| catalog › toastUndone | Listo, lo deshicimos | Done, it is back |
+| catalog › toastDone | Pedido vaciado. ¡Gracias! | Order cleared. Thank you! |
+| catalog › undo | Deshacer | Undo |
+| catalog › noJs | Para pedir, escríbenos por WhatsApp con los productos que te interesan. | To order, message us on WhatsApp with the products you would like. |
+| catalog › noJsLink | Escribir por WhatsApp | Message us on WhatsApp |
+| catalog › message › saludo | Hola, GIC Events. Quiero cotizar este pedido: | Hi GIC Events, I would like a quote for this order: |
+| catalog › message › line | • {q} × {name} — {price} | • {q} × {name} — {price} |
+| catalog › message › total | Total estimado: {total} | Estimated total: {total} |
+| catalog › message › date | Fecha del evento: {date} | Event date: {date} |
+| catalog › message › place | Lugar: {place} | Venue: {place} |
+| catalog › message › guests | Invitados: {guests} | Guests: {guests} |
+| catalog › message › nombre | Nombre: {name} | Name: {name} |
+| catalog › message › notes | Notas: {notes} | Notes: {notes} |
 | Inicio › Galería › foto g1 › título | Boda entre palmas | Wedding among palm trees |
 | Inicio › Galería › foto g1 › texto alternativo | Novios caminando entre palmas | Couple walking among palm trees |
 | Inicio › Galería › foto g2 › título | Salón floral | Floral ballroom |

@@ -1,0 +1,1337 @@
+---
+/**
+ * Catalog page (phase 7, quote 003-2026), shared by /catalogo (es) and /en/catalog (en).
+ * Works like Fecafe's digital menu (github.com/Caesar-Valor/fecafe-web), with GIC's brand and no movement:
+ * sticky search with quick searches and highlights, sticky category chips, sections with a photo (sticky on the right
+ * on desktop, above the list on phones), rows with name, price and a square "+" that turns into "− n +", a product sheet,
+ * the order bar, the order panel with the event details, toasts with "Deshacer", the order kept in localStorage and the
+ * message sent by WhatsApp. Behaviour: src/lib/catalog-app.ts. Data: src/data/catalogo.ts.
+ * Without JavaScript the whole list and prices show, with a general WhatsApp link instead of the order.
+ */
+import {Image} from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import {BUSINESS} from '../config';
+import {CATALOGO_CONFIG, categoriasVisibles} from '../data/catalogo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {useTranslations, type Locale} from '../i18n/utils';
+import {formatRD} from '../lib/catalog';
+import {LOCALE_TAGS} from '../lib/format';
+import {whatsappUrl} from '../lib/whatsapp';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const c = t.catalog;
+const categories = categoriasVisibles();
+const year = new Date().getFullYear();
+
+/** Everything the browser script needs: products in this language and the texts it writes. */
+const clientConfig = {
+	localeTag: LOCALE_TAGS[locale],
+	// TODO(cliente): confirm that BUSINESS.whatsappNumber is the number that takes catalog orders.
+	whatsapp: BUSINESS.whatsappNumber,
+	max: CATALOGO_CONFIG.maxCantidad,
+	products: categories.flatMap((cat) =>
+		cat.productos.map((p) => ({
+			id: p.id,
+			name: p.nombre[locale],
+			description: p.descripcion[locale],
+			category: cat.nombre[locale],
+			price: p.precio,
+			from: Boolean(p.desde),
+			unit: c.units[p.unidad],
+			prefix: cat.prefijo?.[locale] ?? '',
+		})),
+	),
+	texts: {
+		from: c.from,
+		addLabel: c.addLabel,
+		addMoreLabel: c.addMoreLabel,
+		removeLabel: c.removeLabel,
+		qtyLabel: c.qtyLabel,
+		add: c.add,
+		addCount: c.addCount,
+		resultsOne: c.resultsOne,
+		resultsMany: c.resultsMany,
+		resultsNone: c.resultsNone,
+		empty: c.empty,
+		errors: c.errors,
+		toastAdded: c.toastAdded,
+		toastCleared: c.toastCleared,
+		toastEmpty: c.toastEmpty,
+		toastUndone: c.toastUndone,
+		toastDone: c.toastDone,
+		message: c.message,
+	},
+};
+---
+
+<BaseLayout title={c.metaTitle} description={c.metaDescription} header="catalog" whatsapp="catalog" noindex={CATALOGO_CONFIG.demo}>
+	<div class="catalog pattern-monogram" data-catalog data-config={JSON.stringify(clientConfig)}>
+		{
+			/* TODO(cliente): example data. Set CATALOGO_CONFIG.demo to false (src/data/catalogo.ts) when the real list is in. */
+			CATALOGO_CONFIG.demo && <p class="catalog__demo">{c.demoNotice}</p>
+		}
+
+		<header class="container catalog__head">
+			<p class="catalog__brand">{c.brand}</p>
+			<h1 class="catalog__title">{c.title}</h1>
+		</header>
+		<figure class="catalog__cover">
+			<Image
+				src={CATALOGO_CONFIG.foto.src}
+				alt={CATALOGO_CONFIG.foto.alt[locale]}
+				widths={[420, 640, 800, 1180, 1400]}
+				sizes="(min-width: 1240px) 1180px, (min-width: 576px) 90vw, 100vw"
+				quality={60}
+				loading="eager"
+				fetchpriority="high"
+			/>
+		</figure>
+
+		<p class="container catalog__nojs">
+			{c.noJs}
+			<a class="link" href={whatsappUrl(t.floating.messages.catalog)} target="_blank" rel="noopener noreferrer">{c.noJsLink}</a>
+		</p>
+
+		<div class="catalog__bar" data-bar>
+			<div class="container">
+				<div class="catalog__search-area" data-search-area>
+					<div class="catalog__search">
+						<label for="catalog-search" class="visually-hidden">{c.searchLabel}</label>
+						<svg class="catalog__search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+							<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+							<path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+						</svg>
+						<input
+							type="search"
+							id="catalog-search"
+							placeholder={c.searchPlaceholder}
+							autocomplete="off"
+							enterkeyhint="search"
+							aria-describedby="catalog-results"
+							data-search
+						/>
+						<button type="button" class="catalog__clear" aria-label={c.clearSearch} data-clear hidden>
+							<Icon name="close" size={18} />
+						</button>
+					</div>
+					<div class="catalog__suggest" data-suggest hidden>
+						<span>{c.tryWith}</span>
+						<div class="catalog__suggest-list">
+							{c.suggestions.map((s) => <button type="button" class="catalog__chip catalog__chip--small" data-suggestion={s}>{s}</button>)}
+						</div>
+					</div>
+				</div>
+				<nav class="catalog__cats" aria-label={c.categoriesLabel} data-cats>
+					<ul>
+						{
+							categories.map((cat) => (
+								<li>
+									<a class="catalog__chip" href={`#cat-${cat.id}`} data-cat={`cat-${cat.id}`}>
+										{cat.nombre[locale]}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</nav>
+			</div>
+		</div>
+
+		<div class="container catalog__list" data-list>
+			{
+				categories.map((cat) => (
+					<section class="cat" id={`cat-${cat.id}`} aria-labelledby={`cat-title-${cat.id}`} data-section>
+						<figure class="cat__photo">
+							<Image
+								src={cat.foto.src}
+								alt={cat.foto.alt[locale]}
+								widths={[420, 640, 960]}
+								sizes="(min-width: 900px) 460px, 100vw"
+								quality={60}
+								loading="lazy"
+								class={cat.foto.pos ? `cat__img--${cat.foto.pos}` : undefined}
+							/>
+						</figure>
+						<div class="cat__body">
+							<h2 class="cat__title" id={`cat-title-${cat.id}`} tabindex="-1">
+								{cat.nombre[locale]}
+							</h2>
+							<ul class="cat__items">
+								{cat.productos.map((p) => (
+									<li class="item" data-id={p.id}>
+										<h3 class="item__name">
+											<span data-name>{p.nombre[locale]}</span>
+										</h3>
+										<p class="item__desc" data-desc>
+											{p.descripcion[locale]}
+										</p>
+										<p class="item__price">
+											<span class="item__amount">
+												{p.desde && <small>{c.from} </small>}
+												{formatRD(p.precio)}
+											</span>
+											<span class="item__unit">{c.units[p.unidad]}</span>
+										</p>
+										<div class="item__control" data-control />
+									</li>
+								))}
+							</ul>
+						</div>
+					</section>
+				))
+			}
+			<div class="catalog__empty" data-empty hidden>
+				<p class="catalog__empty-title" data-empty-title></p>
+				<p>{c.emptyHint}</p>
+				<div class="catalog__suggest-list">
+					{c.suggestions.map((s) => <button type="button" class="catalog__chip catalog__chip--small" data-suggestion={s}>{s}</button>)}
+				</div>
+			</div>
+		</div>
+		<p class="visually-hidden" id="catalog-results" aria-live="polite" data-results></p>
+	</div>
+
+	<!-- The catalog's own footer: it does not link to the website (separate product). -->
+	<footer slot="footer" class="catalog-footer">
+		<Logo label={t.meta.siteName} />
+		<p>{t.footer.copyright.replace('{year}', String(year))}</p>
+	</footer>
+
+	<Fragment slot="overlays">
+		<div class="order-bar" data-order-bar hidden>
+			<button type="button" class="order-bar__button" aria-haspopup="dialog" aria-controls="catalog-order" data-order-open>
+				<span class="order-bar__label">{c.orderBar}</span>
+				<span class="order-bar__count" data-order-count>0</span>
+				<b class="order-bar__total" data-order-total></b>
+			</button>
+		</div>
+
+		<div class="toast-region" role="status" aria-live="polite">
+			<div class="toast" data-toast hidden>
+				<span data-toast-text></span>
+				<button type="button" class="toast__undo" data-toast-undo>{c.undo}</button>
+			</div>
+		</div>
+
+		<dialog class="sheet" id="catalog-product" aria-labelledby="catalog-product-title" data-product-dialog>
+			<form class="sheet__inner" data-product-form>
+				<div class="sheet__head">
+					<p class="sheet__kicker" data-p-category></p>
+					<button type="button" class="sheet__close" aria-label={c.close} data-close>
+						<Icon name="close" size={20} />
+					</button>
+				</div>
+				<h2 class="sheet__title" id="catalog-product-title" data-p-name></h2>
+				<p class="sheet__price" data-p-price></p>
+				<p class="sheet__desc" data-p-desc></p>
+				<div class="sheet__foot">
+					<div class="qty qty--large" role="group" aria-labelledby="catalog-product-qty">
+						<span class="visually-hidden" id="catalog-product-qty">{c.quantity}</span>
+						<button type="button" aria-label={c.less} data-p-less>
+							<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+						</button>
+						<input type="number" inputmode="numeric" min="1" max={CATALOGO_CONFIG.maxCantidad} value="1" aria-labelledby="catalog-product-qty" data-p-qty />
+						<button type="button" aria-label={c.more} data-p-more>
+							<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+						</button>
+					</div>
+					<button type="submit" class="sheet__add" data-p-add>{c.add}</button>
+				</div>
+			</form>
+		</dialog>
+
+		<dialog class="sheet sheet--order" id="catalog-order" aria-labelledby="catalog-order-title" data-order-dialog>
+			<div class="sheet__inner">
+				<div class="sheet__head">
+					<h2 class="sheet__title" id="catalog-order-title" tabindex="-1">{c.orderTitle}</h2>
+					<button type="button" class="sheet__close" aria-label={c.close} data-close>
+						<Icon name="close" size={20} />
+					</button>
+				</div>
+
+				<div class="order" data-order-build>
+					<ul class="lines" data-lines></ul>
+					<p class="order__total">
+						<span>{c.total}</span>
+						<b data-lines-total></b>
+					</p>
+					<p class="order__note">
+						{
+							/* TODO(cliente): confirm what the prices include (ITBIS, delivery, setup). */
+							c.priceNote
+						}
+					</p>
+					<form class="order__form" novalidate data-order-form>
+						<h3 class="order__form-title">{c.detailsTitle}</h3>
+						<div class="ofield ofield--full">
+							<label for="co-name">{c.fields.name}</label>
+							<input id="co-name" name="nombre" autocomplete="name" maxlength="80" required />
+							<p class="ofield__error" id="co-name-error" hidden></p>
+						</div>
+						<div class="ofield">
+							<label for="co-date">{c.fields.date}</label>
+							<input id="co-date" name="fecha" type="date" required />
+							<p class="ofield__error" id="co-date-error" hidden></p>
+						</div>
+						<div class="ofield">
+							<label for="co-guests">
+								{c.fields.guests} <span class="ofield__opt">{c.optional}</span>
+							</label>
+							<input id="co-guests" name="invitados" type="number" inputmode="numeric" min="1" max="5000" />
+							<p class="ofield__error" id="co-guests-error" hidden></p>
+						</div>
+						<div class="ofield ofield--full">
+							<label for="co-place">
+								{c.fields.place} <span class="ofield__opt">{c.optional}</span>
+							</label>
+							<input id="co-place" name="lugar" autocomplete="address-level2" maxlength="120" />
+						</div>
+						<div class="ofield ofield--full">
+							<label for="co-notes">
+								{c.fields.notes} <span class="ofield__opt">{c.optional}</span>
+							</label>
+							<textarea id="co-notes" name="notas" rows="3" maxlength="500"></textarea>
+						</div>
+						<div class="order__actions">
+							<button type="button" class="obtn obtn--text" data-order-clear>{c.clear}</button>
+							<button type="submit" class="obtn obtn--solid">
+								<Icon name="whatsapp" size={18} />
+								{c.send}
+							</button>
+						</div>
+					</form>
+				</div>
+
+				<div class="order-done" data-order-done hidden>
+					<p class="order-done__title" tabindex="-1" data-done-title>{c.thanksTitle}</p>
+					<p>{c.thanksText}</p>
+					<a class="obtn obtn--outline" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-order-reopen>
+						<Icon name="whatsapp" size={18} />
+						{c.reopen}
+					</a>
+					<div class="order__actions order__actions--center">
+						<button type="button" class="obtn obtn--text" data-order-back>{c.backToOrder}</button>
+						<button type="button" class="obtn obtn--solid" data-order-finish>{c.clearOrder}</button>
+					</div>
+				</div>
+			</div>
+		</dialog>
+	</Fragment>
+</BaseLayout>
+
+<script>
+	import {initCatalog} from '../lib/catalog-app';
+
+	initCatalog();
+</script>
+
+<style>
+	/* ---------- Page: marfil with the capsule pattern, softer than the footer's (Fecafe's watermark paper) ---------- */
+	.catalog {
+		--pattern-color: var(--taupe);
+		--pattern-opacity: 0.045;
+		--catalog-bar-h: 132px; /* real height set by the script */
+		--catalog-top: calc(var(--header-h) + var(--catalog-bar-h));
+		position: relative;
+		padding-bottom: 96px;
+	}
+	.catalog__demo {
+		padding: 12px var(--pad-x);
+		background: var(--arena);
+		font-size: 13px;
+		line-height: 1.5;
+		text-align: center;
+	}
+	.catalog__head {
+		padding-top: 56px;
+	}
+	.catalog__brand {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+		line-height: 1;
+	}
+	.catalog__title {
+		margin-top: 4px;
+		font-family: var(--font-display);
+		font-weight: 200;
+		font-size: clamp(3.5rem, 13vw, 7.5rem);
+		line-height: 0.95;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+	}
+	.catalog__cover {
+		width: min(var(--container), 100% - 2 * var(--pad-x));
+		height: clamp(200px, 26vw, 340px);
+		margin: 28px auto 8px;
+		background: var(--arena);
+	}
+	.catalog__cover :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 45%;
+	}
+	.catalog__nojs {
+		margin-top: 24px;
+		font-size: 14px;
+	}
+	:global(html.js) .catalog__nojs {
+		display: none;
+	}
+
+	/* ---------- Sticky bar: search, quick searches and categories (square corners, like the gallery filters) ---------- */
+	.catalog__bar {
+		position: sticky;
+		top: var(--header-h);
+		z-index: 40;
+		margin-top: 24px;
+		padding: 14px 0 0;
+		background: var(--marfil);
+		border-bottom: 1px solid var(--caqui);
+	}
+	:global(html:not(.js)) .catalog__search-area {
+		display: none;
+	}
+	.catalog__search-area,
+	.catalog__search {
+		position: relative;
+	}
+	.catalog__search-icon {
+		position: absolute;
+		left: 16px;
+		top: 50%;
+		transform: translateY(-50%);
+		color: var(--cacao);
+		pointer-events: none;
+	}
+	.catalog__search input {
+		width: 100%;
+		min-height: 48px;
+		padding: 0 52px 0 46px;
+		border: 1px solid var(--cacao);
+		background: var(--marfil);
+		color: var(--chocolate);
+		font-size: 15px;
+		-webkit-appearance: none;
+		appearance: none;
+	}
+	.catalog__search input::-webkit-search-cancel-button {
+		display: none;
+	}
+	.catalog__search input::placeholder {
+		color: var(--cacao);
+		opacity: 1;
+	}
+	.catalog__search input:focus-visible {
+		outline: 2px solid var(--chocolate);
+		outline-offset: 0;
+		border-color: var(--chocolate);
+	}
+	.catalog__clear {
+		position: absolute;
+		right: 2px;
+		top: 50%;
+		transform: translateY(-50%);
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+	}
+	.catalog__clear[hidden] {
+		display: none;
+	}
+	/* Quick searches open over the chips (an overlay: nothing below them moves when they close). */
+	.catalog__suggest {
+		position: absolute;
+		top: 100%;
+		left: -6px;
+		right: -6px;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 10px 6px 12px;
+		background: var(--marfil);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.catalog__suggest[hidden] {
+		display: none;
+	}
+	.catalog__suggest > span {
+		flex: none;
+		font-size: 13px;
+		color: var(--cacao);
+	}
+	.catalog__suggest-list {
+		display: flex;
+		gap: 8px;
+	}
+	/* Chips scroll sideways from edge to edge of the screen, starting at the container's edge. */
+	.catalog__cats {
+		margin-inline: calc(50% - 50vw);
+		padding-inline: calc(50vw - 50%);
+		overflow-x: auto;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+	.catalog__cats::-webkit-scrollbar,
+	.catalog__suggest::-webkit-scrollbar {
+		display: none;
+	}
+	.catalog__cats ul {
+		display: flex;
+		gap: 8px;
+		width: max-content;
+		padding: 12px 0 14px;
+	}
+	.catalog__chip {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 1px solid var(--taupe);
+		background: var(--marfil);
+		font-size: 14px;
+		white-space: nowrap;
+		transition:
+			background-color var(--dur-ui) ease,
+			color var(--dur-ui) ease,
+			border-color var(--dur-ui) ease;
+	}
+	.catalog__chip:hover {
+		border-color: var(--chocolate);
+	}
+	.catalog__chip[aria-current='true'] {
+		background: var(--chocolate);
+		border-color: var(--chocolate);
+		color: var(--marfil);
+	}
+	/* Quick searches: 36 px boxes, with the gap around them they still give a 44 px target. */
+	.catalog__chip--small {
+		position: relative;
+		min-height: 36px;
+		padding: 0 14px;
+		font-size: 13px;
+	}
+	.catalog__chip--small::after {
+		content: '';
+		position: absolute;
+		inset: -4px 0;
+	}
+
+	/* ---------- Sections ---------- */
+	.cat {
+		padding-top: 56px;
+		scroll-margin-top: calc(var(--catalog-top) + 1px);
+	}
+	/* Lists off screen skip style and layout until they come near (their last size is remembered).
+	   On the list, not the section: containment on the section would stop the photo from sticking. */
+	.cat__items {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 560px;
+	}
+	.cat[hidden] {
+		display: none;
+	}
+	.cat__photo {
+		margin: 0 0 28px;
+		height: 220px;
+		background: var(--arena);
+	}
+	.cat__photo :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.cat__title {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+		line-height: 1.15;
+		outline: 0;
+	}
+	.cat__title::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--caqui);
+	}
+	.cat__items {
+		margin-top: 12px;
+	}
+
+	/* ---------- Rows: name, description, price (+ unit) and the square "+" ---------- */
+	.item {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		grid-template-areas:
+			'name price control'
+			'desc price control';
+		align-items: start;
+		gap: 4px 20px;
+		padding: 18px 0;
+		border-bottom: 1px solid var(--caqui);
+	}
+	.item[hidden] {
+		display: none;
+	}
+	.item__name {
+		grid-area: name;
+		font-family: var(--font-body);
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.5;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+	.item__name :global(.item__open) {
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		text-align: left;
+	}
+	/* The whole row opens the product sheet; the "+" / "− n +" sit above that layer. */
+	.item__name :global(.item__open)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.item__name :global(.item__open:focus-visible) {
+		outline: none;
+	}
+	.item:has(:global(.item__open:focus-visible)) {
+		outline: 2px solid var(--chocolate);
+		outline-offset: 4px;
+	}
+	.item__desc {
+		grid-area: desc;
+		font-size: 14px;
+		line-height: 1.6;
+		color: var(--cacao);
+	}
+	.item__price {
+		grid-area: price;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 2px;
+		padding-top: 1px;
+		text-align: right;
+		white-space: nowrap;
+	}
+	.item__amount {
+		font-size: 14px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		font-variant-numeric: tabular-nums;
+	}
+	.item__amount small {
+		font-size: 12px;
+		font-weight: 400;
+		letter-spacing: 0;
+		color: var(--cacao);
+	}
+	.item__unit {
+		font-size: 12px;
+		color: var(--cacao);
+	}
+	.item__control {
+		grid-area: control;
+		position: relative;
+		z-index: 1;
+		margin-top: -10px;
+	}
+	.item__control:empty {
+		display: none;
+	}
+	:global(mark) {
+		background: var(--arena);
+		color: inherit;
+	}
+
+	/* "+" (square, chocolate border) and "− n +" (solid chocolate): in the rows, the sheet and the order panel. */
+	.catalog :global(.add),
+	:global(.qty button) {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		color: inherit;
+		transition:
+			background-color var(--dur-ui) ease,
+			color var(--dur-ui) ease;
+	}
+	.catalog :global(.add) {
+		border: 1px solid var(--chocolate);
+		color: var(--chocolate);
+		background: var(--marfil);
+	}
+	.catalog :global(.add:hover) {
+		background: var(--chocolate);
+		color: var(--marfil);
+	}
+	:global(.qty) {
+		display: inline-flex;
+		align-items: center;
+		background: var(--chocolate);
+		color: var(--marfil);
+	}
+	:global(.qty button:hover:not(:disabled)) {
+		background: var(--cacao);
+	}
+	:global(.qty button:disabled) {
+		opacity: 0.45;
+		cursor: default;
+	}
+	:global(.qty button:focus-visible),
+	.catalog :global(.add:focus-visible) {
+		outline: 2px solid var(--chocolate);
+		outline-offset: 2px;
+	}
+	:global(.qty output),
+	:global(.qty input) {
+		min-width: 32px;
+		text-align: center;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+	}
+	:global(.qty input) {
+		width: 64px;
+		height: 44px;
+		border: 0;
+		background: var(--marfil);
+		color: var(--chocolate);
+		font-size: 15px;
+		-moz-appearance: textfield;
+		appearance: textfield;
+	}
+	:global(.qty input::-webkit-inner-spin-button),
+	:global(.qty input::-webkit-outer-spin-button) {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+	:global(.qty input:focus-visible) {
+		outline: 2px solid var(--cacao);
+		outline-offset: -2px;
+	}
+	:global(.qty.qty--large) {
+		border: 1px solid var(--chocolate);
+	}
+	:global(.qty.qty--large button) {
+		width: 48px;
+		height: 48px;
+	}
+	:global(.qty.qty--large input) {
+		height: 48px;
+	}
+
+	.catalog__empty {
+		padding: 56px 0 24px;
+		display: grid;
+		gap: 10px;
+	}
+	.catalog__empty[hidden] {
+		display: none;
+	}
+	.catalog__empty-title {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: 1.75rem;
+	}
+	.catalog__empty .catalog__suggest-list {
+		flex-wrap: wrap;
+		margin-top: 8px;
+	}
+
+	/* ---------- Desktop: the list on the left, the category photo sticky on the right (as in Fecafe) ---------- */
+	@media (min-width: 900px) {
+		.cat {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+			gap: 0 64px;
+			align-items: start;
+		}
+		.cat__photo {
+			order: 2;
+			position: sticky;
+			top: calc(var(--catalog-top) + 24px);
+			height: min(calc(100svh - var(--catalog-top) - 48px), 680px);
+			margin: 0;
+		}
+		.cat__body {
+			order: 1;
+		}
+		/* While searching the photos step aside and the list keeps a readable width. */
+		.catalog:global(.is-searching) .cat {
+			display: block;
+			max-width: 760px;
+		}
+	}
+	.catalog:global(.is-searching) .cat__photo {
+		display: none;
+	}
+	@media (max-width: 899px) {
+		.cat__photo {
+			margin-inline: calc(-1 * (100vw - 100%) / 2);
+		}
+	}
+	@media (max-width: 575px) {
+		.catalog__head {
+			padding-top: 36px;
+		}
+		.catalog__cover {
+			width: 100%;
+			margin-top: 20px;
+		}
+		.catalog__bar {
+			padding-top: 10px;
+		}
+		.catalog__cats ul {
+			padding: 10px 0 10px;
+		}
+		.cat {
+			padding-top: 40px;
+		}
+		/* Phones: name, price and description stacked on the left; the control on the right. */
+		.item {
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas:
+				'name control'
+				'price control'
+				'desc desc';
+			gap: 4px 14px;
+		}
+		.item__price {
+			flex-direction: row;
+			align-items: baseline;
+			gap: 8px;
+			text-align: left;
+		}
+		.item__control {
+			margin-top: 0;
+		}
+	}
+
+	/* ---------- Order bar (chocolate, bottom), toast with "Deshacer" ---------- */
+	.order-bar {
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 60;
+		background: var(--chocolate);
+		color: var(--marfil);
+		padding-bottom: env(safe-area-inset-bottom, 0px);
+	}
+	.order-bar[hidden] {
+		display: none;
+	}
+	.order-bar__button {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		width: min(var(--container), 100% - 2 * var(--pad-x));
+		min-height: 64px;
+		margin-inline: auto;
+		font-size: var(--fs-label);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+	}
+	.order-bar__button:focus-visible {
+		outline-offset: -4px;
+	}
+	.order-bar__count {
+		display: grid;
+		place-items: center;
+		min-width: 28px;
+		height: 28px;
+		padding: 0 6px;
+		background: var(--marfil);
+		color: var(--chocolate);
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: 0;
+	}
+	.order-bar__total {
+		margin-left: auto;
+		font-size: 15px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		font-variant-numeric: tabular-nums;
+	}
+	.order-bar__button:hover .order-bar__label {
+		text-decoration: underline;
+		text-underline-offset: 6px;
+	}
+	/* Keep the footer, WhatsApp and back-to-top clear of the bar. */
+	:global(html.has-order body) {
+		padding-bottom: 64px;
+	}
+	:global(html.has-order .float-wa) {
+		bottom: 88px;
+	}
+	:global(html.has-order .scroll-top) {
+		bottom: 156px;
+	}
+	.toast-region {
+		position: fixed;
+		left: 50%;
+		bottom: 24px;
+		z-index: 70;
+		width: min(560px, 100% - 32px);
+		transform: translateX(-50%);
+		pointer-events: none;
+	}
+	:global(html.has-order) .toast-region {
+		bottom: 88px;
+	}
+	.toast {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: fit-content;
+		max-width: 100%;
+		margin-inline: auto;
+		min-height: 48px;
+		padding: 4px 4px 4px 18px;
+		background: var(--chocolate);
+		color: var(--marfil);
+		font-size: 14px;
+		pointer-events: auto;
+		box-shadow: 0 0 0 1px var(--marfil-70);
+	}
+	.toast[hidden] {
+		display: none;
+	}
+	.toast span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.toast__undo {
+		flex: none;
+		min-height: 40px;
+		padding: 0 14px;
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.toast__undo[hidden] {
+		display: none;
+	}
+	@media (max-width: 575px) {
+		:global(html.has-order .float-wa) {
+			bottom: 80px;
+		}
+		/* Left of the WhatsApp circle (16 + 56 + 12 px). */
+		.toast-region {
+			left: 16px;
+			right: 84px;
+			width: auto;
+			transform: none;
+		}
+		.toast {
+			margin-inline: 0;
+		}
+		:global(html.has-order) .toast-region {
+			bottom: 80px;
+		}
+	}
+
+	/* ---------- Sheets: product and order (<dialog>: bottom sheet on phones, centered window on desktop) ---------- */
+	.sheet {
+		width: min(560px, 100% - 32px);
+		max-width: none;
+		max-height: min(88dvh, 760px);
+		margin: auto;
+		padding: 0;
+		border: 0;
+		background: var(--marfil);
+		color: var(--chocolate);
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+	.sheet[open] {
+		animation: sheet-in 0.2s ease-out;
+	}
+	.sheet::backdrop {
+		background: rgb(46 28 18 / 0.55);
+	}
+	.sheet--order {
+		width: min(640px, 100% - 32px);
+	}
+	@keyframes sheet-in {
+		from {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.sheet[open] {
+			animation: none;
+		}
+	}
+	:global(html.sheet-open) {
+		overflow: hidden;
+	}
+	.sheet__inner {
+		display: grid;
+		gap: 14px;
+		padding: 16px 28px 28px;
+	}
+	.sheet__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 44px;
+	}
+	.sheet__kicker {
+		font-size: var(--fs-label);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+		color: var(--cacao);
+	}
+	.sheet__close {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin-right: -12px;
+		flex: none;
+	}
+	.sheet__close:hover {
+		background: var(--arena);
+	}
+	.sheet__title {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: clamp(1.75rem, 3vw, 2.25rem);
+		line-height: 1.15;
+		outline: 0;
+	}
+	.sheet__price {
+		font-size: 16px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		font-variant-numeric: tabular-nums;
+	}
+	.sheet__price :global(small) {
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: 0;
+		color: var(--cacao);
+	}
+	.sheet__desc {
+		color: var(--cacao);
+	}
+	.sheet__foot {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 10px;
+	}
+	.sheet__add {
+		flex: 1;
+		min-height: 50px;
+		padding: 0 18px;
+		background: var(--chocolate);
+		color: var(--marfil);
+		font-size: 13px;
+		letter-spacing: 0.06em;
+		font-variant-numeric: tabular-nums;
+		transition: background-color var(--dur-ui) ease;
+	}
+	.sheet__add:hover {
+		background: var(--cacao);
+	}
+	@media (max-width: 575px) {
+		.sheet,
+		.sheet--order {
+			width: 100%;
+			max-height: 92dvh;
+			margin: auto 0 0;
+		}
+		.sheet__inner {
+			padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+		}
+		/* Phones: the button gets its own full-width line, so "Agregar 100 · RD$ 17,500" never wraps. */
+		.sheet__foot {
+			flex-wrap: wrap;
+		}
+		.sheet__add {
+			flex-basis: 100%;
+			white-space: nowrap;
+		}
+	}
+
+	/* Crop side (a class, not a style attribute: the Content-Security-Policy blocks inline styles). */
+	.cat__photo :global(.cat__img--izquierda) {
+		object-position: 30% 50%;
+	}
+	.cat__photo :global(.cat__img--derecha) {
+		object-position: 70% 50%;
+	}
+
+	/* ---------- Footer (no links to the website) ---------- */
+	.catalog-footer {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		padding: 56px var(--pad-x) 64px;
+		border-top: 1px solid var(--caqui);
+		text-align: center;
+		font-size: 12px;
+		color: var(--cacao);
+	}
+	.catalog-footer :global(.logo),
+	.catalog-footer :global(.logo svg) {
+		display: block;
+		height: 40px;
+		width: auto;
+		color: var(--logo-dark);
+	}
+
+	/* Order panel */
+	.lines {
+		display: grid;
+	}
+	.lines :global(li) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		align-items: center;
+		gap: 8px 16px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--caqui);
+	}
+	.lines :global(.line__name) {
+		display: block;
+		font-size: 12px;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		line-height: 1.5;
+	}
+	.lines :global(.line__unit) {
+		display: block;
+		font-size: 13px;
+		color: var(--cacao);
+	}
+	.lines :global(.qty input) {
+		width: 56px;
+	}
+	/* Same width on every line so the quantity boxes line up ("desde RD$ 28,000" is the longest). */
+	.lines :global(.line__amount) {
+		min-width: 136px;
+		text-align: right;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.lines :global(.line__amount small) {
+		font-size: 12px;
+		font-weight: 400;
+		color: var(--cacao);
+	}
+	.order__total {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding-top: 4px;
+		font-size: 17px;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+	}
+	.order__note {
+		font-size: 13px;
+		line-height: 1.6;
+		color: var(--cacao);
+	}
+	.order__form {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		margin-top: 12px;
+		padding-top: 20px;
+		border-top: 1px solid var(--caqui);
+	}
+	.order__form-title {
+		grid-column: 1 / -1;
+		font-size: var(--fs-label);
+		font-weight: 500;
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+	}
+	.ofield {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.ofield--full {
+		grid-column: 1 / -1;
+	}
+	.ofield label {
+		font-size: 14px;
+		font-weight: 500;
+	}
+	.ofield__opt {
+		font-weight: 400;
+		color: var(--cacao);
+	}
+	.ofield input,
+	.ofield textarea {
+		width: 100%;
+		min-height: 48px;
+		padding: 0 14px;
+		border: 1px solid var(--cacao);
+		background: var(--marfil);
+		color: var(--chocolate);
+		font-size: 15px;
+	}
+	.ofield textarea {
+		padding: 12px 14px;
+		resize: vertical;
+	}
+	.ofield input:focus-visible,
+	.ofield textarea:focus-visible {
+		outline: 2px solid var(--chocolate);
+		outline-offset: 0;
+		border-color: var(--chocolate);
+	}
+	.ofield [aria-invalid='true'] {
+		border: 2px solid var(--chocolate);
+	}
+	/* Errors are told by text and a thicker border (the palette has no red), as in the quote form. */
+	.ofield__error {
+		display: flex;
+		gap: 6px;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+	.ofield__error[hidden] {
+		display: none;
+	}
+	.ofield__error::before {
+		content: '!';
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		margin-top: 1px;
+		background: var(--chocolate);
+		color: var(--marfil);
+		font-size: 11px;
+	}
+	.order__actions {
+		grid-column: 1 / -1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-top: 4px;
+	}
+	.order__actions--center {
+		justify-content: center;
+	}
+	.obtn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		min-height: 48px;
+		padding: 0 22px;
+		border: 1px solid transparent;
+		font-size: 13px;
+		letter-spacing: 0.04em;
+		transition:
+			background-color var(--dur-ui) ease,
+			color var(--dur-ui) ease;
+	}
+	.obtn--solid {
+		background: var(--chocolate);
+		border-color: var(--chocolate);
+		color: var(--marfil);
+	}
+	.obtn--solid:hover {
+		background: var(--cacao);
+		border-color: var(--cacao);
+	}
+	.obtn--outline {
+		border-color: var(--taupe);
+	}
+	.obtn--outline:hover {
+		background: var(--chocolate);
+		border-color: var(--chocolate);
+		color: var(--marfil);
+	}
+	.obtn--text {
+		padding: 0 4px;
+		text-decoration: underline;
+		text-decoration-color: var(--caqui);
+		text-underline-offset: 6px;
+	}
+	.obtn--text:hover {
+		text-decoration-color: currentColor;
+	}
+	.order-done {
+		display: grid;
+		justify-items: center;
+		gap: 16px;
+		padding: 16px 0 8px;
+		text-align: center;
+	}
+	.order-done[hidden],
+	.order[hidden] {
+		display: none;
+	}
+	.order {
+		display: grid;
+		gap: 14px;
+	}
+	.order-done__title {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 300;
+		font-size: clamp(1.625rem, 3vw, 2rem);
+		line-height: 1.2;
+		max-width: 22ch;
+		outline: 0;
+	}
+	@media (max-width: 575px) {
+		.order__form {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.lines :global(li) {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+		.lines :global(.line__info) {
+			grid-column: 1 / -1;
+		}
+		.lines :global(.qty) {
+			justify-self: start;
+		}
+		.lines :global(.line__amount) {
+			min-width: 0;
+		}
+		.order__actions {
+			flex-direction: column-reverse;
+			align-items: stretch;
+		}
+	}
+</style>

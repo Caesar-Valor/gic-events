@@ -83,12 +83,19 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 - [ ] Fotos y videos reales de la galería. Mientras tanto se usan 6 fotos del sitio actual (`src/data/gallery.ts`).
 - [ ] Confirmar la categoría de cada foto (Bodas, Eventos sociales, Corporativos): las actuales son provisionales. La galería usa por ahora las 8 fotos de la propuesta (`src/data/gallery.ts`).
 
-## Catálogo (Fase 7)
+## Catálogo (Fase 7, cotización 003-2026)
 
-- [ ] Lista de productos por categoría con precios y fotos
-- [ ] Número de WhatsApp para pedidos (¿el mismo 829-562-4787?)
-- [ ] ¿Horario y ubicación en el catálogo?
-- [ ] ¿Panel administrativo para editar productos? (extra no aprobado todavía)
+El catálogo (`/catalogo`, `/en/catalog`) está hecho con **29 productos y precios de ejemplo** en 6 categorías (`src/data/catalogo.ts`).
+Mientras `demo: true`, la página muestra el aviso «Productos y precios de ejemplo…» y no se indexa en Google (`noindex`).
+
+- [ ] **Lista real de productos:** nombre, descripción corta, precio en RD$ y unidad (c/u, por persona, la docena, por set o por evento) de cada uno, por categoría. Indicar cuáles son precio «desde». Con la lista real se cambia `demo` a `false`.
+- [ ] **Una foto por producto** (hoy hay una por categoría, tomadas de la galería). Si no hay foto de cada uno, al menos una buena foto por categoría.
+- [ ] **Número de WhatsApp que recibe los pedidos:** hoy usa el del sitio (829-562-4787). Confirmar o enviar otro.
+- [ ] **Qué incluyen los precios:** ITBIS, transporte y montaje. Hoy la nota dice «Precios de alquiler por evento. Transporte, montaje e ITBIS se confirman por WhatsApp.» Confirmar o corregir.
+- [ ] **Horario de atención con días** (el sitio muestra «8:00 a.m. – 5:00 p.m.» sin días): para decir cuándo se responden los pedidos.
+- [ ] **Panel para editar productos:** extra de RD$3,000, **no aprobado**. Sin él, los cambios de productos y precios los hace el desarrollador en `src/data/catalogo.ts`.
+- [ ] **QR con el dominio final:** `docs/catalogo-qr.svg` / `.png` apuntan hoy a la vista previa (`https://caesar-valor.github.io/gic-events/catalogo`). Al publicar en gicevents.com.do, regenerarlo con `CATALOGO_URL=https://gicevents.com.do/catalogo npm run qr` antes de imprimirlo.
+- [ ] **Aprobar los textos del catálogo** (`catalog.*` en los diccionarios, revisión en `docs/traduccion-revision.md`), sobre todo el mensaje de WhatsApp y las búsquedas rápidas (Sillas, Centro de mesa, Arco, Baby shower, Luces).
 
 ## Ajustes de diseño después de la fase E (pendientes de aprobar con el cliente)
 

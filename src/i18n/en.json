@@ -252,7 +252,8 @@
     "messages": {
       "home": "Hi GIC Events, I saw your website and would like information about my event.",
       "team": "Hi GIC Events, I met your team on your website and would like information about my event.",
-      "request": "Hi GIC Events, I would rather tell you about my event here."
+      "request": "Hi GIC Events, I would rather tell you about my event here.",
+      "catalog": "Hi GIC Events, I saw your catalog and would like information about my event."
     }
   },
   "team": {
@@ -468,6 +469,96 @@
     "footer": {
       "connect": "Shall we talk?",
       "backToTop": "Back to top"
+    }
+  },
+  "catalog": {
+    "metaTitle": "Rental and decor catalog",
+    "metaDescription": "GIC Events catalog for your event in the Dominican Republic: furniture, linens, tableware, floral design, lighting and packages. Build your order and send it by WhatsApp.",
+    "brand": "GIC Events",
+    "title": "Catalog",
+    "demoNotice": "Sample products and prices. The final catalog will be completed with GIC’s information.",
+    "whatsapp": "WhatsApp",
+    "whatsappLabel": "Message GIC Events on WhatsApp",
+    "searchLabel": "Search the catalog",
+    "searchPlaceholder": "Search chairs, flowers, lights…",
+    "clearSearch": "Clear the search",
+    "tryWith": "Try",
+    "suggestions": [
+      "Chairs",
+      "Centerpiece",
+      "Arch",
+      "Baby shower",
+      "Lights"
+    ],
+    "categoriesLabel": "Catalog categories",
+    "resultsOne": "1 product",
+    "resultsMany": "{n} products",
+    "resultsNone": "No results",
+    "empty": "We found nothing for “{q}”.",
+    "emptyHint": "Try another word or one of these:",
+    "from": "from",
+    "units": {
+      "unidad": "each",
+      "persona": "per person",
+      "docena": "per dozen",
+      "set": "per set",
+      "evento": "per event"
+    },
+    "addLabel": "Add {name}",
+    "addMoreLabel": "Add one more: {name}",
+    "removeLabel": "Remove one: {name}",
+    "qtyLabel": "Quantity of {name}",
+    "inOrder": "{n} in your order",
+    "close": "Close",
+    "quantity": "Quantity",
+    "less": "One less",
+    "more": "One more",
+    "add": "Add",
+    "addCount": "Add {n}",
+    "orderBar": "View my order",
+    "orderTitle": "Your order",
+    "unitPrice": "{price} {unit}",
+    "total": "Estimated total",
+    "priceNote": "Rental prices per event. Delivery, setup and ITBIS (sales tax) are confirmed on WhatsApp.",
+    "detailsTitle": "Event details",
+    "fields": {
+      "name": "Your name",
+      "date": "Event date",
+      "place": "Venue or city",
+      "guests": "Number of guests",
+      "notes": "Notes"
+    },
+    "optional": "(optional)",
+    "errors": {
+      "name": "Write your name.",
+      "date": "Choose the event date.",
+      "datePast": "That date has passed: choose a future date.",
+      "guests": "Write a valid number of guests."
+    },
+    "clear": "Clear",
+    "send": "Send by WhatsApp",
+    "thanksTitle": "Thank you! We will reply on WhatsApp",
+    "thanksText": "If WhatsApp did not open, tap the button below.",
+    "reopen": "Open WhatsApp again",
+    "backToOrder": "Back to my order",
+    "clearOrder": "Clear the order",
+    "toastAdded": "Added: {item}",
+    "toastCleared": "Order cleared",
+    "toastEmpty": "Your order is empty",
+    "toastUndone": "Done, it is back",
+    "toastDone": "Order cleared. Thank you!",
+    "undo": "Undo",
+    "noJs": "To order, message us on WhatsApp with the products you would like.",
+    "noJsLink": "Message us on WhatsApp",
+    "message": {
+      "intro": "Hi GIC Events, I would like a quote for this order:",
+      "line": "• {q} × {name} — {price}",
+      "total": "Estimated total: {total}",
+      "date": "Event date: {date}",
+      "place": "Venue: {place}",
+      "guests": "Guests: {guests}",
+      "name": "Name: {name}",
+      "notes": "Notes: {notes}"
     }
   }
 }

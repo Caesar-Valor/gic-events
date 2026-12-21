@@ -1,7 +1,7 @@
 import {BUSINESS} from '../config';
 
 /** Pages that open WhatsApp with their own first message. */
-export type WhatsappContext = 'home' | 'team' | 'request';
+export type WhatsappContext = 'home' | 'team' | 'request' | 'catalog';
 
 /** wa.me link, optionally with the message already written. */
 export const whatsappUrl = (text?: string) =>

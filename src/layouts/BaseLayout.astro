@@ -19,13 +19,14 @@ interface Props {
 	title?: string;
 	description?: string;
 	ogImage?: string;
-	/** The page starts with a full-bleed photo (home hero): the header is transparent over it. */
+	/** "catalog": the catalog's own header (logo, ES/EN, WhatsApp), no site footer or mobile menu: it does not link to the site. */
+	header?: 'site' | 'catalog';
 	/** Error pages: robots noindex, no canonical or language alternates. */
 	noindex?: boolean;
 	/** First WhatsApp message (floating button and footer) written for this page. */
 	whatsapp?: WhatsappContext;
 }
-const {title, description, ogImage = withBase('/og-image.jpg'), noindex: pageNoindex = false, whatsapp = 'home'} = Astro.props;
+const {title, description, ogImage = withBase('/og-image.jpg'), header = 'site', noindex: pageNoindex = false, whatsapp = 'home'} = Astro.props;
 // Cloudflare Web Analytics (no cookies, no personal data): only when the token is configured.
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 // Preview copies (e.g. GitHub Pages) must not be indexed: the real site is the client's domain.
@@ -73,14 +74,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 	<body>
 		<LogoSprite />
 		<a class="skip-link" href="#main">{t.a11y.skipToContent}</a>
-		<Header locale={locale} />
+		<Header locale={locale} variant={header} />
 		<div class="header-spacer" aria-hidden="true" />
 		<main id="main" tabindex="-1">
 			<slot />
 		</main>
-		<Footer locale={locale} whatsapp={whatsapp} />
+		{header === 'site' ? <Footer locale={locale} whatsapp={whatsapp} /> : <slot name="footer" />}
 		<slot name="overlays" />
 		<FloatingActions locale={locale} whatsapp={whatsapp} />
-		<MobileMenu locale={locale} />
+		{header === 'site' && <MobileMenu locale={locale} />}
 	</body>
 </html>

@@ -4,15 +4,20 @@
  * Light logo on the left; on the right the section links in small spaced capitals, the language switcher and "Cotizar evento".
  * Below 860 px: logo + "Menú" with three lines, which opens MobileMenu (full-screen chocolate panel).
  * BaseLayout always adds a spacer under it, so the hero starts below the bar (as in the reference).
+ * variant="catalog" (the catalog page, phase 7): same bar with only the logo (not a link), ES/EN and a WhatsApp button.
+ * The catalog is a separate product: nothing in it links to the website and the website does not link to it.
  */
 import {routePath, sectionHref, useTranslations, type Locale} from '../i18n/utils';
+import {whatsappUrl} from '../lib/whatsapp';
+import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 
 interface Props {
 	locale: Locale;
+	variant?: 'site' | 'catalog';
 }
-const {locale} = Astro.props;
+const {locale, variant = 'site'} = Astro.props;
 const t = useTranslations(locale);
 const links = [
 	{href: sectionHref('about', locale), label: t.nav.about},
@@ -27,20 +32,40 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 ---
 
 <header class="header" data-header>
-	<a href={routePath('home', locale)} class="header__logo"><Logo label={t.a11y.home} /></a>
-	<nav class="header__nav" aria-label={t.a11y.mainNav}>
-		<ul>
-			{links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
-		</ul>
-	</nav>
-	<div class="header__actions">
-		<LanguageSwitcher locale={locale} class="header__lang" />
-		<a href={sectionHref('quote', locale)} class="header__cta">{t.nav.cta}</a>
-		<button type="button" class="header__menu" data-menu-open aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
-			<span>{t.nav.menu}</span>
-			<span class="header__burger" aria-hidden="true"><i></i><i></i><i></i></span>
-		</button>
-	</div>
+	{
+		variant === 'catalog' ? (
+			<span class="header__logo"><Logo label={t.meta.siteName} /></span>
+		) : (
+			<a href={routePath('home', locale)} class="header__logo"><Logo label={t.a11y.home} /></a>
+		)
+	}
+	{
+		variant === 'catalog' ? (
+			<div class="header__actions header__actions--catalog">
+				<LanguageSwitcher locale={locale} class="header__lang-catalog" />
+				<a href={whatsappUrl(t.floating.messages.catalog)} class="header__cta header__wa" target="_blank" rel="noopener noreferrer" aria-label={t.catalog.whatsappLabel}>
+					<Icon name="whatsapp" size={18} />
+					<span class="header__wa-text">{t.catalog.whatsapp}</span>
+				</a>
+			</div>
+		) : (
+			<>
+				<nav class="header__nav" aria-label={t.a11y.mainNav}>
+					<ul>
+						{links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+					</ul>
+				</nav>
+				<div class="header__actions">
+					<LanguageSwitcher locale={locale} class="header__lang" />
+					<a href={sectionHref('quote', locale)} class="header__cta">{t.nav.cta}</a>
+					<button type="button" class="header__menu" data-menu-open aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+						<span>{t.nav.menu}</span>
+						<span class="header__burger" aria-hidden="true"><i></i><i></i><i></i></span>
+					</button>
+				</div>
+			</>
+		)
+	}
 </header>
 
 <style>
@@ -116,6 +141,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 	}
 	.header__cta {
 		padding: 0 18px;
+		white-space: nowrap;
 		border: 1px solid var(--marfil-70);
 		transition:
 			background-color var(--dur-ui) ease,
@@ -141,15 +167,38 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		background: currentColor;
 	}
 
+	/* Catalog variant: ES/EN and WhatsApp stay visible at every width. */
+	.header__wa {
+		gap: 10px;
+	}
+
 	@media (max-width: 1099px) {
 		.header__nav ul {
 			gap: 22px;
 		}
 	}
+	@media (max-width: 575px) {
+		.header {
+			gap: 12px;
+		}
+		.header__actions--catalog {
+			gap: 14px;
+		}
+		/* Phones: WhatsApp keeps its icon (the link keeps its full name in aria-label). */
+		.header__wa {
+			flex: none;
+			padding: 0;
+			width: 44px;
+			justify-content: center;
+		}
+		.header__wa-text {
+			display: none;
+		}
+	}
 	@media (max-width: 859px) {
 		.header__nav,
 		.header__actions :global(.header__lang),
-		.header__cta {
+		.header__cta:not(.header__wa) {
 			display: none;
 		}
 		.header__menu {
