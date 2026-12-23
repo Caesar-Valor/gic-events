@@ -2,9 +2,9 @@
 /**
  * Testimonials, told like the reference video (sections 9 and 11):
  * - the first couple: their photo in an oval (drifting slightly while scrolling), the fragment in thin capitals, the full
- *   text and their names in script;
+ *   text and their names in Outfit (.t-accent);
  * - a wide photo with "Explora la galería →" under it (to the gallery that follows);
- * - the second couple: their text in italics over a darkened photo, names in script.
+ * - the second couple: their text in italics over a darkened photo, names in Outfit.
  * TODO(cliente): confirm the fragments and the permission to show each couple's photo next to their words (PENDIENTES.md).
  */
 import {Image} from 'astro:assets';
@@ -33,7 +33,7 @@ const st = t.home.stories;
 			<p class="t-section story__highlight">“{first.highlight}”</p>
 			<p class="story__text">{first.text}</p>
 		</blockquote>
-		<figcaption class="t-script story__names">{first.name}</figcaption>
+		<figcaption class="t-accent story__names">{first.name}</figcaption>
 	</figure>
 
 	<div class="story-wide">
@@ -52,7 +52,7 @@ const st = t.home.stories;
 					<blockquote class="story-dark__quote">
 						<p>{second.text}</p>
 					</blockquote>
-					<figcaption class="t-script story-dark__names">{second.name}</figcaption>
+					<figcaption class="t-accent story-dark__names">{second.name}</figcaption>
 				</div>
 			</figure>
 		)
@@ -100,7 +100,7 @@ const st = t.home.stories;
 		hyphens: auto;
 	}
 	.story__names {
-		color: var(--cacao);
+		color: var(--taupe);
 	}
 
 	.story-wide {
@@ -145,7 +145,7 @@ const st = t.home.stories;
 	}
 	/* Functional veil: keeps the italic text readable over the photo. */
 	.story-dark__veil {
-		background: rgb(46 28 18 / 0.62);
+		background: rgb(84 72 59 / 0.82);
 	}
 	.story-dark__body {
 		position: relative;

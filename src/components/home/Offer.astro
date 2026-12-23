@@ -2,10 +2,10 @@
 /**
  * #lo-que-hacemos (reference video, section 8): a photo that stays fixed while marfil cards (Bodas, Eventos sociales,
  * Corporativos) scroll over it, alternating left and right. The fixed photo is a sticky element (not background-attachment:
- * fixed, which phones ignore). Each card: a word in script, the title in thin capitals, the text and "Cotizar este evento →",
+ * fixed, which phones ignore). Each card: an accent word in Outfit (.t-accent), the title in thin capitals, the text and "Cotizar este evento →",
  * which preselects the event type in the quote form (event `quote:service`, also kept in sessionStorage); social events
  * cover several types, so the form only notes the group.
- * TODO(cliente): approve the script words (dictionaries: whatWeDo.items[].script).
+ * TODO(cliente): approve the accent words (dictionaries: whatWeDo.items[].accent).
  */
 import {Image} from 'astro:assets';
 import {fill, SECTIONS, sectionHref, useTranslations, type Locale} from '../../i18n/utils';
@@ -31,7 +31,7 @@ const TYPES: Record<string, EventType | null> = {bodas: 'boda', sociales: null, 
 		{
 			w.items.map((item, i) => (
 				<article class:list={['offer__card', i % 2 === 1 && 'is-right']} aria-labelledby={`offer-${item.id}`}>
-					<p class="t-script offer__script" aria-hidden="true">{item.script}</p>
+					<p class="t-accent offer__accent" aria-hidden="true">{item.accent}</p>
 					<h3 class="t-card" id={`offer-${item.id}`}>{item.title}</h3>
 					<p class="offer__text">{item.text}</p>
 					<a
@@ -99,9 +99,9 @@ const TYPES: Record<string, EventType | null> = {bodas: 'boda', sociales: null, 
 	.offer__card.is-right {
 		align-self: flex-end;
 	}
-	.offer__script {
-		margin-bottom: -26px;
-		color: var(--cacao);
+	.offer__accent {
+		margin-bottom: -8px;
+		color: var(--taupe);
 	}
 	.offer__text {
 		font-size: var(--fs-body-sm);

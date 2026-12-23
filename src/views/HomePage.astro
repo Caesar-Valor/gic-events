@@ -2,8 +2,8 @@
 /**
  * Home page, shared by / (es) and /en/ (en). Layout, rhythm and motion follow the reference video the owner chose
  * (docs/rediseno/referencia-video/), with GIC's palette, photos, video and texts:
- * hero (video) → intro band (H1 + changing word) → about (collage) → team → figures + work video (cacao) →
- * what we do (cards over a fixed photo) → services (arena) → testimonials → gallery → manifesto → Instagram → quote.
+ * hero (video) → intro band (H1 + changing word) → about (collage) → team (photo over a taupe band) → work video (hidden while VIDEO_URL is empty) →
+ * what we do (cards over a fixed photo) → services (lino) → testimonials → gallery → manifesto → Instagram → quote.
  * Motion: the hero entrance, the changing word, the fixed photo of the cards and a slow parallax on a few photos
  * (data-parallax). Everything stops with prefers-reduced-motion.
  */
@@ -15,11 +15,11 @@ import Instagram from '../components/home/Instagram.astro';
 import Intro from '../components/home/Intro.astro';
 import Manifesto from '../components/home/Manifesto.astro';
 import Offer from '../components/home/Offer.astro';
-import Proof from '../components/home/Proof.astro';
 import Services from '../components/home/Services.astro';
 import Stories from '../components/home/Stories.astro';
 import Team from '../components/home/Team.astro';
 import QuoteSection from '../components/QuoteSection.astro';
+import WorkVideo from '../components/WorkVideo.astro';
 import {HERO_VIDEO} from '../config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {withBase, type Locale} from '../i18n/utils';
@@ -37,7 +37,7 @@ const {locale} = Astro.props;
 	<Intro locale={locale} />
 	<About locale={locale} />
 	<Team locale={locale} />
-	<Proof locale={locale} />
+	<WorkVideo locale={locale} />
 	<Offer locale={locale} />
 	<Services locale={locale} />
 	<Stories locale={locale} />

@@ -2,7 +2,7 @@
 /**
  * #cotizar — the quote block, shared by the home (h2) and /nueva-solicitud · /en/request (h1).
  * Left: title, short phrase and the contact list (WhatsApp, e-mail, hours) separated by taupe lines.
- * Right: the 3-step form on a marfil panel (QuoteForm.astro), on the arena band. The monogram pattern (white 18 %)
+ * Right: the 3-step form on a marfil panel (QuoteForm.astro), on the lino band. The monogram pattern (taupe 14 %)
  * fills the area around the panel only (to the section edges, never behind the title or the texts on the left).
  */
 import {BUSINESS} from '../config';
@@ -21,7 +21,7 @@ const q = t.quote;
 const Title = as === 'page' ? 'h1' : 'h2';
 ---
 
-<section class="section quote band-arena" id={SECTIONS.quote[locale]} aria-labelledby="quote-title">
+<section class="section quote band-lino" id={SECTIONS.quote[locale]} aria-labelledby="quote-title">
 	<div class="container quote__grid">
 		<div class="quote__intro">
 			<Title class="t-section" id="quote-title">{q.title}</Title>

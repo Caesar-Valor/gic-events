@@ -1,6 +1,6 @@
 ---
 /**
- * #servicios (reference video, section 10: the list band): arena band, centered. The section title as a small spaced
+ * #servicios (reference video, section 10: the list band): lino band, centered. The section title as a small spaced
  * label, the lead, then each service as a name in thin capitals, its points in one small line and
  * "Cotizar este servicio →", which adds a note to the quote form (event `quote:service`, kept in sessionStorage).
  */
@@ -14,7 +14,7 @@ const t = useTranslations(locale);
 const s = t.services;
 ---
 
-<section class="section services band-arena" id={SECTIONS.services[locale]} aria-labelledby="services-title">
+<section class="section services band-lino" id={SECTIONS.services[locale]} aria-labelledby="services-title">
 	<div class="container services__inner">
 		<h2 class="t-kicker services__label" id="services-title">{s.title}</h2>
 		<p class="services__lead">{s.lead}</p>

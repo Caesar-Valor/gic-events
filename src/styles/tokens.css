@@ -1,42 +1,40 @@
 /*
  * Design tokens — the single source of every color, font and spacing value.
  *
- * Palette (round 2, client request): the team's clothing colors, with the brand-manual arena and taupe in place
- * of the champán (it looked pink on phones). Measured contrast (WCAG):
- *   chocolate/marfil 9.5 · chocolate/arena 5.3 · cacao/marfil 4.9 · taupe/marfil 4.0 · white/taupe 4.5
- *   · cacao/arena 2.8 and taupe/arena 2.3 (NOT for text on arena: text on arena is chocolate) · caqui/arena 1.2.
+ * Palette (round 3, client request): exactly the five colors of the GIC brand board, nothing else.
+ * Contrast (WCAG): chocolate/marfil 7.9 · chocolate/lino 6.7 · chocolate/arena 4.5 · taupe/marfil 4.0 · taupe/lino 3.4
+ * (taupe: lines, borders, icons and text from 24 px up, never small text).
  */
 
 :root {
 	/* ---------- Palette ---------- */
-	--chocolate: #583827; /* main text, solid buttons, dark bands (team, mobile menu, lightbox) */
-	--cacao: #89614a; /* form field borders, link hover on light backgrounds */
-	--caqui: #c2a68a; /* 1 px lines on marfil only (on arena it almost disappears) */
-	--arena: #c4b7a7; /* light bands (services, testimonials, quote, footer, page titles) */
-	--taupe: #837568; /* accents: chip and outline-button borders, lines on arena, icons; white text on it only ≥ 24 px */
-	--marfil: #f7f3ee; /* page background, cards on arena, text on photos and chocolate */
-	--marfil-70: rgb(247 243 238 / 0.7); /* outline buttons over photos */
+	--chocolate: #54483b; /* Pantone 404 C: text, solid buttons, dark bands */
+	--taupe: #837568; /* Pantone 402 C: accent words, borders, icons, lines on lino */
+	--lino: #e2dfd8; /* Warm Gray 1 C: light bands */
+	--arena: #c4b7a7; /* Warm Gray 3 C: the client's least favorite, only 1 px lines on marfil and the search highlight */
+	--marfil: #f2f2f2; /* page background, cards, text on photos and chocolate */
+	--marfil-70: rgb(242 242 242 / 0.7); /* outline buttons over photos and chocolate */
 
-	/* Official logo colors — not recolored without the client's approval (PENDIENTES.md). */
-	--logo-light: #cdc9c3;
-	--logo-dark: #54483b;
+	/* Logo, as in the brand board: light on photos and chocolate, dark on light backgrounds. */
+	--logo-light: var(--marfil);
+	--logo-dark: var(--chocolate);
 
-	/* 1 px lines: caqui on marfil; inside .band-arena it becomes taupe (base.css). */
-	--rule: var(--caqui);
+	/* 1 px lines: arena on marfil; inside .band-lino it becomes taupe (base.css). */
+	--rule: var(--arena);
 
 	/* ---------- Type ---------- */
-	/* Home redesign after the reference video: thin uppercase serif titles, light spaced sans text, a script for touches. */
+	/* Home redesign after the reference video: thin uppercase serif titles, light spaced sans text, Outfit for a few accent words. */
 	--font-display: 'Newsreader', 'Times New Roman', serif; /* 200 uppercase titles; 300 italic statements and quotes */
 	--font-heading: 'Montserrat', system-ui, sans-serif; /* small UI headings (form steps) */
 	--font-body: 'Montserrat', system-ui, sans-serif;
-	--font-script: 'Mrs Saint Delafield', cursive; /* one or two words only, never body text */
+	--font-accent: 'Outfit', system-ui, sans-serif; /* brand board: the word above each card, couple names, "Contáctanos" */
 
 	--fs-hero: clamp(2.25rem, 4.6vw, 4.5rem); /* H1, Newsreader 200 uppercase, lh 1.05 */
 	--fs-h2: clamp(2rem, 3.6vw, 3.25rem); /* section H2, Newsreader 200 uppercase */
 	--fs-statement: clamp(1.5rem, 2.4vw, 2.25rem); /* statements, Newsreader 300 italic, lh 1.3 */
 	--fs-h3: clamp(1.75rem, 2.6vw, 2.5rem); /* card titles, Newsreader 200 uppercase */
 	--fs-quote: clamp(1.375rem, 2vw, 1.75rem); /* quotes, Newsreader 300 italic */
-	--fs-script: clamp(2.5rem, 4vw, 3.5rem);
+	--fs-accent: clamp(1.5rem, 2.2vw, 1.75rem); /* never under 24 px (taupe on marfil 4:1) */
 	--fs-body: 15px;
 	--fs-body-sm: 14px;
 	--lh-body: 1.75;

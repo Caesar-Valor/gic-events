@@ -1,6 +1,6 @@
 ---
 /**
- * 3-step quote form (marfil panel on the arena band). Same fields, validation and API contract as the previous request form:
+ * 3-step quote form (marfil panel on the lino band). Same fields, validation and API contract as the previous request form:
  * every field keeps its `name`, limits come from lib/request-options.ts (shared with POST /api/solicitudes).
  *
  *   1. ¿Qué celebras?        tipo_evento (chips with aria-pressed; the <select> is the no-JS control)
@@ -437,7 +437,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 </script>
 
 <style>
-	/* Marfil card on the arena band: inside it lines and chip borders are taupe (4:1 on marfil). */
+	/* Marfil card on the lino band: inside it lines and chip borders are taupe (4:1 on marfil). */
 	.quote-form {
 		--rule: var(--taupe);
 		background: var(--marfil);
@@ -556,7 +556,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		width: 100%;
 		min-height: 48px;
 		padding: 0 14px;
-		border: 1px solid var(--cacao);
+		border: 1px solid var(--taupe);
 		background: var(--marfil);
 		color: var(--chocolate);
 		font-size: 15px;
@@ -577,8 +577,8 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		border: 2px solid var(--chocolate);
 	}
 	.quote-form :global(::placeholder) {
-		color: var(--cacao);
-		opacity: 1;
+		color: var(--chocolate);
+		opacity: 0.8;
 	}
 	.phone {
 		display: flex;
@@ -587,7 +587,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		width: 92px;
 		flex: none;
 		border-right: 0;
-		background: var(--arena);
+		background: var(--lino);
 	}
 	.quote-form__trap {
 		position: absolute;
@@ -618,7 +618,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		justify-content: flex-end;
 	}
 	.quote-form__nav :global(.quote-form__back) {
-		border-color: var(--cacao);
+		border-color: var(--taupe);
 		padding: 0 24px;
 	}
 
@@ -644,8 +644,8 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		color: var(--marfil);
 	}
 	.btn-like--solid:hover {
-		background: var(--cacao);
-		border-color: var(--cacao);
+		background: var(--marfil);
+		color: var(--chocolate);
 	}
 	.btn-like--outline {
 		border-color: var(--taupe);

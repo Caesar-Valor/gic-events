@@ -18,10 +18,10 @@ Datos que faltan. En el código aparecen como `TODO(cliente)`.
 
 ## Rediseño de marca
 
-- [ ] **Logo en chocolate:** ¿se puede usar el logo en chocolate `#583827` para que combine con la nueva paleta? Hoy se usan los colores oficiales: claro `#CDC9C3` y oscuro `#54483B`.
+- [x] **Colores del logo:** como en el manual de la clienta (ronda 3): claro `#F2F2F2` sobre foto y marrón, oscuro `#54483B` sobre fondos claros.
 - [ ] **Agregados sobre la propuesta aprobada (mostrárselos al cliente):**
   - sección **Testimonios** (entre Galería y Equipo, banda arena).
-- [ ] Encabezado sólido: el brief pedía fondo `#F2F2F2` (tono del manual); se usa el marfil `#F7F3EE` de la paleta del equipo para no sumar un sexto color. Confirmar.
+- [x] Encabezado sólido: marrón del manual `#54483B` (ronda 3).
 
 ### Textos propuestos, falta aprobación del cliente
 
@@ -30,9 +30,8 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 - Encabezado y menú: «Cotizar evento», «Menú», «Cerrar»; navegación Nosotros · Servicios · Galería · Equipo · Contacto.
 - Pie de página: «Events & Wedding Planners en República Dominicana.», «Navegación», «Síguenos», «© {año} GIC Events & Weddings. Todos los derechos reservados.»
 - Lema bajo el logo del hero (fase B): «Events & Wedding Planners · República Dominicana» (igual en ES y EN).
-- Inicio: «Cotizar mi evento», «Ver nuestro trabajo», «Conócenos», «Pausar video» / «Reproducir video».
+- Inicio: «Cotizar mi evento», «Conócenos», «Pausar video» / «Reproducir video».
 - Valores: **Disciplina** «Cronogramas, ensayos y logística resueltos antes del gran día.» · **Detalle** «Cada proveedor, cada mesa y cada flor, revisados por nuestro equipo.» · **Elegancia** «Diseños sobrios y atemporales que se sienten tuyos.»
-- Contadores en minúscula: «bodas por año», «bautizos», «baby showers», «cumpleaños».
 - Servicios: «Nuestros servicios», «Del primer boceto al último invitado: diseñamos, coordinamos y servimos cada parte de tu evento.», «Cotizar este servicio»; títulos «Diseño y decoración», «Catering y coctelería».
 - Galería: «Momentos inolvidables». Equipo: «Un equipo que cuida cada detalle», «Conoce al equipo».
 - Cotizador: «Cotiza tu evento», «Cuéntanos qué celebras y te enviaremos una propuesta a tu medida. Son tres pasos.», pasos «Evento · Fecha · Contacto», «¿Qué celebras?», «¿Cuándo y dónde?», «¿Cómo te contactamos?», «Continuar», «Atrás», «Nueva solicitud», «Elige un tipo de evento para continuar.» y la nota automática «Me interesa el servicio de {servicio}.».
@@ -132,8 +131,15 @@ Hecho en la fase A: sin intro ni cinta, sin animaciones (solo cambios de color d
 
 ## Rediseño del inicio según el video de referencia
 
-- [ ] **Aprobar los textos nuevos** (diccionarios `home.*`): la frase de la banda oscura («Bodas y eventos hay todos los días. Nosotros creamos momentos … — celebraciones que tus invitados recordarán por años.»), «No eres un cliente más…», «Somos GIC Events & Weddings», «Cuando planificamos tu evento, se ve más o menos así —», el texto de Instagram y «¿Conversamos?».
-- [ ] **Aprobar las palabras manuscritas de las tarjetas** (`whatWeDo.items[].script`): «A tu medida», «Con cariño», «Impecables».
+- [ ] **Aprobar los textos nuevos** (diccionarios `home.*`): la frase de la banda oscura («Bodas y eventos hay todos los días. Nosotros creamos momentos … — celebraciones que tus invitados recordarán por años.»), «No eres un cliente más…», «Somos GIC Events & Weddings», «Cuando planificamos tu evento, se ve más o menos así —», el texto de Instagram.
+- [ ] **Aprobar las palabras de las tarjetas** (`whatWeDo.items[].accent`): «A tu medida», «Con cariño», «Impecables». En la ronda 3 la clienta pidió cambiarles la letra, no el texto.
 - [ ] **Fotos de Instagram:** hoy son tres fotos de la galería; si prefieren, enviar publicaciones recientes.
 - [ ] **Prensa, premios o destinos:** la referencia tiene logos de prensa, un reconocimiento y una lista de destinos. No se pusieron porque GIC no los ha enviado; si existen, se agregan.
 - [ ] **Permiso de las parejas** para usar su foto y su testimonio (ahora en óvalo y sobre foto) — mismo pendiente de la ronda 2.
+
+## Ronda 3 (comentarios de la clienta, 22 de diciembre de 2026)
+
+Hecho: la página y el catálogo usan solo los cinco colores del manual (`#F2F2F2`, `#E2DFD8`, `#C4B7A7`, `#837568`, `#54483B`); se quitó el bloque «Nuestros eventos» con los números; la letra manuscrita pasó a Outfit, la del manual; «¿Conversamos?» ahora dice «Contáctanos».
+
+- [ ] **Letra del resto de la página:** el manual trae Outfit e Inter; los títulos van en Newsreader y los textos en Montserrat (del video de referencia). La clienta no lo comentó: preguntarle si los quiere también en la letra del manual.
+- [ ] **Manual de marca (`BRANDBOARD_GIC Events`) en PDF** y el monograma en SVG: hoy solo hay una captura.

@@ -233,11 +233,11 @@ const clientConfig = {
 					<div class="qty qty--large" role="group" aria-labelledby="catalog-product-qty">
 						<span class="visually-hidden" id="catalog-product-qty">{c.quantity}</span>
 						<button type="button" aria-label={c.less} data-p-less>
-							<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+							<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
 						</button>
 						<input type="number" inputmode="numeric" min="1" max={CATALOGO_CONFIG.maxCantidad} value="1" aria-labelledby="catalog-product-qty" data-p-qty />
 						<button type="button" aria-label={c.more} data-p-more>
-							<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+							<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
 						</button>
 					</div>
 					<button type="submit" class="sheet__add" data-p-add>{c.add}</button>
@@ -342,7 +342,7 @@ const clientConfig = {
 	}
 	.catalog__demo {
 		padding: 12px var(--pad-x);
-		background: var(--arena);
+		background: var(--lino);
 		font-size: 13px;
 		line-height: 1.5;
 		text-align: center;
@@ -370,7 +370,7 @@ const clientConfig = {
 		width: min(var(--container), 100% - 2 * var(--pad-x));
 		height: clamp(200px, 26vw, 340px);
 		margin: 28px auto 8px;
-		background: var(--arena);
+		background: var(--lino);
 	}
 	.catalog__cover :global(img) {
 		width: 100%;
@@ -394,7 +394,7 @@ const clientConfig = {
 		margin-top: 24px;
 		padding: 14px 0 0;
 		background: var(--marfil);
-		border-bottom: 1px solid var(--caqui);
+		border-bottom: 1px solid var(--arena);
 	}
 	:global(html:not(.js)) .catalog__search-area {
 		display: none;
@@ -408,14 +408,14 @@ const clientConfig = {
 		left: 16px;
 		top: 50%;
 		transform: translateY(-50%);
-		color: var(--cacao);
+		color: var(--chocolate);
 		pointer-events: none;
 	}
 	.catalog__search input {
 		width: 100%;
 		min-height: 48px;
 		padding: 0 52px 0 46px;
-		border: 1px solid var(--cacao);
+		border: 1px solid var(--taupe);
 		background: var(--marfil);
 		color: var(--chocolate);
 		font-size: 15px;
@@ -426,8 +426,8 @@ const clientConfig = {
 		display: none;
 	}
 	.catalog__search input::placeholder {
-		color: var(--cacao);
-		opacity: 1;
+		color: var(--chocolate);
+		opacity: 0.8;
 	}
 	.catalog__search input:focus-visible {
 		outline: 2px solid var(--chocolate);
@@ -468,7 +468,7 @@ const clientConfig = {
 	.catalog__suggest > span {
 		flex: none;
 		font-size: 13px;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.catalog__suggest-list {
 		display: flex;
@@ -544,7 +544,7 @@ const clientConfig = {
 	.cat__photo {
 		margin: 0 0 28px;
 		height: 220px;
-		background: var(--arena);
+		background: var(--lino);
 	}
 	.cat__photo :global(img) {
 		width: 100%;
@@ -566,7 +566,7 @@ const clientConfig = {
 		content: '';
 		flex: 1;
 		height: 1px;
-		background: var(--caqui);
+		background: var(--arena);
 	}
 	.cat__items {
 		margin-top: 12px;
@@ -583,7 +583,7 @@ const clientConfig = {
 		align-items: start;
 		gap: 4px 20px;
 		padding: 18px 0;
-		border-bottom: 1px solid var(--caqui);
+		border-bottom: 1px solid var(--arena);
 	}
 	.item[hidden] {
 		display: none;
@@ -620,7 +620,7 @@ const clientConfig = {
 		grid-area: desc;
 		font-size: 14px;
 		line-height: 1.6;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.item__price {
 		grid-area: price;
@@ -642,11 +642,11 @@ const clientConfig = {
 		font-size: 12px;
 		font-weight: 400;
 		letter-spacing: 0;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.item__unit {
 		font-size: 12px;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.item__control {
 		grid-area: control;
@@ -690,7 +690,7 @@ const clientConfig = {
 		color: var(--marfil);
 	}
 	:global(.qty button:hover:not(:disabled)) {
-		background: var(--cacao);
+		background: var(--taupe);
 	}
 	:global(.qty button:disabled) {
 		opacity: 0.45;
@@ -724,7 +724,7 @@ const clientConfig = {
 		margin: 0;
 	}
 	:global(.qty input:focus-visible) {
-		outline: 2px solid var(--cacao);
+		outline: 2px solid var(--chocolate);
 		outline-offset: -2px;
 	}
 	:global(.qty.qty--large) {
@@ -967,7 +967,7 @@ const clientConfig = {
 		animation: sheet-in 0.2s ease-out;
 	}
 	.sheet::backdrop {
-		background: rgb(46 28 18 / 0.55);
+		background: rgb(84 72 59 / 0.6);
 	}
 	.sheet--order {
 		width: min(640px, 100% - 32px);
@@ -1001,7 +1001,7 @@ const clientConfig = {
 		font-size: var(--fs-label);
 		letter-spacing: var(--ls-label);
 		text-transform: uppercase;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.sheet__close {
 		display: grid;
@@ -1012,7 +1012,7 @@ const clientConfig = {
 		flex: none;
 	}
 	.sheet__close:hover {
-		background: var(--arena);
+		background: var(--lino);
 	}
 	.sheet__title {
 		font-family: var(--font-display);
@@ -1032,10 +1032,10 @@ const clientConfig = {
 		font-size: 13px;
 		font-weight: 400;
 		letter-spacing: 0;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.sheet__desc {
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.sheet__foot {
 		display: flex;
@@ -1055,7 +1055,9 @@ const clientConfig = {
 		transition: background-color var(--dur-ui) ease;
 	}
 	.sheet__add:hover {
-		background: var(--cacao);
+		background: var(--marfil);
+		color: var(--chocolate);
+		box-shadow: inset 0 0 0 1px var(--chocolate);
 	}
 	@media (max-width: 575px) {
 		.sheet,
@@ -1092,10 +1094,10 @@ const clientConfig = {
 		align-items: center;
 		gap: 16px;
 		padding: 56px var(--pad-x) 64px;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--arena);
 		text-align: center;
 		font-size: 12px;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.catalog-footer :global(.logo),
 	.catalog-footer :global(.logo svg) {
@@ -1115,7 +1117,7 @@ const clientConfig = {
 		align-items: center;
 		gap: 8px 16px;
 		padding: 14px 0;
-		border-bottom: 1px solid var(--caqui);
+		border-bottom: 1px solid var(--arena);
 	}
 	.lines :global(.line__name) {
 		display: block;
@@ -1128,7 +1130,7 @@ const clientConfig = {
 	.lines :global(.line__unit) {
 		display: block;
 		font-size: 13px;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.lines :global(.qty input) {
 		width: 56px;
@@ -1144,7 +1146,7 @@ const clientConfig = {
 	.lines :global(.line__amount small) {
 		font-size: 12px;
 		font-weight: 400;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.order__total {
 		display: flex;
@@ -1158,7 +1160,7 @@ const clientConfig = {
 	.order__note {
 		font-size: 13px;
 		line-height: 1.6;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.order__form {
 		display: grid;
@@ -1166,7 +1168,7 @@ const clientConfig = {
 		gap: 16px;
 		margin-top: 12px;
 		padding-top: 20px;
-		border-top: 1px solid var(--caqui);
+		border-top: 1px solid var(--arena);
 	}
 	.order__form-title {
 		grid-column: 1 / -1;
@@ -1189,14 +1191,14 @@ const clientConfig = {
 	}
 	.ofield__opt {
 		font-weight: 400;
-		color: var(--cacao);
+		color: var(--chocolate);
 	}
 	.ofield input,
 	.ofield textarea {
 		width: 100%;
 		min-height: 48px;
 		padding: 0 14px;
-		border: 1px solid var(--cacao);
+		border: 1px solid var(--taupe);
 		background: var(--marfil);
 		color: var(--chocolate);
 		font-size: 15px;
@@ -1269,8 +1271,8 @@ const clientConfig = {
 		color: var(--marfil);
 	}
 	.obtn--solid:hover {
-		background: var(--cacao);
-		border-color: var(--cacao);
+		background: var(--marfil);
+		color: var(--chocolate);
 	}
 	.obtn--outline {
 		border-color: var(--taupe);
@@ -1283,7 +1285,7 @@ const clientConfig = {
 	.obtn--text {
 		padding: 0 4px;
 		text-decoration: underline;
-		text-decoration-color: var(--caqui);
+		text-decoration-color: var(--arena);
 		text-underline-offset: 6px;
 	}
 	.obtn--text:hover {

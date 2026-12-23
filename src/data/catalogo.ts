@@ -28,7 +28,7 @@ import evento from '../assets/fotos/video-trabajo.jpg';
 /** Settings of the catalog page. */
 export const CATALOGO_CONFIG = {
 	/**
-	 * true = example data: shows the arena notice "Productos y precios de ejemplo…" and keeps the page out of search
+	 * true = example data: shows the lino notice "Productos y precios de ejemplo…" and keeps the page out of search
 	 * engines (noindex). Set it to false once the real list is in.
 	 */
 	demo: true,

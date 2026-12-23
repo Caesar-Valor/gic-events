@@ -3,14 +3,14 @@
  * Home redesign after the reference video (docs/rediseno/referencia-video/):
  * - Newsreader 200 for the thin uppercase display titles, 300 italic for the changing word, statements and quotes;
  * - Montserrat 300/400/500 for text, small spaced labels and buttons;
- * - Mrs Saint Delafield (script) for short handwritten touches only: the word above each card, couple names, "¿Conversamos?".
+ * - Outfit 300 (brand board) for a few accent words: the word above each card, couple names, "Contáctanos".
  */
 import newsreader200 from '@fontsource/newsreader/files/newsreader-latin-200-normal.woff2?url';
 import newsreader300i from '@fontsource/newsreader/files/newsreader-latin-300-italic.woff2?url';
 import montserrat300 from '@fontsource/montserrat/files/montserrat-latin-300-normal.woff2?url';
 import montserrat400 from '@fontsource/montserrat/files/montserrat-latin-400-normal.woff2?url';
 import montserrat500 from '@fontsource/montserrat/files/montserrat-latin-500-normal.woff2?url';
-import script400 from '@fontsource/mrs-saint-delafield/files/mrs-saint-delafield-latin-400-normal.woff2?url';
+import outfit300 from '@fontsource/outfit/files/outfit-latin-300-normal.woff2?url';
 
 type Face = {family: string; src: string; weight: number; style?: 'normal' | 'italic'; preload?: boolean};
 
@@ -20,7 +20,7 @@ const FACES: Face[] = [
 	{family: 'Montserrat', src: montserrat300, weight: 300, preload: true},
 	{family: 'Montserrat', src: montserrat400, weight: 400},
 	{family: 'Montserrat', src: montserrat500, weight: 500},
-	{family: 'Mrs Saint Delafield', src: script400, weight: 400},
+	{family: 'Outfit', src: outfit300, weight: 300},
 ];
 
 /** @font-face rules for every brand font. */

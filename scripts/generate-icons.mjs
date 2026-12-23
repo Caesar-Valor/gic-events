@@ -6,7 +6,7 @@ import sharp from 'sharp';
 
 const root = path.resolve(import.meta.dirname, '..');
 const BROWN = '#54483B';
-const MARFIL = '#F7F3EE'; // page background (round 2: the pinkish #FFF4EF is gone)
+const MARFIL = '#F2F2F2'; // page background (brand board)
 const TAUPE = '#837568';
 
 const wordmark = await readFile(path.join(root, 'src/assets/logo/gic-wordmark.svg'), 'utf8');

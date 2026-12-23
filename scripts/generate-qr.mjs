@@ -14,8 +14,8 @@ const CATALOGO_URL = process.env.CATALOGO_URL || 'https://caesar-valor.github.io
 const LABEL = 'Catálogo · GIC Events';
 
 const root = path.resolve(import.meta.dirname, '..');
-const CHOCOLATE = '#583827';
-const MARFIL = '#F7F3EE';
+const CHOCOLATE = '#54483B';
+const MARFIL = '#F2F2F2';
 const SIZE = 1024; // square canvas, px
 const QR_BOX = 780; // QR with its 4-module quiet zone
 const TOP = 56;

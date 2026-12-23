@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 380 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 372 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - Las preguntas frecuentes son un borrador: faltan las preguntas y respuestas reales del cliente.
@@ -45,21 +45,20 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Nosotros › values › Detalle › texto | Cada proveedor, cada mesa y cada flor, revisados por nuestro equipo. | Every supplier, every table and every flower, checked by our team. |
 | Inicio › Nosotros › values › Elegancia › título | Elegancia | Elegance |
 | Inicio › Nosotros › values › Elegancia › texto | Diseños sobrios y atemporales que se sienten tuyos. | Understated, timeless designs that feel like yours. |
-| Inicio › Nosotros › countersLabel | Nuestros eventos | Our events |
 | Inicio › Nosotros › texto alternativo de la foto | El equipo de GIC Events con sus uniformes | The GIC Events team in their uniforms |
 | whatWeDo › título | Lo que hacemos | What we do |
 | whatWeDo › cta | Cotizar este evento | Quote this event |
 | whatWeDo › ctaLabel | Cotizar este evento: {event} | Quote this event: {event} |
 | whatWeDo › eventNote | Me interesa cotizar: {event}. | I would like a quote for: {event}. |
-| whatWeDo › Bodas › script | A tu medida | Made for you |
+| whatWeDo › Bodas › accent | A tu medida | Made for you |
 | whatWeDo › Bodas › título | Bodas | Weddings |
 | whatWeDo › Bodas › texto | Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día. | We design and coordinate your wedding from start to finish: the ceremony, the reception and every detail of the day. |
 | whatWeDo › Bodas › texto alternativo de la foto | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
-| whatWeDo › Eventos sociales › script | Con cariño | With care |
+| whatWeDo › Eventos sociales › accent | Con cariño | With care |
 | whatWeDo › Eventos sociales › título | Eventos sociales | Social events |
 | whatWeDo › Eventos sociales › texto | Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda. | Birthdays, baptisms, baby showers and marriage proposals, with the same care as a wedding. |
 | whatWeDo › Eventos sociales › texto alternativo de la foto | Rincón lounge con sillones verdes y arreglos de flores | Lounge corner with green armchairs and flower arrangements |
-| whatWeDo › Corporativos › script | Impecables | Flawless |
+| whatWeDo › Corporativos › accent | Impecables | Flawless |
 | whatWeDo › Corporativos › título | Corporativos | Corporate |
 | whatWeDo › Corporativos › texto | Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin. | Product launches, company parties and corporate gatherings, with the logistics handled from start to finish. |
 | whatWeDo › Corporativos › texto alternativo de la foto | Montaje de evento corporativo con mesas altas y un árbol decorativo | Corporate event setup with high tables and a decorative tree |
@@ -70,7 +69,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Portada › titleWords › 4 | únicos | unique |
 | Inicio › Portada › subtítulo | Planificación de bodas y eventos sociales y corporativos en República Dominicana. | Wedding, social and corporate event planning in the Dominican Republic. |
 | Inicio › Portada › quote | Cotizar mi evento | Request a quote |
-| Inicio › Portada › work | Ver nuestro trabajo | See our work |
 | Inicio › Portada › tagline | Events & Wedding Planners · República Dominicana | Events & Wedding Planners · Dominican Republic |
 | Inicio › Portada › pauseVideo | Pausar video | Pause video |
 | Inicio › Portada › playVideo | Reproducir video | Play video |
@@ -98,11 +96,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Servicios › Catering y coctelería › punto › 2 | Servicios de camarería y bar. | Waitstaff and bar services. |
 | Inicio › Servicios › Catering y coctelería › punto › 3 | Elaboración de brunch y desayunos. | Brunch and breakfast catering. |
 | Inicio › Servicios › Catering y coctelería › punto › 4 | Montajes de mesa. | Table settings. |
-| Inicio › Contadores › bodas por año › etiqueta | bodas por año | weddings a year |
-| Inicio › Contadores › bautizos › etiqueta | bautizos | baptisms |
-| Inicio › Contadores › baby showers › etiqueta | baby showers | baby showers |
-| Inicio › Contadores › cumpleaños › etiqueta | cumpleaños | birthdays |
-| Inicio › Contadores › prefijo | + | + |
 | Inicio › Galería › título | Momentos inolvidables | Unforgettable moments |
 | Inicio › Galería › filtersLabel | Filtrar la galería por tipo de evento | Filter the gallery by event type |
 | Inicio › Galería › filtro › todas | Todas | All |
@@ -271,7 +264,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | home › about › detailAlt | Arco floral blanco preparado para una ceremonia | White floral arch set up for a ceremony |
 | home › team › etiqueta | Nuestro equipo | Our team |
 | home › team › texto alternativo de la foto | El equipo de GIC Events con sus uniformes | The GIC Events team in their uniforms |
-| home › proof › byline | — {name} | — {name} |
 | home › services › etiqueta | Nuestros servicios | Our services |
 | home › stories › galleryLink | Explora la galería | Explore the gallery |
 | home › stories › galleryAlt | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
@@ -282,7 +274,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | home › instagram › texto alternativo de la foto › 1 | Salón con techo de flores y candelabros | Ballroom with a ceiling of flowers and chandeliers |
 | home › instagram › texto alternativo de la foto › 2 | Anillos e invitaciones sobre una mesa de madera | Rings and invitations on a wooden table |
 | home › instagram › texto alternativo de la foto › 3 | Novios sentados en una escalinata de piedra | Bride and groom sitting on stone steps |
-| home › footer › connect | ¿Conversamos? | Shall we talk? |
+| home › footer › connect | Contáctanos | Contact us |
 | home › footer › backToTop | Volver arriba | Back to top |
 | catalog › título en Google | Catálogo de alquiler y decoración | Rental and decor catalog |
 | catalog › descripción en Google | Catálogo de GIC Events para tu evento en República Dominicana: mobiliario, mantelería, vajilla, decoración floral, iluminación y paquetes. Arma tu pedido y envíalo por WhatsApp. | GIC Events catalog for your event in the Dominican Republic: furniture, linens, tableware, floral design, lighting and packages. Build your order and send it by WhatsApp. |

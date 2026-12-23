@@ -51,7 +51,6 @@
         "text": "Diseños sobrios y atemporales que se sienten tuyos."
       }
     ],
-    "countersLabel": "Nuestros eventos",
     "photoAlt": "El equipo de GIC Events con sus uniformes"
   },
   "whatWeDo": {
@@ -62,21 +61,21 @@
     "items": [
       {
         "id": "bodas",
-        "script": "A tu medida",
+        "accent": "A tu medida",
         "title": "Bodas",
         "text": "Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día.",
         "alt": "Novios junto al pastel en una recepción nocturna decorada con flores"
       },
       {
         "id": "sociales",
-        "script": "Con cariño",
+        "accent": "Con cariño",
         "title": "Eventos sociales",
         "text": "Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda.",
         "alt": "Rincón lounge con sillones verdes y arreglos de flores"
       },
       {
         "id": "corporativos",
-        "script": "Impecables",
+        "accent": "Impecables",
         "title": "Corporativos",
         "text": "Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin.",
         "alt": "Montaje de evento corporativo con mesas altas y un árbol decorativo"
@@ -93,7 +92,6 @@
     ],
     "subtitle": "Planificación de bodas y eventos sociales y corporativos en República Dominicana.",
     "quote": "Cotizar mi evento",
-    "work": "Ver nuestro trabajo",
     "tagline": "Events & Wedding Planners · República Dominicana",
     "pauseVideo": "Pausar video",
     "playVideo": "Reproducir video"
@@ -140,27 +138,6 @@
         ]
       }
     ]
-  },
-  "counters": {
-    "items": [
-      {
-        "value": 25,
-        "label": "bodas por año"
-      },
-      {
-        "value": 28,
-        "label": "bautizos"
-      },
-      {
-        "value": 150,
-        "label": "baby showers"
-      },
-      {
-        "value": 100,
-        "label": "cumpleaños"
-      }
-    ],
-    "prefix": "+"
   },
   "gallery": {
     "title": "Momentos inolvidables",
@@ -443,9 +420,6 @@
       "label": "Nuestro equipo",
       "photoAlt": "El equipo de GIC Events con sus uniformes"
     },
-    "proof": {
-      "byline": "— {name}"
-    },
     "services": {
       "label": "Nuestros servicios"
     },
@@ -467,7 +441,7 @@
       ]
     },
     "footer": {
-      "connect": "¿Conversamos?",
+      "connect": "Contáctanos",
       "backToTop": "Volver arriba"
     }
   },

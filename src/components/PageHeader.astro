@@ -1,12 +1,12 @@
 ---
-/** Inner-page header: arena band with the page title (h1). No breadcrumbs: the header menu already shows where you are. */
+/** Inner-page header: taupe band with the page title (h1), always large (marfil on taupe is 4:1: from 24 px up only). No breadcrumbs: the header menu already shows where you are. */
 interface Props {
 	title: string;
 }
 const {title} = Astro.props;
 ---
 
-<header class="band-arena page-header">
+<header class="page-header">
 	<div class="container">
 		<h1 class="t-section">{title}</h1>
 	</div>
@@ -15,6 +15,8 @@ const {title} = Astro.props;
 <style>
 	.page-header {
 		padding-block: 96px;
+		background: var(--taupe);
+		color: var(--marfil);
 	}
 	@media (max-width: 859px) {
 		.page-header {

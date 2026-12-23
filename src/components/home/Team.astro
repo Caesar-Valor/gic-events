@@ -1,7 +1,7 @@
 ---
 /**
  * #equipo on the home (reference video, section 6 "Our job"): small spaced label, the italic statement, an arrow link to
- * the Our Team page and the team photo.
+ * the Our Team page and the team photo, whose lower half rests on a taupe band (no text on it).
  */
 import {Image} from 'astro:assets';
 import {routePath, SECTIONS, useTranslations, type Locale} from '../../i18n/utils';
@@ -27,7 +27,8 @@ const t = useTranslations(locale);
 
 <style>
 	.team {
-		padding-bottom: 0;
+		padding-bottom: 96px;
+		overflow: clip;
 		text-align: center;
 	}
 	.team__inner {
@@ -46,13 +47,28 @@ const t = useTranslations(locale);
 		width: 100%;
 		max-width: 1080px;
 		margin-top: 48px;
-		margin-bottom: -96px; /* the photo overlaps the top of the cacao band below */
 		position: relative;
-		z-index: 1;
+		isolation: isolate;
+	}
+	/* Taupe band, edge to edge: from the middle of the photo to the end of the section. */
+	.team__photo::before {
+		content: '';
+		position: absolute;
+		inset: 50% calc(50% - 50vw) -96px;
+		z-index: -1;
+		background: var(--taupe);
 	}
 	.team__photo :global(img) {
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+	}
+	@media (max-width: 575px) {
+		.team {
+			padding-bottom: 56px;
+		}
+		.team__photo::before {
+			bottom: -56px;
+		}
 	}
 </style>

@@ -7,11 +7,12 @@ gallery by event type, FAQ, request form with e-mail notice, WhatsApp button, ad
 
 The full brief lives in the prompt the owner gave (sections 0–12). Key rules are repeated here.
 
-**Current stage: home redesign after the reference video** (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
+**Current stage: round 3, the client's brand board** (22 Dec 2026, see "Round 3" in Phases). Her comments override everything below that
+disagrees: only the five colors of the brand board, no script lettering, no counters. It builds on the home redesign after the reference video (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
 `rediseno-marca`: the owner asked to recreate that page's layout, motion and look with GIC's palette, photos, video and texts
 (fonts and layout free). That overrides round 2's "nothing moves" for the motions listed under "Home redesign" in Phases.
 The client's round 2 comments override everything below that disagrees: **nothing moves on the page**, no intro,
-no laurel logo, arena + taupe instead of champán. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
+no laurel logo. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
 The previous "calco" version (replica of the current site, two themes) lives in the branch `version-calco`.
 The approved proposal is `docs/rediseno/referencia/*-equipo.dc.html` + `docs/rediseno/capturas/equipo-*.png`:
 treat its inline styles, sizes, texts, section order, keyframes and flower SVG as the exact spec
@@ -52,39 +53,38 @@ treat its inline styles, sizes, texts, section order, keyframes and flower SVG a
 
 Only one design exists (no themes). All values are CSS variables in `src/styles/tokens.css`.
 
-**Colors** (round 2: the champán `#F0E4D5` looked pink and was replaced by the brand-manual arena + taupe). Use exactly these:
+**Colors** (round 3, the client's request: exactly the five colors of the GIC brand board, no other). Contrast is WCAG:
 
-| Variable | Hex | Use |
-| --- | --- | --- |
-| `--chocolate` | `#583827` | main text, solid buttons, dark bands (team band, mobile menu, lightbox) |
-| `--cacao` | `#89614A` | form field borders, solid-button hover, secondary text **on marfil only** (2.8:1 on arena) |
-| `--caqui` | `#C2A68A` | 1 px lines **on marfil** only (1.2:1 on arena, invisible) |
-| `--arena` | `#C4B7A7` | light bands: services, testimonials, quote, footer, page titles (`.band-arena`) |
-| `--taupe` | `#837568` | accents: chip / filter / outline-button borders, lines on arena, icons. Never small text on arena (2.3:1); white text on taupe only ≥ 24 px |
-| `--marfil` | `#F7F3EE` | page background, cards on arena (quote form, testimonial panels), text on photos and chocolate |
+| Variable | Hex | Brand board | Use |
+| --- | --- | --- | --- |
+| `--chocolate` | `#54483B` | Pantone 404 C (her brown, one of her two favorites) | all small text, solid buttons, header, dark bands (intro, manifesto), mobile menu, lightbox, photo veils |
+| `--taupe` | `#837568` | Pantone 402 C (her other favorite) | band under the home team photo, title band of inner pages, accent words (`.t-accent`), borders, icons, lines on lino. Text only from 24 px up (4.0:1 with marfil, 3.4:1 on lino) |
+| `--lino` | `#E2DFD8` | Warm Gray 1 C | light bands: services and quote (`.band-lino`), light hovers, photo placeholders |
+| `--arena` | `#C4B7A7` | Warm Gray 3 C, **the one she wants least** | only 1 px lines on marfil (`--rule`) and the catalog's search highlight. Never a band |
+| `--marfil` | `#F2F2F2` | first swatch | page background, cards, text on chocolate, taupe and photos |
 
-- Text on arena is always chocolate (5.3:1). `.band-arena` sets `--rule: var(--taupe)` and turns `.t-muted` chocolate; on marfil `--rule` is caqui.
-  Lines use `var(--rule)` so they follow the band they sit on.
-- Logos keep their official colors: light `#CDC9C3` (`--logo-light`), dark `#54483B` (`--logo-dark`). Do not recolor without approval.
+- Small text on light backgrounds is always chocolate (7.9:1 on marfil, 6.7:1 on lino). `.band-lino` sets `--rule: var(--taupe)`; on marfil
+  `--rule` is arena. Lines use `var(--rule)` so they follow the band they sit on.
+- Veils and shadows are chocolate with alpha (`rgb(84 72 59 / …)`), never black or another brown.
+- Logo as in the brand board: `--logo-light` = marfil on photos and chocolate, `--logo-dark` = chocolate on light backgrounds.
 - The old laurel logo is gone everywhere (logo variant, background pattern, provisional PNGs). The new monogram (interlaced letters)
   must come from the client: never hand-draw it (PENDIENTES.md). Favicon = the "GIC" letters cut from the wordmark, on marfil.
-- The solid header is marfil (the brief said `#F2F2F2`).
 
 **Type** (Fontsource static files, latin, `src/lib/fonts.ts`), chosen to match the reference video (all render Spanish accents well):
 **Newsreader** 200 for thin uppercase titles and 300 italic for statements, quotes and the changing word (`--font-display`);
-**Montserrat** 300/400/500 for text, spaced labels and buttons (`--font-body`, `--font-heading`); **Mrs Saint Delafield**
-(`--font-script`, `.t-script`) for one or two words only (card words, couple names, "¿Conversamos?"). EB Garamond, Outfit and
-Inter were removed.
+**Montserrat** 300/400/500 for text, spaced labels and buttons (`--font-body`, `--font-heading`); **Outfit** 300, the brand board's
+display font (`--font-accent`, `.t-accent`), for one or two words only (card words, couple names, "Contáctanos"). **No script fonts**: the
+client found them "muy cursiva" (round 3). EB Garamond and Inter were removed.
 - `.t-hero` / `.t-section` / `.t-card`: Newsreader 200 uppercase. `.t-statement`: Newsreader 300 italic. `.t-kicker`: 11 px spaced
-  capitals (the small sentences of the reference). `.t-number`: Newsreader 200.
-- Body 15 px, lh 1.75, Montserrat 300–400. Secondary text `.t-muted` = cacao, only on marfil (on arena it turns chocolate).
+  capitals (the small sentences of the reference).
+- Body 15 px, lh 1.75, Montserrat 300–400. Secondary text `.t-muted` = chocolate.
 - Calls to action of the redesign: `.arrow-btn` (chocolate; `--light` marfil) and `.arrow-link` (line under text), both with a long
-  thin `.arrow` (base.css). `.band-cacao`: marfil text on cacao (4.9:1), the reference's slate band.
+  thin `.arrow` (base.css). Solid buttons turn into outline ones on hover (marfil background, chocolate text and border).
 
 **Components**
 - Square corners everywhere; the only round element is the floating WhatsApp button.
 - `Button.astro`: min height 48 px (`size="sm"` = 44 px, header), padding 22–28 px, Montserrat 12 px.
-  Variants `solid` (chocolate → cacao on hover), `light` (marfil → arena, over photos), `outline` (taupe border → chocolate fill,
+  Variants `solid` (chocolate → outline on hover), `light` (marfil → lino, over photos), `outline` (taupe border → chocolate fill,
   marfil text), `outline-light` (marfil 70 % border → marfil fill). Hover is a plain 150 ms color change, nothing moves.
   The quote form's `.btn-like` result buttons copy it.
 - Service-style lists: no bullets, items separated by 1 px lines (`.line-list`, `--rule`). Plain line: `.rule`.
@@ -94,13 +94,13 @@ Inter were removed.
   A click opens the lightbox (short fade). No autoplay, no counter, no captions under the photos (the lightbox shows the title).
 - Home sections live in `src/components/home/` (order in `HomePage.astro`): Intro (chocolate, H1 = hero.subtitle, sentence with the
   changing italic word), About (`#nosotros`: framed collage climbing into the band above, kicker, title, text, arrow button), Team
-  (`#equipo`: label, italic statement, link, photo overlapping the next band), Proof (cacao: counters, "Ver nuestro trabajo",
-  WorkVideo `bare`), Offer (`#lo-que-hacemos`: marfil cards with a script word over a sticky photo; "Cotizar este evento" sends
-  `{kind: 'event', label, eventType}`, social events only add the note `whatWeDo.eventNote`), Services (`#servicios`, arena list
-  band, "Cotizar este servicio"), Stories (testimonials: oval photo + capitals quote + script names; wide photo + "Explora la
+  (`#equipo`: label, italic statement, link, photo whose lower half rests on a taupe band without text), WorkVideo, Offer
+  (`#lo-que-hacemos`: marfil cards with an accent word over a sticky photo; "Cotizar este evento" sends
+  `{kind: 'event', label, eventType}`, social events only add the note `whatWeDo.eventNote`), Services (`#servicios`, lino list
+  band, "Cotizar este servicio"), Stories (testimonials: oval photo + capitals quote + names in Outfit; wide photo + "Explora la
   galería"; second text on a darkened photo), then Gallery, Manifesto (chocolate, values in large capitals), Instagram, QuoteSection.
-  New texts: dictionaries `home.*` and `whatWeDo.items[].script`.
-- "Nuestro trabajo en video" (`WorkVideo.astro`, `#video`, before testimonials): `VIDEO_URL` (`PUBLIC_VIDEO_URL`). YouTube → a poster
+  New texts: dictionaries `home.*` and `whatWeDo.items[].accent`.
+- "Nuestro trabajo en video" (`WorkVideo.astro`, `#video`, after the team): `VIDEO_URL` (`PUBLIC_VIDEO_URL`). YouTube → a poster
   link that swaps in the youtube-nocookie player on click (nothing from YouTube loads before); MP4 → `<video controls preload="none">`;
   empty → not rendered (production until the client sends the unlisted link). Poster `video-trabajo.jpg` = a 1080p frame of the film.
 - Header: a thin fixed chocolate bar (64 px, 56 on phones) on every page, light logo left, spaced capital links, ES/EN and a
@@ -110,8 +110,8 @@ Inter were removed.
   home sections. The website never links to the catalog (see "Catálogo"). Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
   title band.
 - Footer (reference video): marfil with the monogram pattern (taupe 7 %), big dark logo, tagline and contact in spaced capitals,
-  numbered menu between two lines, "¿Conversamos?" in script, Instagram / WhatsApp / e-mail icons, copyright + Login, and a
-  full-width chocolate "Volver arriba" bar. Floating WhatsApp (56 px chocolate circle, line icon, the only shadow; cacao on hover) and a square back-to-top
+  numbered menu between two lines, "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons, copyright + Login, and a
+  full-width chocolate "Volver arriba" bar. Floating WhatsApp (56 px chocolate circle, line icon, the only shadow; taupe on hover) and a square back-to-top
   above it (taupe border, appears after 300 px without animation).
 
 **Spacing**: container 1180 px with 5 % side padding (`.container`); sections 144 px vertical padding (96 px on mobile, `.section`).
@@ -153,8 +153,8 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - Astro scopes component styles. A class passed to a child component is styled from the parent with `:global(.x)`,
   and when the child already sets the same property, raise specificity (`.parent :global(.x)`).
 - Home hero (`Hero.astro`): background clip under the header bar (100svh − header), `public/video/hero.mp4` (`HERO_VIDEO` in `src/config.ts`, how it was cut is
-  noted there) under a flat 50 % chocolate veil, the tagline in Newsreader capitals above the light logo, no buttons. Entrance: the
-  text fades in over an almost black veil that lightens to 50 % once the clip plays (the clip is never hidden, so its poster counts
+  noted there) under a flat 80 % chocolate veil (like the cover of the brand board), the tagline in Newsreader capitals above the light logo, no buttons. Entrance: the
+  text fades in over an almost solid veil that lightens to 80 % once the clip plays (the clip is never hidden, so its poster counts
   for LCP). `<video autoplay muted loop
   playsinline preload="metadata" poster>` whose `<source>` only has `data-src`: the script gives it the URL after `load` +
   `requestIdleCallback`, so the clip never competes with the first paint (with reduced motion it is never attached until the
@@ -185,8 +185,9 @@ Do not copy it into this project. Original and compressed videos live in `origin
   views pass `whatsapp="team" | "request"` to `BaseLayout` (default `home`).
 - SEO: `BusinessSchema.astro` (JSON-LD LocalBusiness, home only, confirmed data only). Analytics: Cloudflare Web Analytics
   beacon only when `PUBLIC_CF_ANALYTICS_TOKEN` is set.
-- Hero veil: flat rgb(46 28 18 / .5); re-check the tagline contrast if the clip changes.
-- Contrast: cacao (2.8:1) and taupe (2.3:1) on arena fail for text, so hovers on arena bands thicken the underline instead of recoloring.
+- Hero veil: flat rgb(84 72 59 / .8): the lowest contrast of the tagline over the whole clip (the white cake) is 4.6:1; re-check it if the clip changes.
+  Dark testimonial: rgb(84 72 59 / .82), lowest 4.8:1.
+- Contrast: taupe fails for small text on every light color, so hovers thicken the underline instead of recoloring.
 - Quote form (`QuoteForm.astro`, inside `QuoteSection.astro` on the home `#cotizar` and on `/nueva-solicitud`): 3 steps only with JS.
   `html.js` (inline script in `BaseLayout` <head>) hides steps 2–3 from the first paint; without JS the whole form shows and posts
   normally to `/api/solicitudes` (phase 5 must accept that form-encoded POST too). Field `name`s are the API contract: do not rename them.
@@ -234,8 +235,16 @@ D. Review of the other pages, leftover grep, screenshots in `docs/rediseno/ronda
 
 The owner sent `copiaesto.mp4` (a phone recording of another planner's site, kept out of git) and asked to recreate its layout,
 motion and design with GIC's palette, photos, video and texts; fonts and layout free. Their texts, logo and press claims are not copied.
-Palette mapping: their teal → chocolate, slate → cacao, white → marfil. Screenshots: `docs/rediseno/ronda3/`.
+Palette mapping: their teal → chocolate, slate → cacao, white → marfil (cacao left in round 3). Screenshots: `docs/rediseno/ronda3/`.
 Lighthouse (simulated mobile): home 83–91 performance, 100 accessibility / best practices / SEO; team 97, request 99.
+
+### Round 3 (client comments, 22 Dec 2026, branch `rediseno-marca`)
+
+The client reviewed the home on her phone and sent the brand board (`BRANDBOARD_GIC Events`), three captions and a voice note:
+- colors exactly from the board. The light brown (`#89614A`) was not in it. She loves the last two (`#837568`, `#54483B`), the second
+  (`#E2DFD8`) may be used, the third (`#C4B7A7`) as little as possible;
+- the counters block "Nuestros eventos" is not needed → `home/Proof.astro` and its texts deleted;
+- the script lettering is too cursive → Outfit; "¿Conversamos?" → "Contáctanos" / "Contact us".
 
 ## Catálogo (phase 7, quote 003-2026)
 
@@ -248,7 +257,7 @@ links to it (header, menu, footer) and it is not in the sitemap; the catalog lin
 instead of the site footer and skips the mobile menu). It is reached only by its URL / the QR. Keep it that way.
 
 **Changing products** — everything lives in `src/data/catalogo.ts`:
-- `CATALOGO_CONFIG.demo`: `true` while the data is the example (arena notice on top + `noindex`). Set `false` with the real list.
+- `CATALOGO_CONFIG.demo`: `true` while the data is the example (lino notice on top + `noindex`). Set `false` with the real list.
 - `CATALOGO_CONFIG.maxCantidad` caps one line; `CATALOGO_CONFIG.foto` is the wide cover photo.
 - Categories: `{id, nombre {es,en}, foto {src, alt {es,en}, pos?}, prefijo? {es,en}, productos}`. The category order is the page order;
   `prefijo` is added to the name in the WhatsApp message ("Paquete Baby shower").

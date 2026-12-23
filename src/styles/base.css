@@ -120,24 +120,21 @@ textarea {
 	padding-block: var(--section-y);
 }
 
-/* Light band: lines turn taupe and secondary text stays chocolate (cacao is below AA on arena). */
-.band-arena {
+/* Light band: lines turn taupe. */
+.band-lino {
 	--rule: var(--taupe);
-	background: var(--arena);
-}
-.band-arena .t-muted {
-	color: var(--chocolate);
+	background: var(--lino);
 }
 /*
  * Monogram pattern (round 2): the GC capsule from the client's print pattern (npm run pattern), fixed, never animated.
  * The SVG is a mask, so the color and strength come from --pattern-color / --pattern-opacity:
- * white 18 % on arena, taupe 7 % on marfil. Capsules ~70 px high (50 px on phones); the tile keeps the original stagger.
+ * taupe 14 % on lino, 7 % on marfil. Capsules ~70 px high (50 px on phones); the tile keeps the original stagger.
  * The host needs a position; the layer sits under its content (z-index -1 inside the isolated host).
  * --pattern-inset moves the layer's edges (default: the whole host).
  */
 .pattern-monogram {
-	--pattern-color: #ffffff;
-	--pattern-opacity: 0.18;
+	--pattern-color: var(--taupe);
+	--pattern-opacity: 0.14;
 	--pattern-h: 70px; /* capsule height */
 	isolation: isolate;
 }
@@ -157,13 +154,6 @@ textarea {
 	.pattern-monogram {
 		--pattern-h: 50px;
 	}
-}
-
-/* Mid band (reference video: the slate band). Marfil text on cacao is 4.9:1. */
-.band-cacao {
-	--rule: var(--marfil-70);
-	background: var(--cacao);
-	color: var(--marfil);
 }
 
 /* ---------- Arrow calls to action (reference video): a long thin arrow after the text ---------- */
@@ -205,7 +195,9 @@ textarea {
 }
 .arrow-btn:hover,
 .arrow-btn:focus-visible {
-	background: var(--cacao);
+	background: var(--marfil);
+	color: var(--chocolate);
+	box-shadow: inset 0 0 0 1px var(--chocolate);
 }
 .arrow-btn--light {
 	background: var(--marfil);
@@ -213,7 +205,7 @@ textarea {
 }
 .arrow-btn--light:hover,
 .arrow-btn--light:focus-visible {
-	background: var(--arena);
+	background: var(--lino);
 	color: var(--chocolate);
 }
 /* Text link with a line under text and arrow. */
@@ -276,13 +268,13 @@ textarea {
 	line-height: 1.1;
 	text-transform: uppercase;
 }
-.t-script {
-	font-family: var(--font-script);
-	font-weight: 400;
-	font-size: var(--fs-script);
-	line-height: 1;
-	text-transform: none;
-	letter-spacing: 0;
+/* Accent word (the word above each card, couple names, "Contáctanos"): Outfit, upright, never a script. */
+.t-accent {
+	font-family: var(--font-accent);
+	font-weight: 300;
+	font-size: var(--fs-accent);
+	line-height: 1.2;
+	letter-spacing: 0.02em;
 }
 /* Small spaced sentence under titles (reference: "YOU'RE NOT JUST ANYONE…"). */
 .t-kicker {
@@ -292,15 +284,9 @@ textarea {
 	line-height: 1.9;
 	text-transform: uppercase;
 }
-/* Secondary text (captions, roles, descriptions): cacao, only on marfil (4.9:1). On arena it stays chocolate. */
+/* Secondary text (captions, roles, descriptions): chocolate too; taupe is under AA at small sizes. */
 .t-muted {
-	color: var(--cacao);
-}
-/* Display numbers (counters): lining figures so they align like the logo letters. */
-.t-number {
-	font-family: var(--font-display);
-	font-weight: 200;
-	font-variant-numeric: lining-nums;
+	color: var(--chocolate);
 }
 .t-label {
 	font-family: var(--font-body);
@@ -310,7 +296,7 @@ textarea {
 	text-transform: uppercase;
 }
 
-/* Quiet links: a thin line under the text at rest (caqui on marfil, taupe on arena), chocolate and thicker on
+/* Quiet links: a thin line under the text at rest (arena on marfil, taupe on lino), chocolate and thicker on
    hover/focus. */
 .link {
 	text-decoration: underline;
