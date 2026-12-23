@@ -23,7 +23,9 @@ const s = t.services;
 				s.items.map((item) => (
 					<li class="services__item">
 						<h3 class="t-card">{item.title}</h3>
-						<p class="services__points">{item.points.join(' · ')}</p>
+						<ul class="services__points">
+							{item.points.map((p) => <li>{p.replace(/\.$/, '')}</li>)}
+						</ul>
 						<a
 							class="arrow-link"
 							href={sectionHref('quote', locale)}
@@ -85,8 +87,13 @@ const s = t.services;
 	.services__item:last-child {
 		border-bottom: 1px solid var(--rule);
 	}
+	/* One point per line: no loose separators at any width. */
 	.services__points {
-		max-width: 44em;
+		display: grid;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 		font-size: var(--fs-body-sm);
 		font-weight: 300;
 	}

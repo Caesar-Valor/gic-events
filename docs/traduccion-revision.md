@@ -268,7 +268,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | home › stories › galleryLink | Explora la galería | Explore the gallery |
 | home › stories › galleryAlt | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
 | home › stories › quoteAlt | Novia caminando hacia un arco de flores en una ceremonia al aire libre | Bride walking towards a floral arch at an outdoor ceremony |
-| home › manifesto › kicker | Cuando planificamos tu evento, se ve más o menos así — | When we plan your event, it goes a little something like this — |
+| home › manifesto › kicker | Cuando planificamos tu evento, se ve más o menos así: | When we plan your event, it goes a little something like this: |
 | home › instagram › título | En Instagram | On Instagram |
 | home › instagram › texto | Síguenos para ver más bodas, eventos y lo que pasa detrás de escena. | Follow along for more weddings, events and what happens behind the scenes. |
 | home › instagram › texto alternativo de la foto › 1 | Salón con techo de flores y candelabros | Ballroom with a ceiling of flowers and chandeliers |

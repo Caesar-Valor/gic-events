@@ -5,7 +5,7 @@
  * with the Instagram / WhatsApp / e-mail icons, the copyright with Login → /admin, and a full-width chocolate
  * "Volver arriba" bar.
  */
-import {BUSINESS} from '../config';
+import {ADMIN_ENABLED, BUSINESS} from '../config';
 import {fill, routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
 import {whatsappUrl, type WhatsappContext} from '../lib/whatsapp';
 import Icon from './Icon.astro';
@@ -65,7 +65,7 @@ const navLinks = [
 		</ul>
 		<div class="footer__bottom">
 			<p>{fill(t.footer.copyright, {year})}</p>
-			<a class="footer__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>
+			{ADMIN_ENABLED && <a class="footer__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>}
 		</div>
 	</div>
 	<button type="button" class="footer__top" data-back-to-top>{t.home.footer.backToTop}</button>
@@ -212,6 +212,15 @@ const navLinks = [
 	.footer__top:focus-visible {
 		background: var(--lino);
 		color: var(--chocolate);
+	}
+	/* Narrow phones: phone and e-mail on two lines, without the dot. */
+	@media (max-width: 389px) {
+		.footer__contact {
+			flex-direction: column;
+		}
+		.footer__contact span {
+			display: none;
+		}
 	}
 	/* Phones: taller bar; the floating WhatsApp circle sits on its right end, clear of the centered text. */
 	@media (max-width: 859px) {

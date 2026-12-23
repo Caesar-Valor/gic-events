@@ -8,6 +8,9 @@ export const BUSINESS = {
 	facebookUrl: '',
 } as const;
 
+/** Admin panel (phase 5). While false, no page links to /admin: it does not exist yet and would show the 404. */
+export const ADMIN_ENABLED = false;
+
 /**
  * Home hero background clip (round 2): 9.8 s of the client's wedding film (originales/gic_events.mp4: 197.0–197.8 s, candle tables,
  * then 199.5–208.5 s, reception decor; the invitation card with text and the posed team photo are left out), 1280×720 H.264

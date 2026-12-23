@@ -110,7 +110,7 @@ client found them "muy cursiva" (round 3). EB Garamond and Inter were removed.
   home sections. The website never links to the catalog (see "Catálogo"). Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
   title band.
 - Footer (reference video): marfil with the monogram pattern (taupe 7 %), big dark logo, tagline and contact in spaced capitals,
-  numbered menu between two lines, "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons, copyright + Login, and a
+  numbered menu between two lines, "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons, copyright (+ Login only while `ADMIN_ENABLED` in `src/config.ts`: the panel does not exist yet), and a
   full-width chocolate "Volver arriba" bar. Floating WhatsApp (56 px chocolate circle, line icon, the only shadow; taupe on hover) and a square back-to-top
   above it (taupe border, appears after 300 px without animation).
 

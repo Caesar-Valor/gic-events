@@ -4,6 +4,7 @@
  * <dialog> gives focus trapping and Esc; focus returns to the button on close.
  * Login → /admin lives here (small, discreet) and in the footer.
  */
+import {ADMIN_ENABLED} from '../config';
 import {routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
@@ -37,7 +38,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 	</nav>
 	<div class="mobile-menu__foot">
 		<LanguageSwitcher locale={locale} />
-		<a class="mobile-menu__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>
+		{ADMIN_ENABLED && <a class="mobile-menu__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>}
 	</div>
 </dialog>
 

@@ -24,6 +24,8 @@ interface Props {
 }
 const {locale} = Astro.props;
 const t = useTranslations(locale);
+// "Events & Wedding Planners · República Dominicana": one line on desktop, two lines without the dot on phones.
+const [role, place] = t.hero.tagline.split(' · ');
 ---
 
 <section class="hero" data-hero>
@@ -42,7 +44,7 @@ const t = useTranslations(locale);
 	</video>
 	<div class="hero__veil" aria-hidden="true"></div>
 	<div class="hero__brand">
-		<p class="hero__tagline">{t.hero.tagline}</p>
+		<p class="hero__tagline"><span>{role}</span><span class="hero__dot"> · </span><span>{place}</span></p>
 		<Logo class="hero__logo" label={t.meta.siteName} />
 	</div>
 	<button type="button" class="hero__toggle" data-hero-toggle data-label-pause={t.hero.pauseVideo} data-label-play={t.hero.playVideo}>
@@ -159,7 +161,6 @@ const t = useTranslations(locale);
 	}
 	/* Newsreader 200 (preloaded): thin capitals above the logo, as in the reference. */
 	.hero__tagline {
-		max-width: 26em;
 		font-family: var(--font-display);
 		font-size: clamp(1.125rem, 1.6vw, 1.5rem);
 		font-weight: 200;
@@ -197,12 +198,17 @@ const t = useTranslations(locale);
 	.hero__toggle.is-paused .hero__toggle-icon--play {
 		display: inline-flex;
 	}
+	@media (max-width: 700px) {
+		.hero__tagline span {
+			display: block;
+		}
+		.hero__tagline .hero__dot {
+			display: none;
+		}
+	}
 	@media (max-width: 575px) {
 		.hero__brand {
 			gap: 20px;
-		}
-		.hero__tagline {
-			max-width: 16em;
 		}
 		/* Phones: the WhatsApp circle is 16 px from the edges. */
 		.hero__toggle {
