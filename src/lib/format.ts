@@ -2,7 +2,7 @@
  * Locale-aware formatting. Spanish pages use es-DO, English pages en-US
  * (numbers, money ranges, dates and times).
  */
-import type {Locale} from '../i18n/utils';
+import type {Locale} from '../i18n/locales';
 
 export const LOCALE_TAGS: Record<Locale, string> = {es: 'es-DO', en: 'en-US'};
 

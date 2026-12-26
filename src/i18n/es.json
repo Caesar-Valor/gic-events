@@ -23,8 +23,7 @@
     "contact": "Contacto",
     "cta": "Cotizar evento",
     "menu": "Menú",
-    "close": "Cerrar",
-    "login": "Login"
+    "close": "Cerrar"
   },
   "footer": {
     "tagline": "Events & Wedding Planners en República Dominicana.",
@@ -556,7 +555,7 @@
   "privacy": {
     "title": "Aviso de privacidad",
     "metaDescription": "Qué datos pide la página de GIC Events & Weddings, para qué se usan y cómo pedir verlos, corregirlos o borrarlos.",
-    "draftNote": "Borrador: falta la aprobación de GIC Events.",
+    "draftNote": "Borrador: falta la aprobación de GIC Events y decir cuánto tiempo se guardan los datos.",
     "sections": [
       {
         "title": "Quién recoge tus datos",
@@ -570,6 +569,16 @@
         "text": [
           "El formulario de cotización pide tu nombre y apellido, tu número de WhatsApp y tu correo electrónico, y los datos de tu evento: tipo, fecha, hora, lugar, cantidad de invitados, presupuesto estimado y tu mensaje.",
           "Los usamos para responderte y preparar tu cotización."
+        ],
+        "contact": false
+      },
+      {
+        "title": "Dónde se guardan y quién los procesa",
+        "text": [
+          "Tu solicitud se guarda en la base de datos de esta página, en Cloudflare, la empresa que la aloja. Solo entra el equipo autorizado de GIC Events.",
+          "El aviso que recibimos por cada solicitud pasa por Resend, un servicio de envío de correos, y queda en nuestra bandeja.",
+          "Cloudflare Turnstile comprueba que quien envía el formulario no sea un robot; para eso analiza datos técnicos de tu navegador y tu conexión. Para frenar envíos repetidos también guardamos, alrededor de un día, un código calculado a partir de tu conexión, no tu dirección.",
+          "Lo que borramos puede seguir hasta 7 días en las copias de seguridad de la base."
         ],
         "contact": false
       },

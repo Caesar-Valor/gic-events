@@ -1,4 +1,4 @@
-# Security headers for Cloudflare Pages (GitHub Pages ignores this file; the CSP itself is a <meta> on each page).
+# Security headers for the static files of the gic-web Worker; its own answers set theirs in backend/site (GitHub Pages ignores this file; the CSP itself is a <meta> on each page).
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

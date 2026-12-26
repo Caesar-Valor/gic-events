@@ -2,11 +2,11 @@
 /**
  * #video — "Nuestro trabajo en video" (round 2), between the team and "Lo que hacemos": the client's full wedding film with normal controls,
  * no autoplay. The source is VIDEO_URL (src/config.ts):
- * - YouTube (the plan: an unlisted video): a poster with a play button; the click swaps in the youtube-nocookie player,
+ * - YouTube (an unlisted video): a poster with a play button; the click swaps in the youtube-nocookie player,
  *   so nothing from YouTube loads until the visitor asks for it. Without JS the poster is a link to YouTube.
- * - MP4 (development: originales/gic-events-720p.mp4; phase 5: R2): a native <video controls preload="none">.
+ * - MP4 (R2, see `npm run media:inicial`; development: originales/gic-events-720p.mp4): a native <video controls preload="none">.
  * - Empty: the section is not rendered.
- * TODO(cliente): approve the title (dictionaries: workVideo.title) and send the YouTube link (PUBLIC_VIDEO_URL).
+ * TODO(cliente): approve the title (dictionaries: workVideo.title).
  */
 import {getImage} from 'astro:assets';
 import {parseVideoUrl, VIDEO_URL} from '../config';

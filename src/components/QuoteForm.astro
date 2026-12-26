@@ -5,19 +5,22 @@
  *
  *   1. ¿Qué celebras?        tipo_evento (chips with aria-pressed; the <select> is the no-JS control)
  *   2. ¿Cuándo y dónde?      fecha, hora, invitados, lugar, moneda, presupuesto
- *   3. ¿Cómo te contactamos? nombre, apellido, pre_celular + celular, correo, mensaje (+ honeypot, Turnstile in phase 5)
+ *   3. ¿Cómo te contactamos? nombre, apellido, pre_celular + celular, correo, mensaje (+ honeypot and Turnstile)
  *
  * Progress bar (Evento · Fecha · Contacto) and "Paso X de 3" in an aria-live region. Each step is validated before
  * moving on and focus goes to the first error. On success: "¡Gracias! Recibimos tu solicitud." + "Enviar también
  * por WhatsApp" with the summary already written.
  *
  * Without JavaScript the whole form is shown on one page with native browser validation and a normal POST.
- * TODO(fase 5): POST /api/solicitudes must also accept application/x-www-form-urlencoded (no-JS) and redirect back
- * with a confirmation.
+ * The server does not store that POST (nothing proves it is not a robot): it answers with a page whose WhatsApp button has
+ * the data already written (backend/site/fallback-page.ts).
+ *
+ * Turnstile (PUBLIC_TURNSTILE_SITEKEY; without it nothing is loaded): the script loads the first time someone touches the
+ * form and the widget is drawn in step 3, visible only if Cloudflare needs the visitor to do something.
+ * `envio` identifies one submission: retries send the same one, so the server never stores it twice.
  */
 import {BUSINESS} from '../config';
 import {fill, routePath, useTranslations, type Locale} from '../i18n/utils';
-import {LOCALE_TAGS} from '../lib/format';
 import {BUDGETS, budgetLabel, COUNTRY_CODES, CURRENCIES, DEFAULT_CURRENCY, EVENT_TYPES, LIMITS} from '../lib/request-options';
 import Button from './Button.astro';
 import FormField from './FormField.astro';
@@ -36,11 +39,11 @@ const defaultCurrency = DEFAULT_CURRENCY[locale];
 const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/solicitudes`;
 const clientConfig = {
 	locale,
-	localeTag: LOCALE_TAGS[locale],
 	budgets,
 	errors: t.request.errors,
 	whatsapp: {number: BUSINESS.whatsappNumber, ...t.request.whatsapp},
 	endpoint,
+	turnstileSitekey: import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '',
 	sending: t.request.sending,
 	limits: LIMITS,
 	stepOf: q.stepOf,
@@ -152,11 +155,11 @@ const stepTitles = [q.step1, q.step2, q.step3];
 				</FormField>
 			</div>
 
-			{/* Honeypot for bots: hidden from people and assistive tech; the server rejects it if filled (phase 5). */}
+			{/* Honeypot for bots: hidden from people and assistive tech; the server ignores the request if it is filled. */}
 			<div class="quote-form__trap" aria-hidden="true">
 				<label>Website <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label>
 			</div>
-			{/* Phase 5: Cloudflare Turnstile widget goes here. */}
+			<div class="quote-form__check" data-turnstile></div>
 
 			<p class="quote-form__summary" role="alert" data-summary hidden></p>
 			<p class="quote-form__note">{t.request.requiredNote} <span aria-hidden="true">*</span></p>
@@ -192,13 +195,41 @@ const stepTitles = [q.step1, q.step2, q.step3];
 </div>
 
 <script>
+	import type {Locale} from '../i18n/locales';
+	import {requestMessage, whatsappLink, type RequestMessageTexts} from '../lib/request-message';
+	import {EMAIL} from '../lib/request-options';
+
+	type Turnstile = {
+		render: (el: HTMLElement, options: Record<string, unknown>) => string;
+		reset: (id: string) => void;
+	};
+	type TurnstileWindow = Window & {turnstile?: Turnstile; gicTurnstileReady?: () => void};
+	const win = window as TurnstileWindow;
+
+	/** Loads Turnstile once per page; a failed load can be tried again. */
+	let turnstileScript: Promise<Turnstile> | null = null;
+	const loadTurnstile = () =>
+		(turnstileScript ??= new Promise<Turnstile>((resolve, reject) => {
+			win.gicTurnstileReady = () => (win.turnstile ? resolve(win.turnstile) : reject(new Error('turnstile')));
+			const script = document.createElement('script');
+			script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=gicTurnstileReady';
+			script.async = true;
+			script.onerror = () => {
+				script.remove();
+				turnstileScript = null;
+				reject(new Error('turnstile'));
+			};
+			document.head.append(script);
+		}));
+	const CHECK_TIMEOUT = 8000;
+
 	type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 	type Config = {
-		locale: string;
-		localeTag: string;
+		locale: Locale;
 		budgets: Record<string, {value: string; label: string}[]>;
 		errors: Record<string, string>;
-		whatsapp: {number: string; intro: string; lines: Record<string, string>};
+		whatsapp: RequestMessageTexts & {number: string};
+		turnstileSitekey: string;
 		sending: string;
 		endpoint: string;
 		limits: {phoneDigits: [number, number]; guests: [number, number]};
@@ -252,7 +283,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 				const [min, max] = cfg.limits.phoneDigits;
 				if (digits < min || digits > max || /[^\d\s()+-]/.test(el.value)) return cfg.errors.phone;
 			}
-			if (v.typeMismatch && el.type === 'email') return cfg.errors.email;
+			if (el.type === 'email' && (v.typeMismatch || !EMAIL.test(el.value.trim()))) return cfg.errors.email;
 			if (check === 'guests' && (v.rangeUnderflow || v.rangeOverflow || v.stepMismatch || v.badInput)) return cfg.errors.guests;
 			if (check === 'future' && v.rangeUnderflow) return cfg.errors.date;
 			if (v.tooLong) return cfg.errors.tooLong;
@@ -300,11 +331,51 @@ const stepTitles = [q.step1, q.step2, q.step3];
 			return invalid[0] ?? null;
 		};
 
+		// ---- Turnstile: proves it is not a robot. Each token works once and expires after 5 minutes (Turnstile renews it).
+		const checkBox = root.querySelector<HTMLElement>('[data-turnstile]')!;
+		let checkId: string | null = null;
+		let token = '';
+		let onToken: (() => void) | null = null;
+		const drawCheck = async () => {
+			const turnstile = await loadTurnstile();
+			checkId ??= turnstile.render(checkBox, {
+				sitekey: cfg.turnstileSitekey,
+				action: 'solicitud',
+				appearance: 'interaction-only',
+				language: cfg.locale,
+				size: 'flexible',
+				'response-field': false,
+				callback: (value: string) => {
+					token = value;
+					onToken?.();
+				},
+				'expired-callback': () => (token = ''),
+			});
+		};
+		/** The token, waiting for it up to 8 seconds ('' when it does not arrive). */
+		const getToken = () =>
+			new Promise<string>((resolve) => {
+				if (token) return resolve(token);
+				const done = () => {
+					clearTimeout(timer);
+					onToken = null;
+					resolve(token);
+				};
+				const timer = setTimeout(done, CHECK_TIMEOUT);
+				onToken = done;
+				drawCheck().catch(done);
+			});
+		if (cfg.turnstileSitekey) {
+			const preload = () => void loadTurnstile().catch(() => {});
+			for (const type of ['pointerdown', 'focusin']) form.addEventListener(type, preload, {once: true});
+		}
+
 		// ---- Navigation
 		let current = 0;
 		const goTo = (index: number, focusTitle = true) => {
 			current = index;
 			steps.forEach((s, i) => (s.hidden = i !== index));
+			if (cfg.turnstileSitekey && index === steps.length - 1) drawCheck().catch(() => {});
 			bars.forEach((b, i) => b.classList.toggle('is-done', i <= index));
 			status.textContent = fill(cfg.stepOf, {current: index + 1, total: steps.length});
 			if (focusTitle) {
@@ -348,31 +419,9 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		// ---- WhatsApp summary
 		const whatsappUrl = () => {
 			const data = new FormData(form);
-			const pick = (name: string) => String(data.get(name) ?? '').trim();
 			const optionText = (id: string) => form.querySelector<HTMLSelectElement>(`#${id}`)?.selectedOptions[0]?.text ?? '';
-			const fmtDate = (iso: string) => {
-				const [y, m, d] = iso.split('-').map(Number);
-				return y ? new Intl.DateTimeFormat(cfg.localeTag, {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(Date.UTC(y, m - 1, d))) : '';
-			};
-			const fmtTime = (hhmm: string) => {
-				const [h, min] = hhmm.split(':').map(Number);
-				return hhmm ? new Intl.DateTimeFormat(cfg.localeTag, {timeStyle: 'short', timeZone: 'UTC'}).format(new Date(Date.UTC(2000, 0, 1, h, min))) : '';
-			};
-			const L = cfg.whatsapp.lines;
-			const rows: [string, string][] = [
-				[L.nombre, `${pick('nombre')} ${pick('apellido')}`.trim()],
-				[L.celular, `${pick('pre_celular')} ${pick('celular')}`.trim()],
-				[L.correo, pick('correo')],
-				[L.tipoEvento, pick('tipo_evento') ? optionText('tipo_evento') : ''],
-				[L.lugar, pick('lugar')],
-				[L.fecha, fmtDate(pick('fecha'))],
-				[L.hora, fmtTime(pick('hora'))],
-				[L.invitados, pick('invitados')],
-				[L.presupuesto, optionText('presupuesto')],
-				[L.mensaje, pick('mensaje')],
-			];
-			const body = [cfg.whatsapp.intro, '', ...rows.filter(([, v]) => v).map(([k, v]) => `*${k}:* ${v}`)].join('\n');
-			return `https://wa.me/${cfg.whatsapp.number}?text=${encodeURIComponent(body)}`;
+			const labels = {eventType: eventSelect.value ? optionText('tipo_evento') : '', budget: optionText('presupuesto')};
+			return whatsappLink(cfg.whatsapp.number, requestMessage((name) => String(data.get(name) ?? ''), labels, cfg.whatsapp, cfg.locale));
 		};
 
 		const showResult = (kind: 'success' | 'failure') => {
@@ -389,6 +438,10 @@ const stepTitles = [q.step1, q.step2, q.step3];
 			}
 			result.focus();
 		};
+
+		// Missing on plain http (only localhost and https have it): the server then rejects the request and WhatsApp is offered.
+		const newId = () => crypto.randomUUID?.() ?? '';
+		let envio = newId();
 
 		form.addEventListener('submit', async (e) => {
 			e.preventDefault();
@@ -410,16 +463,21 @@ const stepTitles = [q.step1, q.step2, q.step3];
 			submit.disabled = true;
 			submitLabel.textContent = cfg.sending;
 			try {
+				const check = cfg.turnstileSitekey ? await getToken() : '';
+				if (cfg.turnstileSitekey && !check) return showResult('failure');
 				const payload = Object.fromEntries(new FormData(form).entries());
 				const res = await fetch(cfg.endpoint, {
 					method: 'POST',
 					headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-					body: JSON.stringify({...payload, idioma: cfg.locale}),
+					body: JSON.stringify({...payload, idioma: cfg.locale, envio, 'cf-turnstile-response': check}),
 				});
 				showResult(res.ok ? 'success' : 'failure');
 			} catch {
 				showResult('failure');
 			} finally {
+				// Every attempt needs a new token.
+				token = '';
+				if (checkId) win.turnstile?.reset(checkId);
 				submit.disabled = false;
 				submitLabel.textContent = original;
 			}
@@ -427,6 +485,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 
 		root.querySelector('[data-restart]')?.addEventListener('click', () => {
 			form.reset();
+			envio = newId();
 			currency.dispatchEvent(new Event('change'));
 			pickEvent('');
 			controlsIn(form).forEach((el) => {

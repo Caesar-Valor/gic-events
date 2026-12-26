@@ -12,7 +12,17 @@
     "icons": "node scripts/generate-icons.mjs",
     "pattern": "node scripts/generate-pattern.mjs",
     "qr": "node scripts/generate-qr.mjs",
-    "traduccion": "node scripts/translation-review.mjs"
+    "traduccion": "node scripts/translation-review.mjs",
+    "local": "tsx backend/tools/local.ts",
+    "local:wifi": "tsx backend/tools/local.ts --wifi",
+    "migrar": "tsx backend/tools/migrate.ts",
+    "usuario": "tsx backend/tools/user.ts",
+    "media:inicial": "tsx backend/tools/initial-media.ts",
+    "desplegar": "tsx backend/tools/deploy.ts",
+    "tipos": "tsc -p backend/tsconfig.workers.json && tsc -p backend/tsconfig.web.json && tsc -p backend/tsconfig.node.json",
+    "pruebas:api": "vitest run -c backend/vitest.config.ts",
+    "pruebas:navegador": "tsx backend/tools/local.ts --solo-armar && playwright test -c backend/playwright.config.ts",
+    "pruebas": "npm run tipos && npm run pruebas:api && npm run pruebas:navegador"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -20,13 +30,29 @@
     "@fontsource/inter": "^6.0.0",
     "@fontsource/outfit": "^5.3.1",
     "astro": "^7.5.2",
+    "hono": "^5.0.6",
+    "jose": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^6.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
     "opentype.js": "^1.3.4",
     "potrace": "^2.1.8",
     "qrcode": "^1.5.4",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

@@ -4,7 +4,9 @@
  * a fixed mosaic (client request, round 2: nothing moves). Desktop: 4 columns, 240 px rows, grid-auto-flow: dense;
  * `formato: tall` spans two rows and `wide` two columns. Phones: 2 columns. Filtering hides the other photos.
  * A tap on a photo opens the lightbox (keyboard and swipe), which navigates through the visible items.
- * Data: placeholder items shaped like the `galeria` table; phase 5 loads them from GET /api/galeria.
+ * Data: the photos built into the page (src/data/gallery.ts) are drawn first; then the script asks GET /api/galeria (what the
+ * team manages in the panel) and, if it brings at least one item, rebuilds the mosaic, the filters and the lightbox with it.
+ * If the API fails or is empty, the built-in photos stay.
  */
 import {getImage, Image} from 'astro:assets';
 import {parseVideoUrl} from '../config';
@@ -39,9 +41,11 @@ const lightboxData = entries.map(({item, title, alt, youtubeId, full}) => ({
 	alt,
 }));
 const filters = ['todas', ...GALLERY_CATEGORIES] as const;
+const sizes = {normal: '(max-width: 859px) 45vw, 290px', wide: '(max-width: 859px) 90vw, 580px'};
+const clientConfig = {locale, endpoint: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/galeria`, open: t.gallery.open, playVideo: t.gallery.playVideo, sizes};
 ---
 
-<section class="section gallery" id={SECTIONS.gallery[locale]} data-gallery>
+<section class="section gallery" id={SECTIONS.gallery[locale]} data-gallery data-config={JSON.stringify(clientConfig)}>
 	<div class="container">
 		<div class="gallery__head">
 			<h2 class="t-section">{t.gallery.title}</h2>
@@ -55,7 +59,7 @@ const filters = ['todas', ...GALLERY_CATEGORIES] as const;
 				}
 			</div>
 		</div>
-		<ul class="gallery__grid">
+		<ul class="gallery__grid" data-gallery-grid>
 			{
 				entries.map(({item, title, alt, youtubeId}, i) => (
 					<li class:list={['gallery__cell', item.formato && `is-${item.formato}`]} data-category={item.categoria}>
@@ -65,7 +69,7 @@ const filters = ['todas', ...GALLERY_CATEGORIES] as const;
 									src={item.image}
 									alt={alt}
 									widths={[400, 600, 900, 1200]}
-									sizes={item.formato === 'wide' ? '(max-width: 859px) 90vw, 580px' : '(max-width: 859px) 45vw, 290px'}
+									sizes={item.formato === 'wide' ? sizes.wide : sizes.normal}
 									loading="lazy"
 								/>
 							) : (
@@ -81,6 +85,15 @@ const filters = ['todas', ...GALLERY_CATEGORIES] as const;
 				))
 			}
 		</ul>
+		{/* One mosaic cell, cloned by the script for the items of the API. */}
+		<template data-gallery-cell>
+			<li class="gallery__cell">
+				<button type="button" class="gallery__item">
+					<img alt="" loading="lazy" decoding="async" />
+					<span class="gallery__play" aria-hidden="true"><Icon name="play" size={28} /></span>
+				</button>
+			</li>
+		</template>
 		<p class="gallery__empty" data-gallery-empty hidden>{t.gallery.empty}</p>
 	</div>
 
@@ -96,19 +109,41 @@ const filters = ['todas', ...GALLERY_CATEGORIES] as const;
 <script>
 	type Entry = {id: string; type: 'photo' | 'video'; src: string | null; embed: string | null; title: string; alt: string};
 
+	/** One item of GET /api/galeria. */
+	type ApiItem = {
+		id: string;
+		tipo: 'foto' | 'video';
+		categoria: string;
+		formato: string;
+		pequena: string | null;
+		grande: string | null;
+		ancho: number | null;
+		alto: number | null;
+		youtube_id: string | null;
+		titulo: Record<string, string>;
+		alt: Record<string, string>;
+	};
+	type Config = {locale: string; endpoint: string; open: string; playVideo: string; sizes: {normal: string; wide: string}};
+	/** Longest side of the small version of each photo (the panel makes it). */
+	const SMALL_SIDE = 800;
+
 	document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
-		const cells = [...root.querySelectorAll<HTMLElement>('.gallery__cell')];
+		const cfg = JSON.parse(root.dataset.config ?? '{}') as Config;
+		const grid = root.querySelector<HTMLElement>('[data-gallery-grid]')!;
+		const cellTemplate = root.querySelector<HTMLTemplateElement>('[data-gallery-cell]')!;
+		let cells = [...root.querySelectorAll<HTMLElement>('.gallery__cell')];
 		const empty = root.querySelector<HTMLElement>('[data-gallery-empty]')!;
 		const dialog = root.querySelector<HTMLDialogElement>('[data-gallery-lightbox]')!;
 		const stage = dialog.querySelector<HTMLElement>('[data-stage]')!;
 		const caption = dialog.querySelector<HTMLElement>('[data-caption]')!;
 		const counter = dialog.querySelector<HTMLElement>('[data-glb-counter]')!;
 		const counterText = dialog.dataset.counterText ?? '{current} / {total}';
-		const data = JSON.parse(dialog.dataset.items ?? '[]') as Entry[];
+		let data = JSON.parse(dialog.dataset.items ?? '[]') as Entry[];
 
 		// ---- Filters: hide the photos of the other categories (indexes of the visible ones feed the lightbox).
 		let visible = cells.map((_, i) => i);
-		const applyFilter = (category: string) => {
+		let category = 'todas';
+		const applyFilter = () => {
 			visible = [];
 			cells.forEach((cell, i) => {
 				const show = category === 'todas' || cell.dataset.category === category;
@@ -120,7 +155,8 @@ const filters = ['todas', ...GALLERY_CATEGORIES] as const;
 		root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn, _, all) =>
 			btn.addEventListener('click', () => {
 				all.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-				applyFilter(btn.dataset.filter ?? 'todas');
+				category = btn.dataset.filter ?? 'todas';
+				applyFilter();
 			}),
 		);
 
@@ -154,13 +190,13 @@ const filters = ['todas', ...GALLERY_CATEGORIES] as const;
 			lbPos = (lbPos + step + visible.length) % visible.length;
 			render();
 		};
-		root.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) =>
-			btn.addEventListener('click', () => {
-				lbPos = Math.max(0, visible.indexOf(Number(btn.dataset.open)));
-				render();
-				dialog.showModal();
-			}),
-		);
+		grid.addEventListener('click', (e) => {
+			const btn = (e.target as Element).closest<HTMLElement>('[data-open]');
+			if (!btn) return;
+			lbPos = Math.max(0, visible.indexOf(Number(btn.dataset.open)));
+			render();
+			dialog.showModal();
+		});
 		dialog.querySelector('[data-prev]')?.addEventListener('click', () => go(-1));
 		dialog.querySelector('[data-next]')?.addEventListener('click', () => go(1));
 		dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
@@ -193,6 +229,51 @@ const filters = ['todas', ...GALLERY_CATEGORIES] as const;
 		stage.addEventListener('click', (e) => {
 			if (swiped) e.stopPropagation();
 		}, true);
+
+		// ---- The gallery the team manages in the panel replaces the built-in photos (same markup, built with the DOM).
+		const useApiItems = (items: ApiItem[]) => {
+			const text = (values: Record<string, string>) => values[cfg.locale] ?? values.es ?? '';
+			data = items.map((item) => ({
+				id: item.id,
+				type: item.youtube_id ? 'video' : 'photo',
+				src: item.grande,
+				embed: item.youtube_id ? `https://www.youtube-nocookie.com/embed/${item.youtube_id}?autoplay=1&rel=0` : null,
+				title: text(item.titulo),
+				alt: text(item.alt),
+			}));
+			cells = items.map((item, i) => {
+				const cell = (cellTemplate.content.cloneNode(true) as DocumentFragment).querySelector<HTMLElement>('.gallery__cell')!;
+				const button = cell.querySelector<HTMLElement>('.gallery__item')!;
+				const img = cell.querySelector('img')!;
+				if (item.formato !== 'normal') cell.classList.add(`is-${item.formato}`);
+				cell.dataset.category = item.categoria;
+				button.dataset.open = String(i);
+				button.setAttribute('aria-label', (item.youtube_id ? cfg.playVideo : cfg.open).replace('{title}', data[i].title));
+				img.alt = data[i].alt;
+				if (item.youtube_id) img.src = `https://i.ytimg.com/vi/${item.youtube_id}/hqdefault.jpg`;
+				else if (item.pequena && item.grande && item.ancho && item.alto) {
+					const smallWidth = Math.round(item.ancho * Math.min(1, SMALL_SIDE / Math.max(item.ancho, item.alto)));
+					img.sizes = item.formato === 'wide' ? cfg.sizes.wide : cfg.sizes.normal;
+					img.srcset = `${item.pequena} ${smallWidth}w, ${item.grande} ${item.ancho}w`;
+					img.src = item.pequena;
+				}
+				if (!item.youtube_id) cell.querySelector('.gallery__play')!.remove();
+				return cell;
+			});
+			grid.replaceChildren(...cells);
+			applyFilter();
+		};
+		fetch(cfg.endpoint, {headers: {Accept: 'application/json'}})
+			.then((res) => (res.ok ? (res.json() as Promise<{items: ApiItem[]}>) : null))
+			.then((body) => {
+				if (!body?.items?.length) return;
+				// Never change the photos under an open lightbox.
+				if (dialog.open) dialog.addEventListener('close', () => useApiItems(body.items), {once: true});
+				else useApiItems(body.items);
+			})
+			.catch(() => {
+				/* the built-in photos stay */
+			});
 	});
 </script>
 

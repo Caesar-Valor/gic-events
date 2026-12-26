@@ -42,12 +42,12 @@ treat its inline styles, sizes, texts, section order, keyframes and flower SVG a
 | Site | Astro + TypeScript, own CSS with custom properties (no Bootstrap, no jQuery) |
 | Animations | No library (GSAP stays uninstalled). Home only: hero clip with its entrance, and the changing word. Nothing reacts to scrolling. Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades (lightbox, mobile menu). All off with reduced motion |
 | i18n | Astro i18n: Spanish at `/` (default), English at `/en/` |
-| Backend | Cloudflare Pages Functions (`/functions/api`) |
-| Database | Cloudflare D1 (SQLite), migrations in `/migrations` |
-| Gallery files | Cloudflare R2 |
+| Backend | Two Cloudflare Workers in `backend/`: `gic-web` (page, requests, gallery, files) and `gic-panel` (React + Vite panel, behind Access). Hono, zod |
+| Database | Cloudflare D1 (SQLite) `gic-events`, migrations in `backend/migrations` |
+| Gallery files and videos | Cloudflare R2 `gic-media` |
 | E-mail | Resend |
 | Anti-spam | Cloudflare Turnstile |
-| Hosting | Cloudflare Pages (free tiers) |
+| Hosting | Cloudflare Workers with static assets, not Pages (free tiers) |
 
 ## Design system (brand redesign — source of truth)
 
@@ -114,7 +114,7 @@ No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the
   home sections. The website links to the catalog only with its real products (see "Catálogo"). Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
   title band; each member has a 160 px square portrait (`retrato-*.png`, cropped above the laurel embroidered on the uniforms; provisional).
 - Footer (reference video): marfil with the monogram pattern (taupe 7 %), big dark logo, tagline and contact in spaced capitals,
-  numbered menu between two lines (with FAQ, and the catalog when it is not a demo), "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons, copyright, privacy notice (+ Login only while `ADMIN_ENABLED` in `src/config.ts`: the panel does not exist yet), and a
+  numbered menu between two lines (with FAQ, and the catalog when it is not a demo), "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons, copyright, privacy notice, and a
   full-width chocolate "Volver arriba" bar. Floating WhatsApp (56 px chocolate circle, line icon, the only shadow; taupe on hover) and a square back-to-top
   above it (taupe border, appears after 300 px without animation).
 
@@ -130,6 +130,11 @@ No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the
 | `npm run dev` | Astro dev server |
 | `npm run build` | `astro check` + production build (must pass at the end of every phase) |
 | `npm run preview` | Preview the build |
+| `npm run local` | Page (8790), panel (8791) and an e-mail catcher (8792) on this PC, with a local database. `-- --rol contenido` enters as an editor |
+| `npm run local:wifi` | The same, with the panel (only the panel) open to the phone on the wifi |
+| `npm run pruebas` | Types + `pruebas:api` (Vitest) + `pruebas:navegador` (Playwright at 390 and 1440) |
+| `npm run migrar` / `usuario` / `media:inicial` | Database, panel users and starting media; local, or Cloudflare with `-- --remoto` |
+| `npm run desplegar -- web` / `panel` | Publishes a Worker (the owner runs it) |
 | `npm run logo` | Vectorize the logos with potrace → `src/assets/logo/*.svg` (uses `material-cliente/` when present) |
 | `npm run icons` | Favicon (GIC letters of the wordmark, marfil background), apple-touch-icon and `og-image.jpg` from the vector logo |
 | `npm run qr` | Catalog QR → `docs/catalogo-qr.svg` + `.png` (1024 px, chocolate on marfil, level H). URL from `CATALOGO_URL` (default: the GitHub Pages preview) |
@@ -137,7 +142,7 @@ No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the
 Video compression uses the ffmpeg bundled with Remotion (not installed globally), called from its path:
 `C:\Users\Cesar Valenzuela\OneDrive\Desktop\Videos\node_modules\@remotion\compositor-win32-x64-msvc\ffmpeg.exe`.
 Do not copy it into this project. Original and compressed videos live in `originales/` (git-ignored). `.gitignore` ignores every
-`*.mp4`/`*.webm` except `public/video/`, which holds only the short hero clip (round 2; it moves to R2 in phase 5).
+`*.mp4`/`*.webm` except `public/video/`, which holds only the short hero clip (round 2; production plays it from R2).
 
 ## Folders
 
@@ -172,21 +177,21 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - Photos with the old laurel logo on the uniforms (`nosotros-equipo.jpg`, `equipo-gabriela.png`, `equipo-lissann.png`) were moved to
   `originales/fotos-sin-uso/`: do not bring them back.
 - `astro.config.mjs` reads `CATALOGO_CONFIG.demo` from `src/data/catalogo.ts` as text (that file imports photos): keep the `demo: true,` line format.
-- `src/pages/robots.txt.ts` writes robots.txt with the sitemap of the current domain; `public/_redirects` (Cloudflare Pages) sends `/login` to `/`.
+- `src/pages/robots.txt.ts` writes robots.txt with the sitemap of the current domain; `public/_redirects` (read by the Worker's static assets) sends `/login` to `/`.
 - `celular` is `type="text" inputmode="tel"`: `autocomplete="tel-national"` is not valid on `type="tel"`.
 - `scripts/assets/og-photo.jpg` (the candles photo) is used only by `npm run icons` for og-image.jpg.
 - "Cotizar este servicio" / "Cotizar este evento" store `{kind, label, eventType?}` in `sessionStorage['gic-quote-service']` and fire
   `quote:service`; the quote form reads it (`noteIntent` in `QuoteForm.astro`).
-- Request form: option values live in `src/lib/request-options.ts` (shared with the phase 5 API); labels in the dictionaries.
+- Request form: option values live in `src/lib/request-options.ts` (the server imports it: never copy it); labels in the dictionaries.
 - Logo: the wordmark is defined once per page as `<symbol id="gic-wordmark">` (`LogoSprite.astro`, in `BaseLayout`) and `Logo.astro`
   draws it with `<use>`. `src/lib/svg.ts` rounds the potrace path data to whole units (half the size, invisible at the sizes used).
 - CSS is inlined into each page (`build.inlineStylesheets: always`) to avoid render-blocking requests.
 - Security: `security.csp` in `astro.config.mjs` writes a Content-Security-Policy `<meta>` on every page with the hashes of Astro's
   scripts and styles. Consequences: no `style="…"` attributes and no inline `<script>`/`<style>` that Astro does not process (use
-  classes; set styles from JS instead), and every new outside service (Turnstile in phase 5, a CDN for photos…) must be added to its
-  directives. `public/_headers` adds the headers a `<meta>` cannot carry (frame-ancestors, HSTS, nosniff…) on Cloudflare Pages.
+  classes; set styles from JS instead), and every new outside service (a CDN for photos, analytics…) must be added to its
+  directives. `public/_headers` adds the headers a `<meta>` cannot carry (frame-ancestors, HSTS, nosniff…) on static files only: the Workers' own answers set theirs in code.
   External links use `rel="noopener noreferrer"`.
-- 404: `src/pages/404.astro` (es) and `src/pages/en/404.astro` (en). Cloudflare Pages serves the closest `404.html`, so an
+- 404: `src/pages/404.astro` (es) and `src/pages/en/404.astro` (en). Cloudflare serves the closest `404.html` (`not_found_handling`), so an
   integration in `astro.config.mjs` moves `/en/404/index.html` to `/en/404.html` after the build. `astro preview` always shows the root one.
 - WhatsApp links go through `whatsappUrl()` (`src/lib/whatsapp.ts`) with the page's first message (`floating.messages`);
   views pass `whatsapp="team" | "request"` to `BaseLayout` (default `home`).
@@ -197,7 +202,7 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - Contrast: taupe fails for small text on every light color, so hovers thicken the underline instead of recoloring.
 - Quote form (`QuoteForm.astro`, inside `QuoteSection.astro` on the home `#cotizar` and on `/nueva-solicitud`): 3 steps only with JS.
   `html.js` (inline script in `BaseLayout` <head>) hides steps 2–3 from the first paint; without JS the whole form shows and posts
-  normally to `/api/solicitudes` (phase 5 must accept that form-encoded POST too). Field `name`s are the API contract: do not rename them.
+  normally to `/api/solicitudes` (the Worker answers that form-encoded POST with a page that offers WhatsApp; it is not stored). Field `name`s are the API contract: do not rename them.
 - Pages are thin wrappers (`src/pages/*.astro`, `src/pages/en/*.astro`) around shared views in `src/views/` that take `locale`.
 - Formats per language via `src/lib/format.ts` (es-DO / en-US). Form default currency: DOP (es), USD (en).
 - `npm run traduccion` regenerates `docs/traduccion-revision.md` from the dictionaries; run it after changing any text.
@@ -260,6 +265,24 @@ catalog and the QR; no ovals; no laurel in any photo; no parallax, sticky photo 
 Google texts; FAQ; privacy notice; conditional catalog link; robots.txt and `_redirects`. Screenshots before/after: `docs/rediseno/ronda4/`.
 Pending: the monogram in apple-touch-icon, og-image and maybe the favicon (needs `material-cliente/drive/LOGOTIPO/PNG/`).
 Lighthouse (simulated mobile, local): home 95–98, other pages 99–100, accessibility / best practices / SEO 100 (catalog SEO 66 while `noindex`).
+
+## Backend (phase 5, quote 002-2026)
+
+Part A (everything local) is done; Part B puts it online (`DESPLIEGUE.md`, not written yet). The pattern comes from `C:\dev\panel-catalogo`.
+
+- `backend/site` — `gic-web`: `POST /api/solicitudes`, `GET /api/galeria`, `GET /media/…` and the cron (`scheduled.ts`, every 15 min: retries
+  notices, cleans `limites`, erases old data at 08:00 UTC). **It has no route that reads requests.** Only `/api/*` and `/media/*` run the Worker.
+- `backend/panel` — `gic-panel`: `server/` (API, Access JWT in `access.ts`, closed by default) and `web/` (React, Spanish only, no animations, real
+  paths because Access loses what follows a `#`). Roles `admin` / `contenido` come from the table `usuarios`; for `contenido` requests and settings are 404.
+- `backend/shared` — code of both Workers (notice e-mail, R2 files, states) and `panel-types.ts`, the contract between the panel and its API.
+- `backend/tools`, `backend/tests` — commands and tests. `backend` has its own tsconfigs and is excluded from the site's.
+- Tables and fields are in Spanish because they are the form's. Field names of the form = the API contract.
+- The website: `Gallery.astro` draws the built-in photos and replaces them with `/api/galeria` if it brings any. `PUBLIC_TURNSTILE_SITEKEY`,
+  `PUBLIC_VIDEO_URL` and `PUBLIC_HERO_VIDEO_URL` switch on Turnstile and the R2 videos; without them the page works as before.
+- `ENTORNO=local`, `CORREO_LOCAL` and `RESEND_URL_LOCAL` only exist in the `local.env` files / `--var` of the tools: in production they would open the panel.
+- Never log names, e-mails, phones or messages. The repository is public: no real e-mails, keys or client data in it.
+- Local gotchas: the panel's wrangler starts after the page's one, and wrangler's local traces are off, because both share a SQLite file
+  (SQLITE_BUSY). Playwright traces are off: the recorder reads `blob:` images and the panel's CSP blocks it. In CSS, `.sr-only` needs its `!important`.
 
 ## Catálogo (phase 7, quote 003-2026)
 

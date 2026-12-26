@@ -1,0 +1,1 @@
+{"extends": "./tsconfig.json", "compilerOptions": {"lib": ["es2024", "dom"], "types": ["node"]}, "include": ["tools", "tests/browser", "*.config.ts", "panel/vite.config.ts"]}

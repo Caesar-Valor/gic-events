@@ -15,7 +15,7 @@ Datos que faltan. En el código aparecen como `TODO(cliente)`.
 - [x] Historia para Nosotros (agosto de 2020, profesionalismo y calidad humana): recibida.
 - [ ] Fotos del equipo actualizadas, sin el logo viejo en el uniforme
 - [ ] Canal de YouTube o videos
-- [ ] **Subir el video a YouTube** (no listado) y poner el enlace en `PUBLIC_VIDEO_URL`; la sección «Nuestro trabajo en video» (ronda 2, fase C) se oculta mientras no exista.
+- [ ] **Subir el video a YouTube** (no listado): ya no hace falta para publicar, porque el video sale de R2 (fase 5). Solo si se prefiere YouTube.
 - [ ] Enlace de Facebook
 - [ ] Acceso al dominio gicevents.com.do
 
@@ -76,7 +76,7 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 - [x] **Hero:** calco con una sola foto (Gabriela & Abraham), como hoy.
 - [x] **Nosotros:** foto del equipo = Squarespace "Soraya%26CristhianWedding-254".
 - [x] **Video:** se usa la versión 720p (`-crf 28 -preset veryfast -movflags +faststart`, audio AAC 96k): **41 MB** (41.030.979 bytes, 5:45). Está en `originales/gic-events-720p.mp4`, fuera del repo; en desarrollo se sirve desde ahí y no se copia a `dist/`.
-- [ ] Video en producción: supera el límite de 25 MiB por archivo de Cloudflare Pages, así que en la Fase 5 se sube a R2 y su URL va en `PUBLIC_VIDEO_URL`. Hasta entonces, en producción el botón de play no tiene video.
+- [ ] Video en producción: se sube a R2 con `npm run media:inicial -- --remoto` (parte B de la fase 5) y su dirección va en `PUBLIC_VIDEO_URL`.
 - [ ] Fotos de testimonios: el rediseño muestra solo el texto y el nombre, sin foto. (Antes: `1-_7MB8w.jpeg` → Daviana & Manuel y `PG8O8QHk.jpeg` → Glory & Andrés.)
 - [ ] Fotos del equipo: `team-1-1.png` → Gabriela y `team-1-2.png` → Lissann (por el orden del sitio). Confirmar.
 
@@ -168,5 +168,22 @@ Hecho: letras del manual (Outfit e Inter), fotos sin óvalos ni logo viejo, pág
 
 ### Para el desarrollador
 
-- Si se activa Cloudflare Web Analytics o el video de YouTube, y cuando exista el servidor de la fase 5, revisar el aviso de privacidad.
+- Si se activa Cloudflare Web Analytics o el video de YouTube o se agregan videos de YouTube a la galería (su miniatura se pide a YouTube al abrir la página), revisar el aviso de privacidad.
 - El enlace al catálogo en el menú, el pie y el mapa del sitio aparece solo al poner `demo: false` en `src/data/catalogo.ts`.
+
+## Fase 5: solicitudes, avisos y panel (26 de diciembre de 2026)
+
+Hecho (parte A, en local): el formulario guarda cada solicitud y avisa por correo, y el panel organiza solicitudes, galería y ajustes.
+
+### Falta que el cliente responda
+
+- [ ] **Cuánto tiempo se guardan las solicitudes** (de 6 a 120 meses). Hay que decirlo en el aviso de privacidad y poner el mismo número en Ajustes. Mientras esté vacío no se borra nada.
+- [ ] **Correo que recibe los avisos.**
+- [ ] **Quién entra al panel** y con qué permiso: `admin` (todo) o `contenido` (solo la galería).
+- [ ] **Aprobar la sección nueva del aviso de privacidad:** «Dónde se guardan y quién los procesa».
+
+### Para el desarrollador
+
+- [ ] Parte B: `DESPLIEGUE.md` y publicar en Cloudflare con la dirección gratis.
+- [ ] Verificar un dominio en Resend: sin él, los avisos solo llegan al correo de la cuenta de Resend.
+- [ ] Poner este repositorio en privado cuando el cliente use el enlace nuevo.

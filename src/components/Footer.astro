@@ -5,9 +5,9 @@
  * with the Instagram / WhatsApp / e-mail icons, the copyright with the privacy notice (and Login → /admin once it exists), and a full-width chocolate
  * "Volver arriba" bar.
  */
-import {ADMIN_ENABLED, BUSINESS} from '../config';
+import {BUSINESS} from '../config';
 import {CATALOGO_CONFIG} from '../data/catalogo';
-import {fill, routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
+import {fill, routePath, sectionHref, useTranslations, type Locale} from '../i18n/utils';
 import {whatsappUrl, type WhatsappContext} from '../lib/whatsapp';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
@@ -70,7 +70,6 @@ const navLinks = [
 		<div class="footer__bottom">
 			<p>{fill(t.footer.copyright, {year})}</p>
 			<a class="footer__legal" href={routePath('privacy', locale)}>{t.privacy.title}</a>
-			{ADMIN_ENABLED && <a class="footer__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>}
 		</div>
 	</div>
 	<button type="button" class="footer__top" data-back-to-top>{t.home.footer.backToTop}</button>
@@ -193,16 +192,14 @@ const navLinks = [
 		margin-top: 12px;
 		font-size: 12px;
 	}
-	.footer__legal,
-	.footer__login {
+	.footer__legal {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
 		letter-spacing: 0.02em;
 	}
 	.footer__legal:hover,
-	.footer__legal:focus-visible,
-	.footer__login:hover {
+	.footer__legal:focus-visible {
 		text-decoration: underline;
 	}
 	.footer__top {

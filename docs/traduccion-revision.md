@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 396 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 400 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - En las preguntas frecuentes, las que dicen «Respuesta pendiente de confirmar» son un borrador y no se publican hasta tener la respuesta.
@@ -31,7 +31,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Menú › cta | Cotizar evento | Get a quote |
 | Menú › menu | Menú | Menu |
 | Menú › close | Cerrar | Close |
-| Menú › login | Login | Login |
 | Pie de página › tagline | Events & Wedding Planners en República Dominicana. | Events & Wedding Planners in the Dominican Republic. |
 | Pie de página › contactTitle | Contacto | Contact |
 | Pie de página › navTitle | Navegación | Navigation |
@@ -366,12 +365,17 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | catalog › message › notes | Notas: {notes} | Notes: {notes} |
 | Aviso de privacidad › título | Aviso de privacidad | Privacy notice |
 | Aviso de privacidad › descripción en Google | Qué datos pide la página de GIC Events & Weddings, para qué se usan y cómo pedir verlos, corregirlos o borrarlos. | What information the GIC Events & Weddings website asks for, what it is used for and how to ask to see, correct or delete it. |
-| Aviso de privacidad › draftNote | Borrador: falta la aprobación de GIC Events. | Draft: pending approval from GIC Events. |
+| Aviso de privacidad › draftNote | Borrador: falta la aprobación de GIC Events y decir cuánto tiempo se guardan los datos. | Draft: pending approval from GIC Events and how long the information is kept. |
 | Aviso de privacidad › sections › Quién recoge tus datos › título | Quién recoge tus datos | Who collects your information |
 | Aviso de privacidad › sections › Quién recoge tus datos › texto › 1 | GIC Events & Weddings, en República Dominicana. Puedes escribirnos por cualquiera de estas vías: | GIC Events & Weddings, in the Dominican Republic. You can reach us through any of these: |
 | Aviso de privacidad › sections › Qué datos pedimos y para qué › título | Qué datos pedimos y para qué | What we ask for and why |
 | Aviso de privacidad › sections › Qué datos pedimos y para qué › texto › 1 | El formulario de cotización pide tu nombre y apellido, tu número de WhatsApp y tu correo electrónico, y los datos de tu evento: tipo, fecha, hora, lugar, cantidad de invitados, presupuesto estimado y tu mensaje. | The quote form asks for your first and last name, your WhatsApp number and your email, and the details of your event: type, date, time, venue, number of guests, estimated budget and your message. |
 | Aviso de privacidad › sections › Qué datos pedimos y para qué › texto › 2 | Los usamos para responderte y preparar tu cotización. | We use them to reply to you and prepare your quote. |
+| Aviso de privacidad › sections › Dónde se guardan y quién los procesa › título | Dónde se guardan y quién los procesa | Where it is kept and who processes it |
+| Aviso de privacidad › sections › Dónde se guardan y quién los procesa › texto › 1 | Tu solicitud se guarda en la base de datos de esta página, en Cloudflare, la empresa que la aloja. Solo entra el equipo autorizado de GIC Events. | Your request is stored in this website's database, at Cloudflare, the company that hosts it. Only the authorized GIC Events team can see it. |
+| Aviso de privacidad › sections › Dónde se guardan y quién los procesa › texto › 2 | El aviso que recibimos por cada solicitud pasa por Resend, un servicio de envío de correos, y queda en nuestra bandeja. | The notice we get for each request goes through Resend, an email delivery service, and stays in our inbox. |
+| Aviso de privacidad › sections › Dónde se guardan y quién los procesa › texto › 3 | Cloudflare Turnstile comprueba que quien envía el formulario no sea un robot; para eso analiza datos técnicos de tu navegador y tu conexión. Para frenar envíos repetidos también guardamos, alrededor de un día, un código calculado a partir de tu conexión, no tu dirección. | Cloudflare Turnstile checks that whoever sends the form is not a robot; to do so it analyzes technical data from your browser and connection. To stop repeated submissions we also keep, for about a day, a code calculated from your connection, not your address. |
+| Aviso de privacidad › sections › Dónde se guardan y quién los procesa › texto › 4 | Lo que borramos puede seguir hasta 7 días en las copias de seguridad de la base. | What we delete may remain for up to 7 days in the database backups. |
 | Aviso de privacidad › sections › Si nos escribes por WhatsApp › título | Si nos escribes por WhatsApp | If you message us on WhatsApp |
 | Aviso de privacidad › sections › Si nos escribes por WhatsApp › texto › 1 | Si eliges WhatsApp para enviarnos tu solicitud, tu pedido o una pregunta, el mensaje pasa por esa aplicación, que tiene sus propias condiciones de privacidad. | If you choose WhatsApp to send us your request, your order or a question, the message goes through that app, which has its own privacy terms. |
 | Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › título | Cookies y datos guardados en tu navegador | Cookies and information kept in your browser |

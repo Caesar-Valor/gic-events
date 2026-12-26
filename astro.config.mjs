@@ -5,7 +5,7 @@ import {existsSync, readFileSync, renameSync, rmdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 /**
- * Cloudflare Pages serves the closest `04.html` to a missing URL, so the English one must be /en/404.html
+ * Cloudflare serves the closest `404.html` to a missing URL, so the English one must be /en/404.html
  * (Astro writes it as /en/404/index.html).
  */
 const nestedNotFound = {
@@ -55,8 +55,9 @@ export default defineConfig({
 	build: {inlineStylesheets: 'always'},
 	// Content-Security-Policy as a <meta> on every page: Astro adds the hashes of its own scripts and styles, so an injected
 	// script or style does not run. Only these outside services are allowed: YouTube (work video and gallery videos, after a
-	// click), Cloudflare Web Analytics (only when PUBLIC_CF_ANALYTICS_TOKEN is set). Phase 5 adds Turnstile here.
-	// frame-ancestors (no framing) cannot go in a <meta>: it is in public/_headers for Cloudflare Pages.
+	// click), Cloudflare Web Analytics (only when PUBLIC_CF_ANALYTICS_TOKEN is set) and Turnstile (quote form, only when
+	// PUBLIC_TURNSTILE_SITEKEY is set).
+	// frame-ancestors (no framing) cannot go in a <meta>: it is in public/_headers for Cloudflare.
 	security: {
 		csp: {
 			directives: [
@@ -64,14 +65,14 @@ export default defineConfig({
 				"img-src 'self' data: https://i.ytimg.com",
 				"font-src 'self'",
 				"media-src 'self' https:",
-				'frame-src https://www.youtube-nocookie.com',
+				'frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com',
 				"connect-src 'self' https://cloudflareinsights.com",
 				"object-src 'none'",
 				"base-uri 'self'",
 				"form-action 'self'",
 				'upgrade-insecure-requests',
 			],
-			scriptDirective: {resources: ["'self'", 'https://static.cloudflareinsights.com']},
+			scriptDirective: {resources: ["'self'", 'https://static.cloudflareinsights.com', 'https://challenges.cloudflare.com']},
 			styleDirective: {resources: ["'self'"]},
 		},
 	},

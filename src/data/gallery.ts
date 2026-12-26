@@ -1,5 +1,6 @@
 /**
- * Placeholder gallery data, shaped like the `galeria` D1 table (phase 5 replaces it with GET /api/galeria).
+ * Gallery photos built into the page, shaped like the `galeria` D1 table. They show until GET /api/galeria answers (and stay if
+ * it fails). `npm run media:inicial` copies them into the panel, so both start the same.
  * Order and sizes follow the approved proposal (docs/rediseno/referencia/inicio-equipo.dc.html).
  * TODO(cliente): real photos/videos and their categories (the categories below are provisional).
  */
@@ -16,7 +17,7 @@ import lounge from '../assets/fotos/servicio-lounge.jpg';
 export const GALLERY_CATEGORIES = ['bodas', 'sociales', 'corporativos'] as const;
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
 
-/** Mosaic cell: `tall` spans two rows, `wide` two columns. Future column `formato` of the `galeria` table. */
+/** Mosaic cell: `tall` spans two rows, `wide` two columns. Column `formato` of the `galeria` table. */
 export type GalleryFormat = 'normal' | 'tall' | 'wide';
 
 export interface GalleryItem {
@@ -24,7 +25,7 @@ export interface GalleryItem {
 	tipo: 'foto' | 'video';
 	categoria: GalleryCategory;
 	formato?: GalleryFormat;
-	/** Local image (placeholder data); R2 key in phase 5. Videos use the YouTube thumbnail. */
+	/** Local image. Videos use the YouTube thumbnail. */
 	image?: ImageMetadata;
 	youtube_url?: string;
 	titulo_es: string;

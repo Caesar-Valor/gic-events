@@ -1,0 +1,38 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "gic-web",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Only what the code writes: the automatic log of each call would keep its address.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "assets": {
+    "directory": "../../dist",
+    // The pages are served without running the Worker, so they do not use up the daily quota. Only these two routes do.
+    "run_worker_first": ["/api/*", "/media/*"],
+    "not_found_handling": "404-page"
+  },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    // backend/site/local.env changes it on your PC.
+    "ENTORNO": "produccion",
+    // Address of gic-panel, for the link in the e-mails. Part B.
+    "URL_PANEL": "",
+    // Until a domain is verified, Resend only sends from here and only to the account's own address.
+    "CORREO_REMITENTE": "GIC Events <onboarding@resend.dev>"
+  },
+  // Secrets (npx wrangler secret put …): TURNSTILE_SECRET, RESEND_API_KEY, CLAVE_HUELLA.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "gic-media" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gic-events",
+      // The same id in both Workers. Part B.
+      "database_id": "PENDIENTE",
+      // The local database does not depend on the id above.
+      "preview_database_id": "gic-events-local",
+      "migrations_dir": "../migrations"
+    }
+  ]
+}

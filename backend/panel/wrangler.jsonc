@@ -1,0 +1,40 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "gic-panel",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-12-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Only what the code writes: the automatic log of each call would keep its address, and the search box puts names in it.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Everything goes through the Worker first: without a valid entry not even the page comes out.
+    "run_worker_first": true,
+    "not_found_handling": "none"
+  },
+  "vars": {
+    // backend/panel/local.env changes it on your PC.
+    "ENTORNO": "produccion",
+    // Zero Trust team and AUD of the application «Panel de GIC». Empty = 403 to everything. Part B.
+    "TEAM_DOMAIN": "",
+    "POLICY_AUD": "",
+    // Address of this Worker, for the link in the e-mails. Part B.
+    "URL_PANEL": "",
+    "CORREO_REMITENTE": "GIC Events <onboarding@resend.dev>"
+  },
+  // Secret (npx wrangler secret put …): RESEND_API_KEY.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "gic-media" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gic-events",
+      // The same id in both Workers. Part B.
+      "database_id": "PENDIENTE",
+      // The local database does not depend on the id above.
+      "preview_database_id": "gic-events-local",
+      "migrations_dir": "../migrations"
+    }
+  ]
+}

@@ -10,6 +10,12 @@ dist/
 !.env.example
 .wrangler/
 
+# backend: local database, R2, e-mails and test results
+.local/
+backend/panel/dist/
+test-results/
+playwright-report/
+
 # heavy references and originals (never in the repo)
 docs/referencia/
 docs/rediseno/
@@ -20,7 +26,7 @@ originales/
 *.avi
 *.mkv
 *.webm
-# …except the short hero clip (round 2; moves to R2 in phase 5). The full work video and the original stay out.
+# …except the short hero clip (round 2; production serves it from R2). The full work video and the original stay out.
 !public/video/*.mp4
 !public/video/*.webm
 

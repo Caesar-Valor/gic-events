@@ -1,9 +1,8 @@
 import es from './es.json';
 import en from './en.json';
+import type {Locale} from './locales';
 
-export const LOCALES = ['es', 'en'] as const;
-export type Locale = (typeof LOCALES)[number];
-export const DEFAULT_LOCALE: Locale = 'es';
+export {DEFAULT_LOCALE, LOCALES, type Locale} from './locales';
 
 export type Dictionary = typeof es;
 // The English dictionary must have exactly the same keys as the Spanish one.

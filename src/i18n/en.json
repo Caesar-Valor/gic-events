@@ -23,8 +23,7 @@
     "contact": "Contact",
     "cta": "Get a quote",
     "menu": "Menu",
-    "close": "Close",
-    "login": "Login"
+    "close": "Close"
   },
   "footer": {
     "tagline": "Events & Wedding Planners in the Dominican Republic.",
@@ -556,7 +555,7 @@
   "privacy": {
     "title": "Privacy notice",
     "metaDescription": "What information the GIC Events & Weddings website asks for, what it is used for and how to ask to see, correct or delete it.",
-    "draftNote": "Draft: pending approval from GIC Events.",
+    "draftNote": "Draft: pending approval from GIC Events and how long the information is kept.",
     "sections": [
       {
         "title": "Who collects your information",
@@ -570,6 +569,16 @@
         "text": [
           "The quote form asks for your first and last name, your WhatsApp number and your email, and the details of your event: type, date, time, venue, number of guests, estimated budget and your message.",
           "We use them to reply to you and prepare your quote."
+        ],
+        "contact": false
+      },
+      {
+        "title": "Where it is kept and who processes it",
+        "text": [
+          "Your request is stored in this website's database, at Cloudflare, the company that hosts it. Only the authorized GIC Events team can see it.",
+          "The notice we get for each request goes through Resend, an email delivery service, and stays in our inbox.",
+          "Cloudflare Turnstile checks that whoever sends the form is not a robot; to do so it analyzes technical data from your browser and connection. To stop repeated submissions we also keep, for about a day, a code calculated from your connection, not your address.",
+          "What we delete may remain for up to 7 days in the database backups."
         ],
         "contact": false
       },
