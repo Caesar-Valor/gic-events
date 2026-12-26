@@ -23,24 +23,25 @@
 	--rule: var(--arena);
 
 	/* ---------- Type ---------- */
-	/* Home redesign after the reference video: thin uppercase serif titles, light spaced sans text, Outfit for a few accent words. */
-	--font-display: 'Newsreader', 'Times New Roman', serif; /* 200 uppercase titles; 300 italic statements and quotes */
-	--font-heading: 'Montserrat', system-ui, sans-serif; /* small UI headings (form steps) */
-	--font-body: 'Montserrat', system-ui, sans-serif;
-	--font-accent: 'Outfit', system-ui, sans-serif; /* brand board: the word above each card, couple names, "Contáctanos" */
+	/* Round 4: the brand board's own typefaces. Outfit only has weight 300 here, Inter 400 and 500. */
+	--font-display: 'Outfit', system-ui, sans-serif; /* 300: titles (uppercase), statements, the changing word */
+	--font-heading: 'Outfit', system-ui, sans-serif; /* 300: small headings (form steps) */
+	--font-body: 'Inter', system-ui, sans-serif; /* 400/500: text, labels, menu, buttons, forms; 400 italic: testimonials */
+	--font-accent: 'Outfit', system-ui, sans-serif; /* 300: the word above each card, couple names, "Contáctanos" */
 
-	--fs-hero: clamp(2.25rem, 4.6vw, 4.5rem); /* H1, Newsreader 200 uppercase, lh 1.05 */
-	--fs-h2: clamp(2rem, 3.6vw, 3.25rem); /* section H2, Newsreader 200 uppercase */
-	--fs-statement: clamp(1.5rem, 2.4vw, 2.25rem); /* statements, Newsreader 300 italic, lh 1.3 */
-	--fs-h3: clamp(1.75rem, 2.6vw, 2.5rem); /* card titles, Newsreader 200 uppercase */
-	--fs-quote: clamp(1.375rem, 2vw, 1.75rem); /* quotes, Newsreader 300 italic */
+	/* Outfit is wide: capitals are set smaller and looser than a serif would be. */
+	--fs-hero: clamp(1.75rem, 3.7vw, 3.5rem); /* H1, uppercase */
+	--fs-h2: clamp(1.625rem, 2.9vw, 2.625rem); /* section H2, uppercase */
+	--fs-statement: clamp(1.5rem, 2.3vw, 2.125rem); /* statements */
+	--fs-h3: clamp(1.375rem, 2vw, 1.75rem); /* card titles, uppercase */
+	--ls-title: 0.04em; /* uppercase titles */
 	--fs-accent: clamp(1.5rem, 2.2vw, 1.75rem); /* never under 24 px (taupe on marfil 4:1) */
 	--fs-body: 15px;
 	--fs-body-sm: 14px;
-	--lh-body: 1.75;
-	--fs-label: 11px; /* nav + small labels: uppercase, .24em */
-	--ls-label: 0.24em;
-	--fs-btn: 12px;
+	--lh-body: 1.7;
+	--fs-label: 12px; /* nav + small labels: uppercase; never smaller */
+	--ls-label: 0.16em;
+	--fs-btn: 13px;
 
 	/* ---------- Layout ---------- */
 	--container: 1180px;

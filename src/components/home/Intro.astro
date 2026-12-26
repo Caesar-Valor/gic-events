@@ -1,7 +1,7 @@
 ---
 /**
  * Chocolate band under the hero (reference video, section 3): the page H1 in thin centered capitals, then a short
- * sentence whose italic word changes every 2.6 s with a cross-fade (both words fade at once, as in the reference).
+ * sentence whose large word changes every 2.6 s with a cross-fade (both words fade at once, as in the reference).
  * The words are stacked in one grid cell, so the widest one sets the size and nothing around them moves.
  * Accessibility: the sentence is read in full from a visually hidden text; the visible parts are aria-hidden. With reduced
  * motion, after "Pausar video" in the hero (event `hero:motion`) or off screen, the word stays put.
@@ -77,26 +77,25 @@ const {lead, tail} = t.home.intro;
 		gap: 72px;
 	}
 	.intro__title {
-		max-width: 15em;
+		max-width: 17em;
 	}
 	.intro__sentence {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 18px;
-		max-width: 24em;
-		font-size: 14px;
-		font-weight: 300;
-		letter-spacing: 0.08em;
+		max-width: 30em;
+		text-wrap: balance;
+		font-size: var(--fs-body);
+		letter-spacing: 0.02em;
 		line-height: 1.8;
 	}
 	.intro__words {
 		display: grid;
 		font-family: var(--font-display);
-		font-style: italic;
 		font-weight: 300;
-		font-size: clamp(2rem, 3.4vw, 3rem);
-		letter-spacing: 0;
+		font-size: clamp(2rem, 3.2vw, 2.75rem);
+		letter-spacing: 0.01em;
 		line-height: 1.2;
 	}
 	/* Hidden words are also visibility: hidden (after their fade), so contrast checkers skip them. */

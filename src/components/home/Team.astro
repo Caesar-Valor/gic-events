@@ -1,11 +1,12 @@
 ---
 /**
- * #equipo on the home (reference video, section 6 "Our job"): small spaced label, the italic statement, an arrow link to
- * the Our Team page and the team photo, whose lower half rests on a taupe band (no text on it).
+ * #equipo on the home (reference video, section 6 "Our job"): small spaced label, the statement, an arrow link to
+ * the Our Team page and the team photo without uniforms (they carry the old laurel logo), whose lower half rests on a
+ * taupe band (no text on it). The photo is 1080 px wide: never shown larger.
  */
 import {Image} from 'astro:assets';
 import {routePath, SECTIONS, useTranslations, type Locale} from '../../i18n/utils';
-import equipo from '../../assets/fotos/nosotros-equipo.jpg';
+import equipo from '../../assets/fotos/equipo-gic.jpg';
 
 interface Props {
 	locale: Locale;
@@ -20,7 +21,7 @@ const t = useTranslations(locale);
 		<p class="t-statement team__statement">{t.teamBand.title}</p>
 		<a class="arrow-link" href={routePath('team', locale)}>{t.teamBand.button}<span class="arrow" aria-hidden="true"></span></a>
 		<div class="team__photo">
-			<Image src={equipo} alt={t.home.team.photoAlt} widths={[480, 800, 1180, 1600]} sizes="(max-width: 1240px) 90vw, 1080px" />
+			<Image src={equipo} alt={t.home.team.photoAlt} widths={[480, 800, 1080]} sizes="(max-width: 1200px) 90vw, 1080px" />
 		</div>
 	</div>
 </section>
@@ -60,8 +61,7 @@ const t = useTranslations(locale);
 	}
 	.team__photo :global(img) {
 		width: 100%;
-		aspect-ratio: 3 / 2;
-		object-fit: cover;
+		height: auto;
 	}
 	@media (max-width: 575px) {
 		.team {

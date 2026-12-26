@@ -5,6 +5,7 @@
  * Login → /admin lives here (small, discreet) and in the footer.
  */
 import {ADMIN_ENABLED} from '../config';
+import {CATALOGO_CONFIG} from '../data/catalogo';
 import {routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
@@ -19,6 +20,8 @@ const links = [
 	{href: sectionHref('services', locale), label: t.nav.services},
 	{href: sectionHref('gallery', locale), label: t.nav.gallery},
 	{href: routePath('team', locale), label: t.nav.team},
+	// The catalog is linked only once it has the real products (not the example data).
+	...(CATALOGO_CONFIG.demo ? [] : [{href: routePath('catalog', locale), label: t.nav.catalog}]),
 	{href: sectionHref('quote', locale), label: t.nav.cta},
 ];
 // "Equipo" opens the Our Team page (same as the footer); it is marked as the current page there.
@@ -132,8 +135,9 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		display: block;
 		padding: 8px 0;
 		font-family: var(--font-display);
-		font-weight: 400;
-		font-size: 34px;
+		font-weight: 300;
+		font-size: 30px;
+		letter-spacing: 0.01em;
 		line-height: 1.2;
 	}
 	.mobile-menu__links a:hover {

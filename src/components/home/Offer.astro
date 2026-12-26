@@ -1,16 +1,19 @@
 ---
 /**
- * #lo-que-hacemos (reference video, section 8): a photo that stays fixed while marfil cards (Bodas, Eventos sociales,
- * Corporativos) scroll over it, alternating left and right. The fixed photo is a sticky element (not background-attachment:
- * fixed, which phones ignore). Each card: an accent word in Outfit (.t-accent), the title in thin capitals, the text and "Cotizar este evento →",
- * which preselects the event type in the quote form (event `quote:service`, also kept in sessionStorage); social events
+ * #lo-que-hacemos: three still cards (Bodas, Eventos sociales, Corporativos), each with its own photo on top: columns on
+ * desktop, one under another on phones. Each card: an accent word in Outfit (.t-accent), the title in capitals, the text
+ * and "Cotizar este evento →", which preselects the event type in the quote form (event `quote:service`, also kept in sessionStorage); social events
  * cover several types, so the form only notes the group.
  * TODO(cliente): approve the accent words (dictionaries: whatWeDo.items[].accent).
  */
+import type {ImageMetadata} from 'astro';
 import {Image} from 'astro:assets';
 import {fill, SECTIONS, sectionHref, useTranslations, type Locale} from '../../i18n/utils';
 import type {EventType} from '../../lib/request-options';
-import fondo from '../../assets/fotos/servicio-ceremonia.jpg';
+import ceremonia from '../../assets/fotos/servicio-ceremonia.jpg';
+import lounge from '../../assets/fotos/servicio-lounge.jpg';
+// Only 500 px wide: never shown larger. TODO(cliente): a high-resolution corporate photo.
+import corporativo from '../../assets/fotos/servicio-logistica.png';
 
 interface Props {
 	locale: Locale;
@@ -20,32 +23,33 @@ const t = useTranslations(locale);
 const w = t.whatWeDo;
 /** The quote form's event type of each card (null: several types, the visitor chooses). */
 const TYPES: Record<string, EventType | null> = {bodas: 'boda', sociales: null, corporativos: 'corporativo'};
+const PHOTOS: Record<string, ImageMetadata> = {bodas: ceremonia, sociales: lounge, corporativos: corporativo};
 ---
 
-<section class="offer" id={SECTIONS.whatWeDo[locale]} aria-labelledby="offer-title">
-	<h2 class="visually-hidden" id="offer-title">{w.title}</h2>
-	<div class="offer__bg" aria-hidden="true">
-		<Image src={fondo} alt="" widths={[800, 1400]} sizes="100vw" loading="lazy" />
-	</div>
-	<div class="offer__cards">
-		{
-			w.items.map((item, i) => (
-				<article class:list={['offer__card', i % 2 === 1 && 'is-right']} aria-labelledby={`offer-${item.id}`}>
-					<p class="t-accent offer__accent" aria-hidden="true">{item.accent}</p>
-					<h3 class="t-card" id={`offer-${item.id}`}>{item.title}</h3>
-					<p class="offer__text">{item.text}</p>
-					<a
-						class="arrow-link offer__cta"
-						href={sectionHref('quote', locale)}
-						data-quote-event={TYPES[item.id] ?? ''}
-						data-quote-event-label={item.title}
-						aria-label={fill(w.ctaLabel, {event: item.title})}
-					>
-						{w.cta}<span class="arrow" aria-hidden="true"></span>
-					</a>
-				</article>
-			))
-		}
+<section class="section offer" id={SECTIONS.whatWeDo[locale]} aria-labelledby="offer-title">
+	<div class="container offer__inner">
+		<h2 class="t-kicker offer__label" id="offer-title">{w.title}</h2>
+		<div class="offer__cards">
+			{
+				w.items.map((item) => (
+					<article class="offer__card" aria-labelledby={`offer-${item.id}`}>
+						<Image src={PHOTOS[item.id]} alt={item.alt} widths={[360, 500, 800].filter((n) => n <= PHOTOS[item.id].width)} sizes="(max-width: 575px) 90vw, (max-width: 859px) 500px, (max-width: 1310px) 28vw, 367px" />
+						<p class="t-accent offer__accent" aria-hidden="true">{item.accent}</p>
+						<h3 class="t-card" id={`offer-${item.id}`}>{item.title}</h3>
+						<p class="offer__text">{item.text}</p>
+						<a
+							class="arrow-link offer__cta"
+							href={sectionHref('quote', locale)}
+							data-quote-event={TYPES[item.id] ?? ''}
+							data-quote-event-label={item.title}
+							aria-label={fill(w.ctaLabel, {event: item.title})}
+						>
+							{w.cta}<span class="arrow" aria-hidden="true"></span>
+						</a>
+					</article>
+				))
+			}
+		</div>
 	</div>
 </section>
 
@@ -61,62 +65,53 @@ const TYPES: Record<string, EventType | null> = {bodas: 'boda', sociales: null, 
 </script>
 
 <style>
-	.offer {
-		--stage: calc(100svh - var(--header-h));
-		position: relative;
-	}
-	.offer__bg {
-		position: sticky;
-		top: var(--header-h);
-		height: var(--stage);
-		overflow: hidden;
-	}
-	.offer__bg :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.offer__cards {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: 40vh;
-		width: min(1080px, 90%);
-		margin: calc(-1 * var(--stage)) auto 0;
-		padding: 30vh 0 40vh;
-	}
-	.offer__card {
-		align-self: flex-start;
+	.offer__inner {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 18px;
-		width: min(440px, 100%);
-		padding: 56px 48px 48px;
-		background: var(--marfil);
+		gap: 56px;
+	}
+	.offer__label {
+		font-weight: 500;
 		text-align: center;
 	}
-	.offer__card.is-right {
-		align-self: flex-end;
+	.offer__cards {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 40px;
+		width: 100%;
+	}
+	.offer__card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		text-align: center;
+	}
+	.offer__card :global(img) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
 	}
 	.offer__accent {
+		margin-top: 12px;
 		margin-bottom: -8px;
 		color: var(--taupe);
 	}
 	.offer__text {
+		max-width: 30em;
 		font-size: var(--fs-body-sm);
-		font-weight: 300;
-		text-align: left;
 	}
-	@media (max-width: 575px) {
+	/* Same baseline for the three links, whatever the length of the text. */
+	.offer__cta {
+		margin-top: auto;
+	}
+	/* One under another; 500 px is the real width of the corporate photo. */
+	@media (max-width: 859px) {
 		.offer__cards {
-			gap: 32vh;
-			padding: 24vh 0 32vh;
-		}
-		.offer__card,
-		.offer__card.is-right {
-			align-self: center;
-			padding: 44px 28px 36px;
+			grid-template-columns: minmax(0, 500px);
+			justify-content: center;
+			gap: 64px;
 		}
 	}
 </style>

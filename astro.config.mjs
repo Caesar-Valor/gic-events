@@ -1,7 +1,7 @@
 // @ts-check
 import {defineConfig} from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import {existsSync, renameSync, rmdirSync} from 'node:fs';
+import {existsSync, readFileSync, renameSync, rmdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 /**
@@ -21,6 +21,14 @@ const nestedNotFound = {
 	},
 };
 
+/**
+ * CATALOGO_CONFIG.demo, read as text because that file imports photos and cannot be loaded here. While it is true (example
+ * products) the catalog stays out of the sitemap, the menu and the footer.
+ */
+const demoFlag = readFileSync(new URL('./src/data/catalogo.ts', import.meta.url), 'utf8').match(/^\tdemo: (true|false),/m);
+if (!demoFlag) throw new Error('CATALOGO_CONFIG.demo not found in src/data/catalogo.ts');
+const catalogIsDemo = demoFlag[1] === 'true';
+
 // TODO(cliente): confirm the final domain before launch.
 export default defineConfig({
 	// SITE_URL / BASE_PATH let the same code build a preview copy (e.g. GitHub Pages under /gic-events).
@@ -36,8 +44,8 @@ export default defineConfig({
 		nestedNotFound,
 		sitemap({
 			i18n: {defaultLocale: 'es', locales: {es: 'es-DO', en: 'en-US'}},
-			// The catalog is a separate product: it is not listed with the website's pages.
-			filter: (page) => !/\/(catalogo|en\/catalog)\/?$/.test(page),
+			// The catalog is listed only with its real products (same condition as its links in the menu and footer).
+			filter: (page) => !catalogIsDemo || !/\/(catalogo|en\/catalog)\/?$/.test(page),
 		}),
 	],
 	image: {responsiveStyles: true},

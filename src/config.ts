@@ -8,6 +8,9 @@ export const BUSINESS = {
 	facebookUrl: '',
 } as const;
 
+/** Preview copy (GitHub Pages): not indexed, and the drafts still waiting for the client's approval are shown and labeled. */
+export const IS_PREVIEW = import.meta.env.PUBLIC_NOINDEX === 'true';
+
 /** Admin panel (phase 5). While false, no page links to /admin: it does not exist yet and would show the 404. */
 export const ADMIN_ENABLED = false;
 

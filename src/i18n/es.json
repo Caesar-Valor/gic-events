@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "GIC Events & Weddings",
-    "defaultTitle": "GIC Events | Events & Wedding Planners · República Dominicana",
-    "defaultDescription": "Wedding & event planners en República Dominicana. Diseño y decoración, logística y catering para bodas y eventos sociales y corporativos."
+    "defaultTitle": "Bodas y eventos en República Dominicana | GIC Events",
+    "defaultDescription": "Organizamos bodas y eventos sociales y corporativos en República Dominicana: diseño y decoración, logística, catering y coctelería. Pide tu cotización."
   },
   "a11y": {
     "skipToContent": "Saltar al contenido",
@@ -11,13 +11,15 @@
     "home": "GIC Events, ir al inicio",
     "instagram": "Instagram de GIC Events",
     "email": "Escribir a GIC Events por correo",
-    "mobileNav": "Menú móvil"
+    "mobileNav": "Menú móvil",
+    "newTab": "(se abre en otra pestaña)"
   },
   "nav": {
     "about": "Nosotros",
     "services": "Servicios",
     "gallery": "Galería",
     "team": "Equipo",
+    "catalog": "Catálogo",
     "contact": "Contacto",
     "cta": "Cotizar evento",
     "menu": "Menú",
@@ -34,7 +36,7 @@
     "copyright": "© {year} GIC Events & Weddings. Todos los derechos reservados."
   },
   "about": {
-    "text": "Creamos tu evento soñado, proporcionándote soluciones para ir más allá de tus necesidades y expectativas.",
+    "text": "GIC Events & Weddings nació en agosto de 2020. Desde entonces planificamos y coordinamos bodas, eventos sociales y corporativos en República Dominicana, con dos cosas que nos distinguen: el profesionalismo y la calidad humana.",
     "more": "Conócenos",
     "valuesLabel": "Nuestros valores",
     "values": [
@@ -50,8 +52,7 @@
         "title": "Elegancia",
         "text": "Diseños sobrios y atemporales que se sienten tuyos."
       }
-    ],
-    "photoAlt": "El equipo de GIC Events con sus uniformes"
+    ]
   },
   "whatWeDo": {
     "title": "Lo que hacemos",
@@ -64,21 +65,21 @@
         "accent": "A tu medida",
         "title": "Bodas",
         "text": "Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día.",
-        "alt": "Novios junto al pastel en una recepción nocturna decorada con flores"
+        "alt": "Novios ante el altar en una ceremonia al aire libre, bajo un marco de follaje y flores blancas"
       },
       {
         "id": "sociales",
         "accent": "Con cariño",
         "title": "Eventos sociales",
         "text": "Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda.",
-        "alt": "Rincón lounge con sillones verdes y arreglos de flores"
+        "alt": "Mesa blanca con arreglos de flores y banquetas verdes en un jardín"
       },
       {
         "id": "corporativos",
         "accent": "Impecables",
         "title": "Corporativos",
         "text": "Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin.",
-        "alt": "Montaje de evento corporativo con mesas altas y un árbol decorativo"
+        "alt": "Evento corporativo con invitados, mesas altas, una barra y un árbol decorativo"
       }
     ]
   },
@@ -191,13 +192,28 @@
   "teamBand": {
     "title": "Un equipo que cuida cada detalle",
     "button": "Conoce al equipo",
-    "photoAlt": "El equipo de GIC Events junto a una piscina"
+    "photoAlt": "Las seis personas del equipo de GIC Events, sonrientes, junto a una piscina"
   },
   "faq": {
     "subtitle": "FAQ",
     "title": "Preguntas frecuentes",
     "draftLabel": "Borrador",
     "items": [
+      {
+        "q": "¿Qué tipo de eventos organizan?",
+        "a": "Bodas, eventos sociales como cumpleaños, bautizos, baby showers y propuestas de matrimonio, y eventos corporativos.",
+        "draft": false
+      },
+      {
+        "q": "¿Qué incluye su servicio?",
+        "a": "Diseño y decoración, logística, y catering y coctelería.",
+        "draft": false
+      },
+      {
+        "q": "¿Cómo pido una cotización?",
+        "a": "Completa el formulario de tres pasos o escríbenos por WhatsApp y te enviamos una propuesta a tu medida.",
+        "draft": false
+      },
       {
         "q": "¿Con cuánta anticipación debo contactarlos para mi evento?",
         "a": "Respuesta pendiente de confirmar con GIC Events.",
@@ -244,8 +260,8 @@
         "name": "Gabriela",
         "role": "FUNDADORA Y CREADORA",
         "bio": [
-          "Es la principal planificadora de eventos fundada en el 2020. Dios ha estado presente en cada momento.",
-          "Su mayor pasión es la ejecución de eventos, ver los sueños cumplidos y disfrutar el proceso resolviendo las adversidades que puedan ocurrir con tranquilidad, seguridad y paz. Pocas cosas llenan a Gabriela de estrés o preocupación, aún así, siempre pendiente de que todo el equipo pueda desarrollarse con excelencia, ser feliz en lo que hace, pensar con optimismo y siempre aspirar y creer en la excelencia. Su entrega y amor se ve representada en cada uno de los que complementan esta maravillosa familia. ¡Gabriela ama comer y probar lugares nuevos de comida!"
+          "Fundó GIC Events en 2020 y es su principal planificadora. Dios ha estado presente en cada momento.",
+          "Su mayor pasión es ver los sueños cumplidos y disfrutar del proceso, resolviendo con tranquilidad, seguridad y paz las adversidades que puedan surgir. Pocas cosas le causan estrés; aun así, siempre está pendiente de que todo el equipo se desarrolle con excelencia, sea feliz en lo que hace y piense con optimismo. Su entrega y su amor se reflejan en cada persona de esta maravillosa familia. ¡A Gabriela le encanta comer y descubrir restaurantes nuevos!"
         ]
       },
       {
@@ -253,8 +269,8 @@
         "name": "Lissann",
         "role": "DIRECTORA DE LOGÍSTICA",
         "bio": [
-          "Lissann es la mayor prueba de organización y planificación.",
-          "Desde sus inicios al team GIC ha sabido ser el complemento ideal para Gabriela de cómo hacer que los procesos funcionen y se logren con el más alto estándar. Se encarga de que el programa se cumpla de principio a fin, que los suplidores siempre estén presentes y que los horarios tengan el valor que requieren. Es quien se preocupa por cualquier cosa que pueda fallar en el equipo jajajaja, pero con sus medidas de precaución, previene cualquier imprevisto. Su responsabilidad es notable donde quiera que llega. ¡Lissann ama los perros!"
+          "Lissann es la mejor prueba de organización y planificación.",
+          "Desde sus inicios en GIC ha sido el complemento ideal de Gabriela: hace que los procesos funcionen y alcancen el más alto estándar. Se encarga de que el programa se cumpla de principio a fin, de que los suplidores estén presentes y de que se respeten los horarios. Piensa en todo lo que podría fallar y, con sus medidas de precaución, previene cualquier imprevisto. Su responsabilidad se nota dondequiera que llega. ¡Lissann ama a los perros!"
         ]
       }
     ]
@@ -396,7 +412,9 @@
         "presupuesto": "Presupuesto",
         "mensaje": "Mensaje"
       }
-    }
+    },
+    "privacyNote": "Al enviar aceptas nuestro",
+    "privacyLink": "aviso de privacidad"
   },
   "notFound": {
     "metaTitle": "Página no encontrada",
@@ -418,7 +436,7 @@
     },
     "team": {
       "label": "Nuestro equipo",
-      "photoAlt": "El equipo de GIC Events con sus uniformes"
+      "photoAlt": "Las seis personas del equipo de GIC Events, sonrientes, junto a una piscina"
     },
     "services": {
       "label": "Nuestros servicios"
@@ -534,5 +552,49 @@
       "name": "Nombre: {name}",
       "notes": "Notas: {notes}"
     }
+  },
+  "privacy": {
+    "title": "Aviso de privacidad",
+    "metaDescription": "Qué datos pide la página de GIC Events & Weddings, para qué se usan y cómo pedir verlos, corregirlos o borrarlos.",
+    "draftNote": "Borrador: falta la aprobación de GIC Events.",
+    "sections": [
+      {
+        "title": "Quién recoge tus datos",
+        "text": [
+          "GIC Events & Weddings, en República Dominicana. Puedes escribirnos por cualquiera de estas vías:"
+        ],
+        "contact": true
+      },
+      {
+        "title": "Qué datos pedimos y para qué",
+        "text": [
+          "El formulario de cotización pide tu nombre y apellido, tu número de WhatsApp y tu correo electrónico, y los datos de tu evento: tipo, fecha, hora, lugar, cantidad de invitados, presupuesto estimado y tu mensaje.",
+          "Los usamos para responderte y preparar tu cotización."
+        ],
+        "contact": false
+      },
+      {
+        "title": "Si nos escribes por WhatsApp",
+        "text": [
+          "Si eliges WhatsApp para enviarnos tu solicitud, tu pedido o una pregunta, el mensaje pasa por esa aplicación, que tiene sus propias condiciones de privacidad."
+        ],
+        "contact": false
+      },
+      {
+        "title": "Cookies y datos guardados en tu navegador",
+        "text": [
+          "Esta página no usa cookies de publicidad.",
+          "El catálogo guarda tu pedido solo en tu navegador, para que no lo pierdas si cierras la página. Nosotros lo recibimos únicamente si nos lo envías por WhatsApp."
+        ],
+        "contact": false
+      },
+      {
+        "title": "Tus derechos",
+        "text": [
+          "Puedes pedirnos ver, corregir o borrar tus datos, según la Ley 172-13 de República Dominicana sobre protección de datos personales. Escríbenos por correo o por WhatsApp."
+        ],
+        "contact": false
+      }
+    ]
   }
 }

@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "GIC Events & Weddings",
-    "defaultTitle": "GIC Events | Events & Wedding Planners · Dominican Republic",
-    "defaultDescription": "Wedding & event planners in the Dominican Republic. Design and decor, logistics and catering for weddings, social and corporate events."
+    "defaultTitle": "Weddings & events in the Dominican Republic | GIC Events",
+    "defaultDescription": "We plan weddings, social and corporate events in the Dominican Republic: design and decor, logistics, catering and cocktails. Request your quote."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -11,13 +11,15 @@
     "home": "GIC Events, go to home page",
     "instagram": "GIC Events on Instagram",
     "email": "Email GIC Events",
-    "mobileNav": "Mobile menu"
+    "mobileNav": "Mobile menu",
+    "newTab": "(opens in a new tab)"
   },
   "nav": {
     "about": "About",
     "services": "Services",
     "gallery": "Gallery",
     "team": "Team",
+    "catalog": "Catalog",
     "contact": "Contact",
     "cta": "Get a quote",
     "menu": "Menu",
@@ -34,7 +36,7 @@
     "copyright": "© {year} GIC Events & Weddings. All rights reserved."
   },
   "about": {
-    "text": "We create the event of your dreams, giving you solutions that go beyond your needs and expectations.",
+    "text": "GIC Events & Weddings was founded in August 2020. Since then we have planned and coordinated weddings, social and corporate events in the Dominican Republic, with two things that set us apart: professionalism and a genuinely human touch.",
     "more": "Meet us",
     "valuesLabel": "Our values",
     "values": [
@@ -50,8 +52,7 @@
         "title": "Elegance",
         "text": "Understated, timeless designs that feel like yours."
       }
-    ],
-    "photoAlt": "The GIC Events team in their uniforms"
+    ]
   },
   "whatWeDo": {
     "title": "What we do",
@@ -64,21 +65,21 @@
         "accent": "Made for you",
         "title": "Weddings",
         "text": "We design and coordinate your wedding from start to finish: the ceremony, the reception and every detail of the day.",
-        "alt": "Bride and groom next to the cake at an evening reception decorated with flowers"
+        "alt": "Bride and groom at the altar of an outdoor ceremony, under a frame of greenery and white flowers"
       },
       {
         "id": "sociales",
         "accent": "With care",
         "title": "Social events",
         "text": "Birthdays, baptisms, baby showers and marriage proposals, with the same care as a wedding.",
-        "alt": "Lounge corner with green armchairs and flower arrangements"
+        "alt": "White table with flower arrangements and green ottomans in a garden"
       },
       {
         "id": "corporativos",
         "accent": "Flawless",
         "title": "Corporate",
         "text": "Product launches, company parties and corporate gatherings, with the logistics handled from start to finish.",
-        "alt": "Corporate event setup with high tables and a decorative tree"
+        "alt": "Corporate event with guests, high tables, a bar and a decorative tree"
       }
     ]
   },
@@ -191,13 +192,28 @@
   "teamBand": {
     "title": "A team that cares for every detail",
     "button": "Meet the team",
-    "photoAlt": "The GIC Events team by a pool"
+    "photoAlt": "The six members of the GIC Events team, smiling, by a pool"
   },
   "faq": {
     "subtitle": "FAQ",
     "title": "Frequently asked questions",
     "draftLabel": "Draft",
     "items": [
+      {
+        "q": "What kind of events do you organize?",
+        "a": "Weddings, social events such as birthdays, baptisms, baby showers and marriage proposals, and corporate events.",
+        "draft": false
+      },
+      {
+        "q": "What does your service include?",
+        "a": "Design and decor, logistics, and catering and mixology.",
+        "draft": false
+      },
+      {
+        "q": "How do I request a quote?",
+        "a": "Fill in the three-step form or message us on WhatsApp and we will send you a tailor-made proposal.",
+        "draft": false
+      },
       {
         "q": "How far in advance should I contact you for my event?",
         "a": "Answer pending confirmation from GIC Events.",
@@ -254,7 +270,7 @@
         "role": "LOGISTICS DIRECTOR",
         "bio": [
           "Lissann is the ultimate proof of organization and planning.",
-          "Since joining the GIC team she has been Gabriela’s ideal complement, making processes work and reach the highest standard. She makes sure the program runs from start to finish, that vendors are always there and that schedules are respected. She is the one who worries about anything that could go wrong, hahaha, but with her precautions she prevents any surprise. Her sense of responsibility stands out wherever she goes. Lissann loves dogs!"
+          "Since joining the GIC team she has been Gabriela’s ideal complement, making processes work and reach the highest standard. She makes sure the program runs from start to finish, that vendors are always there and that schedules are respected. She thinks of everything that could go wrong and, with her precautions, prevents any surprise. Her sense of responsibility stands out wherever she goes. Lissann loves dogs!"
         ]
       }
     ]
@@ -396,7 +412,9 @@
         "presupuesto": "Budget",
         "mensaje": "Message"
       }
-    }
+    },
+    "privacyNote": "By sending this form you accept our",
+    "privacyLink": "privacy notice"
   },
   "notFound": {
     "metaTitle": "Page not found",
@@ -418,7 +436,7 @@
     },
     "team": {
       "label": "Our team",
-      "photoAlt": "The GIC Events team in their uniforms"
+      "photoAlt": "The six members of the GIC Events team, smiling, by a pool"
     },
     "services": {
       "label": "Our services"
@@ -534,5 +552,49 @@
       "name": "Name: {name}",
       "notes": "Notes: {notes}"
     }
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "metaDescription": "What information the GIC Events & Weddings website asks for, what it is used for and how to ask to see, correct or delete it.",
+    "draftNote": "Draft: pending approval from GIC Events.",
+    "sections": [
+      {
+        "title": "Who collects your information",
+        "text": [
+          "GIC Events & Weddings, in the Dominican Republic. You can reach us through any of these:"
+        ],
+        "contact": true
+      },
+      {
+        "title": "What we ask for and why",
+        "text": [
+          "The quote form asks for your first and last name, your WhatsApp number and your email, and the details of your event: type, date, time, venue, number of guests, estimated budget and your message.",
+          "We use them to reply to you and prepare your quote."
+        ],
+        "contact": false
+      },
+      {
+        "title": "If you message us on WhatsApp",
+        "text": [
+          "If you choose WhatsApp to send us your request, your order or a question, the message goes through that app, which has its own privacy terms."
+        ],
+        "contact": false
+      },
+      {
+        "title": "Cookies and information kept in your browser",
+        "text": [
+          "This website does not use advertising cookies.",
+          "The catalog keeps your order only in your browser, so you do not lose it if you close the page. We receive it only if you send it to us on WhatsApp."
+        ],
+        "contact": false
+      },
+      {
+        "title": "Your rights",
+        "text": [
+          "You can ask us to see, correct or delete your information, under Dominican Republic Law 172-13 on personal data protection. Write to us by email or on WhatsApp."
+        ],
+        "contact": false
+      }
+    ]
   }
 }

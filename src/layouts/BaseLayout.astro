@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import LogoSprite from '../components/LogoSprite.astro';
 import MobileMenu from '../components/MobileMenu.astro';
+import {IS_PREVIEW} from '../config';
 import {alternatePath, LOCALES, localeFromUrl, useTranslations, withBase} from '../i18n/utils';
 import {fontFaceCss, preloadFonts} from '../lib/fonts';
 import {LOCALE_TAGS} from '../lib/format';
@@ -30,7 +31,7 @@ const {title, description, ogImage = withBase('/og-image.jpg'), header = 'site',
 // Cloudflare Web Analytics (no cookies, no personal data): only when the token is configured.
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 // Preview copies (e.g. GitHub Pages) must not be indexed: the real site is the client's domain.
-const noindex = pageNoindex || import.meta.env.PUBLIC_NOINDEX === 'true';
+const noindex = pageNoindex || IS_PREVIEW;
 const locale = localeFromUrl(Astro.url);
 const t = useTranslations(locale);
 const pageTitle = title ? `${title} | GIC Events` : t.meta.defaultTitle;

@@ -1,5 +1,8 @@
 ---
-/** One team profile: rectangular photo + name, role and the full bio. `reverse` puts the photo on the right. */
+/**
+ * One team profile: a 160 px square portrait beside the name, role and full bio (above them on phones).
+ * The portraits are small crops (172–216 px), so they are never shown larger.
+ */
 import type {ImageMetadata} from 'astro';
 import {Image} from 'astro:assets';
 import {fill, useTranslations, type Locale} from '../i18n/utils';
@@ -8,19 +11,18 @@ interface Props {
 	locale: Locale;
 	member: {id: string; name: string; role: string; bio: string[]};
 	photo: ImageMetadata;
-	reverse?: boolean;
 }
-const {locale, member, photo, reverse = false} = Astro.props;
+const {locale, member, photo} = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<article class:list={['member', reverse && 'member--reverse']} aria-labelledby={`member-${member.id}`}>
+<article class="member" aria-labelledby={`member-${member.id}`}>
 	<div class="member__photo">
 		<Image
 			src={photo}
 			alt={fill(t.team.photoAlt, {name: member.name, role: member.role.toLowerCase()})}
-			widths={[381]}
-			sizes="(max-width: 575px) 90vw, 381px"
+			width={photo.width}
+			height={photo.height}
 		/>
 	</div>
 	<div class="member__body">
@@ -35,63 +37,49 @@ const t = useTranslations(locale);
 <style>
 	.member {
 		display: grid;
-		grid-template-columns: minmax(0, 381px) minmax(0, 1fr);
-		align-items: center;
-		gap: clamp(40px, 8vw, 120px);
+		grid-template-columns: 160px minmax(0, 620px);
+		justify-content: center;
+		align-items: start;
+		gap: clamp(32px, 6vw, 72px);
 	}
 	.member + .member {
-		margin-top: 120px;
-		padding-top: 120px;
+		margin-top: 80px;
+		padding-top: 80px;
 		border-top: 1px solid var(--rule);
 	}
-	.member--reverse {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 381px);
-	}
-	.member--reverse .member__photo {
-		order: 2;
-	}
 	.member__photo {
-		width: 100%;
+		width: 160px;
 	}
 	.member__photo :global(img) {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 381 / 518;
+		width: 160px;
+		height: 160px;
 		object-fit: cover;
 	}
 	.member__name {
 		font-family: var(--font-display);
-		font-weight: 400;
+		font-weight: 300;
 		font-size: var(--fs-h2);
-		line-height: 1.05;
+		line-height: 1.15;
 	}
 	.member__role {
-		margin-top: 16px;
+		margin-top: 12px;
 	}
 	.member__bio {
-		max-width: 620px;
-		margin-top: 32px;
-		padding-top: 32px;
+		margin-top: 28px;
+		padding-top: 28px;
 		border-top: 1px solid var(--rule);
 	}
 	.member__bio p + p {
 		margin-top: 18px;
 	}
-	@media (max-width: 859px) {
-		.member,
-		.member--reverse {
+	@media (max-width: 575px) {
+		.member {
 			grid-template-columns: 1fr;
-			gap: 40px;
-		}
-		.member--reverse .member__photo {
-			order: 0;
-		}
-		.member__photo {
-			max-width: 381px;
+			gap: 28px;
 		}
 		.member + .member {
-			margin-top: 72px;
-			padding-top: 72px;
+			margin-top: 64px;
+			padding-top: 64px;
 		}
 	}
 </style>

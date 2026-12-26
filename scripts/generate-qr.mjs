@@ -1,6 +1,6 @@
 // Printable QR code of the catalog (quote 003-2026): docs/catalogo-qr.svg and docs/catalogo-qr.png (1024 px).
 // Chocolate on marfil, high error correction (H: still reads with up to 30 % of it damaged or covered),
-// and "Catálogo · GIC Events" under it in Newsreader italic, drawn as outlines so the SVG needs no font.
+// and "Catálogo · GIC Events" under it in Outfit, drawn as outlines so the SVG needs no font.
 // Usage: npm run qr
 //        CATALOGO_URL=https://gicevents.com.do/catalogo npm run qr   (TODO(cliente): regenerate with the final domain)
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
@@ -31,11 +31,11 @@ for (let y = 0; y < n; y++) {
 }
 const qrLeft = (SIZE - QR_BOX) / 2;
 
-// --- Label as outlines (Newsreader 300 italic, the "GIC Events" line of the catalog page), centered under the QR.
-const fontFile = path.join(root, 'node_modules/@fontsource/newsreader/files/newsreader-latin-300-italic.woff');
+// --- Label as outlines (Outfit 300, the brand board's title font), centered under the QR.
+const fontFile = path.join(root, 'node_modules/@fontsource/outfit/files/outfit-latin-300-normal.woff');
 const buf = await readFile(fontFile);
 const font = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
-const fontSize = 58;
+const fontSize = 52;
 const width = font.getAdvanceWidth(LABEL, fontSize);
 const baseline = TOP + QR_BOX + 96;
 const label = font.getPath(LABEL, (SIZE - width) / 2, baseline, fontSize).toPathData(2);

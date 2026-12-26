@@ -5,8 +5,9 @@
  * Below 860 px: logo + "Menú" with three lines, which opens MobileMenu (full-screen chocolate panel).
  * BaseLayout always adds a spacer under it, so the hero starts below the bar (as in the reference).
  * variant="catalog" (the catalog page, phase 7): same bar with only the logo (not a link), ES/EN and a WhatsApp button.
- * The catalog is a separate product: nothing in it links to the website and the website does not link to it.
+ * The catalog links to nothing of the website; the website links to it once CATALOGO_CONFIG.demo is false.
  */
+import {CATALOGO_CONFIG} from '../data/catalogo';
 import {routePath, sectionHref, useTranslations, type Locale} from '../i18n/utils';
 import {whatsappUrl} from '../lib/whatsapp';
 import Icon from './Icon.astro';
@@ -24,6 +25,8 @@ const links = [
 	{href: sectionHref('services', locale), label: t.nav.services},
 	{href: sectionHref('gallery', locale), label: t.nav.gallery},
 	{href: routePath('team', locale), label: t.nav.team},
+	// The catalog is linked only once it has the real products (not the example data).
+	...(CATALOGO_CONFIG.demo ? [] : [{href: routePath('catalog', locale), label: t.nav.catalog}]),
 	{href: sectionHref('quote', locale), label: t.nav.contact},
 ];
 // "Equipo" opens the Our Team page (same as the footer); it is marked as the current page there.
@@ -83,6 +86,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		color: var(--marfil);
 	}
 	.header__logo {
+		flex: none;
 		display: flex;
 		align-items: center;
 		min-height: 44px;
@@ -122,7 +126,7 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		content: '';
 		position: absolute;
 		left: 0;
-		right: 0.24em;
+		right: 0;
 		bottom: 10px;
 		height: 1px;
 		background: currentColor;
@@ -172,9 +176,30 @@ const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 		gap: 10px;
 	}
 
-	@media (max-width: 1099px) {
+	/* One line from 860 px up, also with the sixth link (catalog): tighter spacing instead of smaller letters. */
+	@media (max-width: 1199px) {
 		.header__nav ul {
 			gap: 22px;
+		}
+		.header__nav a,
+		.header__cta {
+			letter-spacing: 0.1em;
+		}
+	}
+	@media (min-width: 860px) and (max-width: 1023px) {
+		.header,
+		.header__actions {
+			gap: 14px;
+		}
+		.header__nav ul {
+			gap: 14px;
+		}
+		.header__nav a,
+		.header__cta {
+			letter-spacing: 0.02em;
+		}
+		.header__cta {
+			padding: 0 12px;
 		}
 	}
 	@media (max-width: 575px) {

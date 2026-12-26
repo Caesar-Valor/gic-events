@@ -1,0 +1,105 @@
+---
+/**
+ * #preguntas-frecuentes (quote 002-2026), before the quote form: native <details>/<summary>, no script and no animation.
+ * Questions with `draft: true` in the dictionaries still wait for the client's answer: only the preview copy shows them
+ * (IS_PREVIEW), with the "Borrador" label. TODO(cliente): the four pending answers.
+ */
+import {IS_PREVIEW} from '../../config';
+import {SECTIONS, useTranslations, type Locale} from '../../i18n/utils';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const {faq} = useTranslations(locale);
+const items = faq.items.filter((item) => IS_PREVIEW || !item.draft);
+---
+
+<section class="section faq" id={SECTIONS.faq[locale]} aria-labelledby="faq-title">
+	<div class="container faq__inner">
+		<h2 class="t-section faq__title" id="faq-title">{faq.title}</h2>
+		<div class="faq__list">
+			{
+				items.map((item) => (
+					<details class="faq__item">
+						<summary>
+							<span>
+								{item.q}
+								{item.draft && <span class="faq__draft">{faq.draftLabel}</span>}
+							</span>
+						</summary>
+						<p>{item.a}</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	/* The Instagram section above already leaves the space. */
+	.faq {
+		padding-top: 0;
+	}
+	.faq__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 48px;
+	}
+	.faq__title {
+		text-align: center;
+	}
+	.faq__list {
+		width: 100%;
+		max-width: 860px;
+		border-bottom: 1px solid var(--rule);
+	}
+	.faq__item {
+		border-top: 1px solid var(--rule);
+	}
+	.faq summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		min-height: 64px;
+		padding: 16px 0;
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 1.5;
+		cursor: pointer;
+		list-style: none;
+	}
+	.faq summary::-webkit-details-marker {
+		display: none;
+	}
+	.faq summary::after {
+		content: '+';
+		flex: none;
+		width: 20px;
+		font-size: 22px;
+		font-weight: 400;
+		line-height: 1;
+		text-align: center;
+	}
+	.faq__item[open] summary::after {
+		content: '−';
+	}
+	.faq summary:hover > span {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 5px;
+	}
+	.faq__draft {
+		display: inline-block;
+		margin-left: 8px;
+		padding: 1px 8px;
+		border: 1px solid var(--taupe);
+		font-size: 12px;
+	}
+	.faq__item p {
+		max-width: 44em;
+		padding: 0 44px 24px 0;
+	}
+</style>

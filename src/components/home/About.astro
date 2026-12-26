@@ -2,7 +2,7 @@
 /**
  * #nosotros (reference video, sections 4–5): a collage that climbs into the chocolate band above — a large photo with a
  * marfil frame and a smaller one overlapping its lower right corner — then the spaced kicker, the title, the about text and
- * "Cotizar mi evento →". The photos drift at different speeds while scrolling (data-parallax, HomePage.astro).
+ * "Cotizar mi evento →". Nothing moves while scrolling (round 4).
  */
 import {Image} from 'astro:assets';
 import {SECTIONS, sectionHref, useTranslations, type Locale} from '../../i18n/utils';
@@ -19,10 +19,10 @@ const a = t.home.about;
 
 <section class="about" id={SECTIONS.about[locale]} aria-labelledby="about-title">
 	<div class="about__collage">
-		<div class="about__photo about__photo--main" data-parallax="-0.06">
+		<div class="about__photo about__photo--main">
 			<Image src={velas} alt={a.photoAlt} widths={[400, 640, 900]} sizes="(max-width: 575px) 76vw, 460px" />
 		</div>
-		<div class="about__photo about__photo--detail" data-parallax="0.12">
+		<div class="about__photo about__photo--detail">
 			<Image src={arco} alt={a.detailAlt} widths={[240, 400]} sizes="(max-width: 575px) 34vw, 210px" />
 		</div>
 	</div>
@@ -78,9 +78,7 @@ const a = t.home.about;
 		max-width: 30em;
 	}
 	.about__lead {
-		max-width: 34em;
-		font-weight: 300;
-		letter-spacing: 0.03em;
+		max-width: 36em;
 	}
 	@media (max-width: 575px) {
 		.about__collage {

@@ -36,6 +36,7 @@ export const ROUTES = {
 	team: {es: '/nuestro-equipo', en: '/en/our-team'},
 	request: {es: '/nueva-solicitud', en: '/en/request'},
 	catalog: {es: '/catalogo', en: '/en/catalog'},
+	privacy: {es: '/privacidad', en: '/en/privacy'},
 } as const satisfies Record<string, Record<Locale, string>>;
 export type RouteKey = keyof typeof ROUTES;
 
@@ -47,6 +48,7 @@ export const SECTIONS = {
 	gallery: {es: 'galeria', en: 'gallery'},
 	video: {es: 'video', en: 'video'},
 	team: {es: 'equipo', en: 'team'},
+	faq: {es: 'preguntas-frecuentes', en: 'faq'},
 	quote: {es: 'cotizar', en: 'quote'},
 } as const satisfies Record<string, Record<Locale, string>>;
 export type SectionKey = keyof typeof SECTIONS;

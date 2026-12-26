@@ -16,7 +16,7 @@
  * with a confirmation.
  */
 import {BUSINESS} from '../config';
-import {fill, useTranslations, type Locale} from '../i18n/utils';
+import {fill, routePath, useTranslations, type Locale} from '../i18n/utils';
 import {LOCALE_TAGS} from '../lib/format';
 import {BUDGETS, budgetLabel, COUNTRY_CODES, CURRENCIES, DEFAULT_CURRENCY, EVENT_TYPES, LIMITS} from '../lib/request-options';
 import Button from './Button.astro';
@@ -141,7 +141,7 @@ const stepTitles = [q.step1, q.step2, q.step3];
 						<select name="pre_celular" aria-label={f.celular.countryLabel} class="phone__code">
 							{COUNTRY_CODES.map((code) => <option value={code} title={t.request.countries[code]}>{code}</option>)}
 						</select>
-						<input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" required pattern="[0-9\s\(\)+\-]{7,20}" placeholder={f.celular.placeholder} data-check="phone" />
+						<input id="celular" name="celular" type="text" inputmode="tel" autocomplete="tel-national" required pattern="[0-9\s\(\)+\-]{7,20}" placeholder={f.celular.placeholder} data-check="phone" />
 					</div>
 				</FormField>
 				<FormField id="correo" label={f.correo.label} required>
@@ -160,6 +160,11 @@ const stepTitles = [q.step1, q.step2, q.step3];
 
 			<p class="quote-form__summary" role="alert" data-summary hidden></p>
 			<p class="quote-form__note">{t.request.requiredNote} <span aria-hidden="true">*</span></p>
+
+			<p class="quote-form__note">
+				{t.request.privacyNote}{' '}
+				<a class="link" href={routePath('privacy', locale)} target="_blank" rel="noopener">{t.request.privacyLink}<span class="visually-hidden"> {t.a11y.newTab}</span></a>.
+			</p>
 
 			<div class="quote-form__nav">
 				<Button variant="outline" class="quote-form__back" data-back data-js-only>{q.back}</Button>
@@ -622,6 +627,12 @@ const stepTitles = [q.step1, q.step2, q.step3];
 		padding: 0 24px;
 	}
 
+	/* After a failed send the message sits under the form's buttons: give it room and a line. */
+	.quote-form__result[data-kind='failure'] {
+		margin-top: 40px;
+		padding-top: 40px;
+		border-top: 1px solid var(--rule);
+	}
 	.quote-form__result p {
 		font-size: 16px;
 	}

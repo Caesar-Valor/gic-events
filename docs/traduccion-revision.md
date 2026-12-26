@@ -3,16 +3,17 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 372 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 396 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
-- Las preguntas frecuentes son un borrador: faltan las preguntas y respuestas reales del cliente.
+- En las preguntas frecuentes, las que dicen «Respuesta pendiente de confirmar» son un borrador y no se publican hasta tener la respuesta.
+- El aviso de privacidad es un borrador: GIC Events debe aprobarlo.
 
 | Sección | Español | English |
 | --- | --- | --- |
 | SEO (título y descripción en Google) › nombre del sitio | GIC Events & Weddings | GIC Events & Weddings |
-| SEO (título y descripción en Google) › título por defecto | GIC Events \| Events & Wedding Planners · República Dominicana | GIC Events \| Events & Wedding Planners · Dominican Republic |
-| SEO (título y descripción en Google) › descripción por defecto | Wedding & event planners en República Dominicana. Diseño y decoración, logística y catering para bodas y eventos sociales y corporativos. | Wedding & event planners in the Dominican Republic. Design and decor, logistics and catering for weddings, social and corporate events. |
+| SEO (título y descripción en Google) › título por defecto | Bodas y eventos en República Dominicana \| GIC Events | Weddings & events in the Dominican Republic \| GIC Events |
+| SEO (título y descripción en Google) › descripción por defecto | Organizamos bodas y eventos sociales y corporativos en República Dominicana: diseño y decoración, logística, catering y coctelería. Pide tu cotización. | We plan weddings, social and corporate events in the Dominican Republic: design and decor, logistics, catering and cocktails. Request your quote. |
 | Accesibilidad (lectores de pantalla) › skipToContent | Saltar al contenido | Skip to content |
 | Accesibilidad (lectores de pantalla) › mainNav | Navegación principal | Main navigation |
 | Accesibilidad (lectores de pantalla) › languageSwitcher | Cambiar idioma | Change language |
@@ -20,10 +21,12 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Accesibilidad (lectores de pantalla) › instagram | Instagram de GIC Events | GIC Events on Instagram |
 | Accesibilidad (lectores de pantalla) › email | Escribir a GIC Events por correo | Email GIC Events |
 | Accesibilidad (lectores de pantalla) › mobileNav | Menú móvil | Mobile menu |
+| Accesibilidad (lectores de pantalla) › newTab | (se abre en otra pestaña) | (opens in a new tab) |
 | Menú › about | Nosotros | About |
 | Menú › services | Servicios | Services |
 | Menú › gallery | Galería | Gallery |
 | Menú › team | Equipo | Team |
+| Menú › catalog | Catálogo | Catalog |
 | Menú › contact | Contacto | Contact |
 | Menú › cta | Cotizar evento | Get a quote |
 | Menú › menu | Menú | Menu |
@@ -36,7 +39,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Pie de página › address | República Dominicana | Dominican Republic |
 | Pie de página › instagram | Instagram @gic.events | Instagram @gic.events |
 | Pie de página › copyright | © {year} GIC Events & Weddings. Todos los derechos reservados. | © {year} GIC Events & Weddings. All rights reserved. |
-| Inicio › Nosotros › texto | Creamos tu evento soñado, proporcionándote soluciones para ir más allá de tus necesidades y expectativas. | We create the event of your dreams, giving you solutions that go beyond your needs and expectations. |
+| Inicio › Nosotros › texto | GIC Events & Weddings nació en agosto de 2020. Desde entonces planificamos y coordinamos bodas, eventos sociales y corporativos en República Dominicana, con dos cosas que nos distinguen: el profesionalismo y la calidad humana. | GIC Events & Weddings was founded in August 2020. Since then we have planned and coordinated weddings, social and corporate events in the Dominican Republic, with two things that set us apart: professionalism and a genuinely human touch. |
 | Inicio › Nosotros › more | Conócenos | Meet us |
 | Inicio › Nosotros › valuesLabel | Nuestros valores | Our values |
 | Inicio › Nosotros › values › Disciplina › título | Disciplina | Discipline |
@@ -45,7 +48,6 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Nosotros › values › Detalle › texto | Cada proveedor, cada mesa y cada flor, revisados por nuestro equipo. | Every supplier, every table and every flower, checked by our team. |
 | Inicio › Nosotros › values › Elegancia › título | Elegancia | Elegance |
 | Inicio › Nosotros › values › Elegancia › texto | Diseños sobrios y atemporales que se sienten tuyos. | Understated, timeless designs that feel like yours. |
-| Inicio › Nosotros › texto alternativo de la foto | El equipo de GIC Events con sus uniformes | The GIC Events team in their uniforms |
 | whatWeDo › título | Lo que hacemos | What we do |
 | whatWeDo › cta | Cotizar este evento | Quote this event |
 | whatWeDo › ctaLabel | Cotizar este evento: {event} | Quote this event: {event} |
@@ -53,15 +55,15 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | whatWeDo › Bodas › accent | A tu medida | Made for you |
 | whatWeDo › Bodas › título | Bodas | Weddings |
 | whatWeDo › Bodas › texto | Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día. | We design and coordinate your wedding from start to finish: the ceremony, the reception and every detail of the day. |
-| whatWeDo › Bodas › texto alternativo de la foto | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
+| whatWeDo › Bodas › texto alternativo de la foto | Novios ante el altar en una ceremonia al aire libre, bajo un marco de follaje y flores blancas | Bride and groom at the altar of an outdoor ceremony, under a frame of greenery and white flowers |
 | whatWeDo › Eventos sociales › accent | Con cariño | With care |
 | whatWeDo › Eventos sociales › título | Eventos sociales | Social events |
 | whatWeDo › Eventos sociales › texto | Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda. | Birthdays, baptisms, baby showers and marriage proposals, with the same care as a wedding. |
-| whatWeDo › Eventos sociales › texto alternativo de la foto | Rincón lounge con sillones verdes y arreglos de flores | Lounge corner with green armchairs and flower arrangements |
+| whatWeDo › Eventos sociales › texto alternativo de la foto | Mesa blanca con arreglos de flores y banquetas verdes en un jardín | White table with flower arrangements and green ottomans in a garden |
 | whatWeDo › Corporativos › accent | Impecables | Flawless |
 | whatWeDo › Corporativos › título | Corporativos | Corporate |
 | whatWeDo › Corporativos › texto | Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin. | Product launches, company parties and corporate gatherings, with the logistics handled from start to finish. |
-| whatWeDo › Corporativos › texto alternativo de la foto | Montaje de evento corporativo con mesas altas y un árbol decorativo | Corporate event setup with high tables and a decorative tree |
+| whatWeDo › Corporativos › texto alternativo de la foto | Evento corporativo con invitados, mesas altas, una barra y un árbol decorativo | Corporate event with guests, high tables, a bar and a decorative tree |
 | Inicio › Portada › titleLead | Creando momentos | Moments made |
 | Inicio › Portada › titleWords › 1 | memorables | memorable |
 | Inicio › Portada › titleWords › 2 | elegantes | elegant |
@@ -129,10 +131,16 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Testimonios › next | Testimonio siguiente | Next testimonial |
 | teamBand › título | Un equipo que cuida cada detalle | A team that cares for every detail |
 | teamBand › botón | Conoce al equipo | Meet the team |
-| teamBand › texto alternativo de la foto | El equipo de GIC Events junto a una piscina | The GIC Events team by a pool |
+| teamBand › texto alternativo de la foto | Las seis personas del equipo de GIC Events, sonrientes, junto a una piscina | The six members of the GIC Events team, smiling, by a pool |
 | Inicio › Preguntas frecuentes › subtítulo | FAQ | FAQ |
 | Inicio › Preguntas frecuentes › título | Preguntas frecuentes | Frequently asked questions |
 | Inicio › Preguntas frecuentes › etiqueta de borrador | Borrador | Draft |
+| Inicio › Preguntas frecuentes › ¿Qué tipo de eventos organizan? › pregunta | ¿Qué tipo de eventos organizan? | What kind of events do you organize? |
+| Inicio › Preguntas frecuentes › ¿Qué tipo de eventos organizan? › respuesta | Bodas, eventos sociales como cumpleaños, bautizos, baby showers y propuestas de matrimonio, y eventos corporativos. | Weddings, social events such as birthdays, baptisms, baby showers and marriage proposals, and corporate events. |
+| Inicio › Preguntas frecuentes › ¿Qué incluye su servicio? › pregunta | ¿Qué incluye su servicio? | What does your service include? |
+| Inicio › Preguntas frecuentes › ¿Qué incluye su servicio? › respuesta | Diseño y decoración, logística, y catering y coctelería. | Design and decor, logistics, and catering and mixology. |
+| Inicio › Preguntas frecuentes › ¿Cómo pido una cotización? › pregunta | ¿Cómo pido una cotización? | How do I request a quote? |
+| Inicio › Preguntas frecuentes › ¿Cómo pido una cotización? › respuesta | Completa el formulario de tres pasos o escríbenos por WhatsApp y te enviamos una propuesta a tu medida. | Fill in the three-step form or message us on WhatsApp and we will send you a tailor-made proposal. |
 | Inicio › Preguntas frecuentes › ¿Con cuánta anticipación debo contactarlos para mi evento? › pregunta | ¿Con cuánta anticipación debo contactarlos para mi evento? | How far in advance should I contact you for my event? |
 | Inicio › Preguntas frecuentes › ¿Con cuánta anticipación debo contactarlos para mi evento? › respuesta | Respuesta pendiente de confirmar con GIC Events. | Answer pending confirmation from GIC Events. |
 | Inicio › Preguntas frecuentes › ¿Trabajan en todo el país o solo en algunas ciudades? › pregunta | ¿Trabajan en todo el país o solo en algunas ciudades? | Do you work nationwide or only in some cities? |
@@ -154,12 +162,12 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Nuestro Equipo › texto alternativo de la foto | Foto de {name}, {role} | Photo of {name}, {role} |
 | Nuestro Equipo › Gabriela › nombre | Gabriela | Gabriela |
 | Nuestro Equipo › Gabriela › cargo | FUNDADORA Y CREADORA | FOUNDER AND CREATOR |
-| Nuestro Equipo › Gabriela › párrafo › 1 | Es la principal planificadora de eventos fundada en el 2020. Dios ha estado presente en cada momento. | She is the lead event planner and founded the company in 2020. God has been present every step of the way. |
-| Nuestro Equipo › Gabriela › párrafo › 2 | Su mayor pasión es la ejecución de eventos, ver los sueños cumplidos y disfrutar el proceso resolviendo las adversidades que puedan ocurrir con tranquilidad, seguridad y paz. Pocas cosas llenan a Gabriela de estrés o preocupación, aún así, siempre pendiente de que todo el equipo pueda desarrollarse con excelencia, ser feliz en lo que hace, pensar con optimismo y siempre aspirar y creer en la excelencia. Su entrega y amor se ve representada en cada uno de los que complementan esta maravillosa familia. ¡Gabriela ama comer y probar lugares nuevos de comida! | Her greatest passion is bringing events to life, seeing dreams come true and enjoying the process, handling any setback calmly, confidently and peacefully. Few things stress or worry Gabriela; even so, she always makes sure the whole team can grow with excellence, be happy in what they do, think optimistically and always aspire to and believe in excellence. Her dedication and love show in everyone who is part of this wonderful family. Gabriela loves good food and trying new restaurants! |
+| Nuestro Equipo › Gabriela › párrafo › 1 | Fundó GIC Events en 2020 y es su principal planificadora. Dios ha estado presente en cada momento. | She is the lead event planner and founded the company in 2020. God has been present every step of the way. |
+| Nuestro Equipo › Gabriela › párrafo › 2 | Su mayor pasión es ver los sueños cumplidos y disfrutar del proceso, resolviendo con tranquilidad, seguridad y paz las adversidades que puedan surgir. Pocas cosas le causan estrés; aun así, siempre está pendiente de que todo el equipo se desarrolle con excelencia, sea feliz en lo que hace y piense con optimismo. Su entrega y su amor se reflejan en cada persona de esta maravillosa familia. ¡A Gabriela le encanta comer y descubrir restaurantes nuevos! | Her greatest passion is bringing events to life, seeing dreams come true and enjoying the process, handling any setback calmly, confidently and peacefully. Few things stress or worry Gabriela; even so, she always makes sure the whole team can grow with excellence, be happy in what they do, think optimistically and always aspire to and believe in excellence. Her dedication and love show in everyone who is part of this wonderful family. Gabriela loves good food and trying new restaurants! |
 | Nuestro Equipo › Lissann › nombre | Lissann | Lissann |
 | Nuestro Equipo › Lissann › cargo | DIRECTORA DE LOGÍSTICA | LOGISTICS DIRECTOR |
-| Nuestro Equipo › Lissann › párrafo › 1 | Lissann es la mayor prueba de organización y planificación. | Lissann is the ultimate proof of organization and planning. |
-| Nuestro Equipo › Lissann › párrafo › 2 | Desde sus inicios al team GIC ha sabido ser el complemento ideal para Gabriela de cómo hacer que los procesos funcionen y se logren con el más alto estándar. Se encarga de que el programa se cumpla de principio a fin, que los suplidores siempre estén presentes y que los horarios tengan el valor que requieren. Es quien se preocupa por cualquier cosa que pueda fallar en el equipo jajajaja, pero con sus medidas de precaución, previene cualquier imprevisto. Su responsabilidad es notable donde quiera que llega. ¡Lissann ama los perros! | Since joining the GIC team she has been Gabriela’s ideal complement, making processes work and reach the highest standard. She makes sure the program runs from start to finish, that vendors are always there and that schedules are respected. She is the one who worries about anything that could go wrong, hahaha, but with her precautions she prevents any surprise. Her sense of responsibility stands out wherever she goes. Lissann loves dogs! |
+| Nuestro Equipo › Lissann › párrafo › 1 | Lissann es la mejor prueba de organización y planificación. | Lissann is the ultimate proof of organization and planning. |
+| Nuestro Equipo › Lissann › párrafo › 2 | Desde sus inicios en GIC ha sido el complemento ideal de Gabriela: hace que los procesos funcionen y alcancen el más alto estándar. Se encarga de que el programa se cumpla de principio a fin, de que los suplidores estén presentes y de que se respeten los horarios. Piensa en todo lo que podría fallar y, con sus medidas de precaución, previene cualquier imprevisto. Su responsabilidad se nota dondequiera que llega. ¡Lissann ama a los perros! | Since joining the GIC team she has been Gabriela’s ideal complement, making processes work and reach the highest standard. She makes sure the program runs from start to finish, that vendors are always there and that schedules are respected. She thinks of everything that could go wrong and, with her precautions, prevents any surprise. Her sense of responsibility stands out wherever she goes. Lissann loves dogs! |
 | quote › título | Cotiza tu evento | Get a quote for your event |
 | quote › lead | Cuéntanos qué celebras y te enviaremos una propuesta a tu medida. Son tres pasos. | Tell us what you are celebrating and we will send you a tailor-made proposal. It takes three steps. |
 | quote › contactLabel | Datos de contacto | Contact details |
@@ -251,6 +259,8 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Contacto (formulario) › mensaje de WhatsApp › invitados | Invitados | Guests |
 | Contacto (formulario) › mensaje de WhatsApp › presupuesto | Presupuesto | Budget |
 | Contacto (formulario) › mensaje de WhatsApp › mensaje | Mensaje | Message |
+| Contacto (formulario) › privacyNote | Al enviar aceptas nuestro | By sending this form you accept our |
+| Contacto (formulario) › privacyLink | aviso de privacidad | privacy notice |
 | notFound › título en Google | Página no encontrada | Page not found |
 | notFound › título | Esta página no existe | This page does not exist |
 | notFound › texto | Puede que el enlace esté mal escrito o que la página haya cambiado de dirección. | The link may be mistyped, or the page may have moved. |
@@ -263,7 +273,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | home › about › texto alternativo de la foto | Mesa de banquete con candelabros, velas y flores blancas | Banquet table with candelabras, candles and white flowers |
 | home › about › detailAlt | Arco floral blanco preparado para una ceremonia | White floral arch set up for a ceremony |
 | home › team › etiqueta | Nuestro equipo | Our team |
-| home › team › texto alternativo de la foto | El equipo de GIC Events con sus uniformes | The GIC Events team in their uniforms |
+| home › team › texto alternativo de la foto | Las seis personas del equipo de GIC Events, sonrientes, junto a una piscina | The six members of the GIC Events team, smiling, by a pool |
 | home › services › etiqueta | Nuestros servicios | Our services |
 | home › stories › galleryLink | Explora la galería | Explore the gallery |
 | home › stories › galleryAlt | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
@@ -354,6 +364,21 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | catalog › message › guests | Invitados: {guests} | Guests: {guests} |
 | catalog › message › nombre | Nombre: {name} | Name: {name} |
 | catalog › message › notes | Notas: {notes} | Notes: {notes} |
+| Aviso de privacidad › título | Aviso de privacidad | Privacy notice |
+| Aviso de privacidad › descripción en Google | Qué datos pide la página de GIC Events & Weddings, para qué se usan y cómo pedir verlos, corregirlos o borrarlos. | What information the GIC Events & Weddings website asks for, what it is used for and how to ask to see, correct or delete it. |
+| Aviso de privacidad › draftNote | Borrador: falta la aprobación de GIC Events. | Draft: pending approval from GIC Events. |
+| Aviso de privacidad › sections › Quién recoge tus datos › título | Quién recoge tus datos | Who collects your information |
+| Aviso de privacidad › sections › Quién recoge tus datos › texto › 1 | GIC Events & Weddings, en República Dominicana. Puedes escribirnos por cualquiera de estas vías: | GIC Events & Weddings, in the Dominican Republic. You can reach us through any of these: |
+| Aviso de privacidad › sections › Qué datos pedimos y para qué › título | Qué datos pedimos y para qué | What we ask for and why |
+| Aviso de privacidad › sections › Qué datos pedimos y para qué › texto › 1 | El formulario de cotización pide tu nombre y apellido, tu número de WhatsApp y tu correo electrónico, y los datos de tu evento: tipo, fecha, hora, lugar, cantidad de invitados, presupuesto estimado y tu mensaje. | The quote form asks for your first and last name, your WhatsApp number and your email, and the details of your event: type, date, time, venue, number of guests, estimated budget and your message. |
+| Aviso de privacidad › sections › Qué datos pedimos y para qué › texto › 2 | Los usamos para responderte y preparar tu cotización. | We use them to reply to you and prepare your quote. |
+| Aviso de privacidad › sections › Si nos escribes por WhatsApp › título | Si nos escribes por WhatsApp | If you message us on WhatsApp |
+| Aviso de privacidad › sections › Si nos escribes por WhatsApp › texto › 1 | Si eliges WhatsApp para enviarnos tu solicitud, tu pedido o una pregunta, el mensaje pasa por esa aplicación, que tiene sus propias condiciones de privacidad. | If you choose WhatsApp to send us your request, your order or a question, the message goes through that app, which has its own privacy terms. |
+| Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › título | Cookies y datos guardados en tu navegador | Cookies and information kept in your browser |
+| Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › texto › 1 | Esta página no usa cookies de publicidad. | This website does not use advertising cookies. |
+| Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › texto › 2 | El catálogo guarda tu pedido solo en tu navegador, para que no lo pierdas si cierras la página. Nosotros lo recibimos únicamente si nos lo envías por WhatsApp. | The catalog keeps your order only in your browser, so you do not lose it if you close the page. We receive it only if you send it to us on WhatsApp. |
+| Aviso de privacidad › sections › Tus derechos › título | Tus derechos | Your rights |
+| Aviso de privacidad › sections › Tus derechos › texto › 1 | Puedes pedirnos ver, corregir o borrar tus datos, según la Ley 172-13 de República Dominicana sobre protección de datos personales. Escríbenos por correo o por WhatsApp. | You can ask us to see, correct or delete your information, under Dominican Republic Law 172-13 on personal data protection. Write to us by email or on WhatsApp. |
 | Inicio › Galería › foto g1 › título | Boda entre palmas | Wedding among palm trees |
 | Inicio › Galería › foto g1 › texto alternativo | Novios caminando entre palmas | Couple walking among palm trees |
 | Inicio › Galería › foto g2 › título | Salón floral | Floral ballroom |

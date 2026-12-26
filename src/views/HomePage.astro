@@ -1,16 +1,15 @@
 ---
 /**
- * Home page, shared by / (es) and /en/ (en). Layout, rhythm and motion follow the reference video the owner chose
- * (docs/rediseno/referencia-video/), with GIC's palette, photos, video and texts:
+ * Home page, shared by / (es) and /en/ (en):
  * hero (video) → intro band (H1 + changing word) → about (collage) → team (photo over a taupe band) → work video (hidden while VIDEO_URL is empty) →
- * what we do (cards over a fixed photo) → services (lino) → testimonials → gallery → manifesto → Instagram → quote.
- * Motion: the hero entrance, the changing word, the fixed photo of the cards and a slow parallax on a few photos
- * (data-parallax). Everything stops with prefers-reduced-motion.
+ * what we do (three cards) → services (lino) → testimonials → gallery → manifesto → Instagram → FAQ → quote.
+ * Motion (round 4): only the hero clip with its entrance and the changing word. Nothing moves while scrolling.
  */
 import BusinessSchema from '../components/BusinessSchema.astro';
 import Gallery from '../components/Gallery.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/home/About.astro';
+import Faq from '../components/home/Faq.astro';
 import Instagram from '../components/home/Instagram.astro';
 import Intro from '../components/home/Intro.astro';
 import Manifesto from '../components/home/Manifesto.astro';
@@ -44,33 +43,6 @@ const {locale} = Astro.props;
 	<Gallery locale={locale} />
 	<Manifesto locale={locale} />
 	<Instagram locale={locale} />
+	<Faq locale={locale} />
 	<QuoteSection locale={locale} />
 </BaseLayout>
-
-<script>
-	// Slow parallax: [data-parallax="<speed>"] moves by speed × its distance from the middle of the screen (transform only,
-	// one rAF per scroll). Negative = slower than the page, positive = faster. Off with reduced motion.
-	const items = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
-	if (items.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		let ticking = false;
-		const update = () => {
-			const mid = window.innerHeight / 2;
-			for (const el of items) {
-				const r = el.getBoundingClientRect();
-				if (r.bottom < -200 || r.top > window.innerHeight + 200) continue;
-				const offset = (r.top + r.height / 2 - mid) * Number(el.dataset.parallax);
-				el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-			}
-			ticking = false;
-		};
-		const onScroll = () => {
-			if (!ticking) {
-				ticking = true;
-				requestAnimationFrame(update);
-			}
-		};
-		window.addEventListener('scroll', onScroll, {passive: true});
-		window.addEventListener('resize', onScroll);
-		update();
-	}
-</script>

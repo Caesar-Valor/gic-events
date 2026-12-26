@@ -5,12 +5,15 @@ Datos que faltan. En el código aparecen como `TODO(cliente)`.
 ## Material
 
 - [x] `material-cliente/` recibido (logo-oscuro, logo-claro, membrete, swatches-digital.svg). El logo se vectoriza desde `logo-oscuro.png`; `logo-claro.png` (gris claro sobre blanco) solo sirve de respaldo.
-- [ ] **Pedir al cliente los archivos del monograma (las letras entrelazadas) en SVG o PNG.** El logo viejo con laurel se quitó de todo el sitio (ronda 2). Mientras tanto, el favicon son las letras «GIC» recortadas del logo oficial.
-- [ ] Logo en vector (SVG, AI o PDF)
+- [x] **Monograma** (las letras entrelazadas): recibido en el Drive de GIC (`LOGOTIPO/PNG/Logo Digital-05.png`, también en PDF y AI). Falta ponerlo en la página: ver «Ronda 4».
+- [x] **Logo** en PNG, PDF y AI: recibido en el Drive de GIC (carpeta `LOGOTIPO`).
+- [x] **Colores:** los cinco del manual, recibidos y en uso.
+- [x] **Tipografías:** Outfit e Inter, las del manual, en uso desde la ronda 4.
 - [x] Paleta oficial digital (Swatches Digital.svg): recibida
 - [x] Tema: se aprobó el rediseño con el manual de marca y la paleta de la ropa del equipo (rama `rediseno-marca`). La versión anterior queda en la rama `version-calco`.
 - [ ] Fotos originales en alta resolución, organizadas por tipo de evento
-- [ ] Texto de la historia (desde 2020) para Nosotros y fotos del equipo actualizadas
+- [x] Historia para Nosotros (agosto de 2020, profesionalismo y calidad humana): recibida.
+- [ ] Fotos del equipo actualizadas, sin el logo viejo en el uniforme
 - [ ] Canal de YouTube o videos
 - [ ] **Subir el video a YouTube** (no listado) y poner el enlace en `PUBLIC_VIDEO_URL`; la sección «Nuestro trabajo en video» (ronda 2, fase C) se oculta mientras no exista.
 - [ ] Enlace de Facebook
@@ -51,13 +54,13 @@ Todos están en `docs/traduccion-revision.md` con su traducción.
 
 ### Fase E (control de calidad)
 
-- [ ] **Páginas legales:** el sitio actual no tiene ninguna. Como el formulario recoge nombre, correo y WhatsApp, conviene una **Política de privacidad** (y quizá Términos). Falta el texto del cliente o de su abogado; no se inventó. Cuando llegue, se arma con la cabecera arena de `PageHeader`.
-- [ ] **Fotos del equipo en mayor resolución:** las de Gabriela y Lissann miden 381 × 518 px (bajadas del sitio actual). Se ven bien a ese tamaño, pero en pantallas retina se notan suaves. Pedir los originales.
+- [x] **Páginas legales:** el aviso de privacidad ya existe como borrador (ronda 4); falta aprobarlo: ver «Ronda 4».
+- [ ] **Fotos del equipo en mayor resolución:** los retratos actuales son recortes de 216 y 172 px (ronda 4). Pedir fotos nuevas.
 - [ ] **Lighthouse en el dominio real:** medido en local en la ronda 2 (móvil simulado, dos pasadas): accesibilidad, buenas prácticas y SEO en 100 en todas las páginas, CLS 0; rendimiento: contacto 98–100, equipo 93–98, inicio 89–91 (LCP 2,9 s). El inicio en inglés dio 74 y 94 con la misma compilación (ruido de la máquina, como en la fase E). Repetir con PageSpeed Insights cuando el sitio esté publicado.
 - Fotos que dejaron de usarse con el rediseño (testimonios, fondos, `hero-gabriela-abraham.jpg`, etc.): movidas a `originales/fotos-sin-uso/` (fuera de git); siguen en el historial y en la rama `version-calco`.
 
 ## Contenido
-- [ ] FAQ: la sección se quitó del inicio en el rediseño; sus 4 preguntas (borrador) siguen en los diccionarios. Si el cliente quiere FAQ, faltan las preguntas y respuestas reales.
+- [ ] FAQ: volvió al inicio en la ronda 4; faltan cuatro respuestas (ver «Ronda 4»).
 - [ ] **Aprobación del inglés:** enviar al cliente `docs/traduccion-revision.md` (todos los textos, español e inglés). Si cambia algún texto, editar `src/i18n/en.json` y regenerar con `npm run traduccion`.
 - [ ] (El bloque CTA se quitó del inicio en el rediseño; sus textos siguen en los diccionarios.) Inglés: el CTA ya dice «LET US KNOW IF YOU'RE COMING». En español se mantiene «LET US KNOW IF YOU COMING», como en el sitio actual: confirmar con el cliente si también se corrige ahí.
 
@@ -98,9 +101,7 @@ Mientras `demo: true`, la página muestra el aviso «Productos y precios de ejem
 
 ## Ajustes de diseño después de la fase E (pendientes de aprobar con el cliente)
 
-- Títulos con letra con remates (EB Garamond) en lugar de Outfit, para que combinen con el logo. Es un cambio sobre la propuesta aprobada: mostrárselo al cliente.
 - Testimonios: cada uno abre con una frase destacada copiada tal cual de su propio texto ("Todo salió tan hermoso y perfecto." / "Fue un sueño hecho realidad."). TODO(cliente): confirmar las frases o elegir otras.
-- Nosotros usa otra vez la foto del equipo con uniformes (`nosotros-equipo.jpg`, del sitio actual). TODO(cliente): confirmar que sigue vigente o enviar una más reciente.
 - Galería: tres fotos no combinan con el resto (anillos en blanco y negro, evento corporativo con luz fluorescente, recepción con luz verde). Se quedan hasta que llegue material real. TODO(cliente): enviar fotos de tono cálido y parejo, incluida al menos una de evento corporativo.
 - Testimonios con la foto de boda de cada pareja (las mismas del carrusel, como en el sitio actual). TODO(cliente): confirmar que las fotos corresponden a cada pareja y que autorizan usarlas junto a su testimonio.
 - "Equipo" en el menú ahora abre la página Nuestro Equipo, que empieza con la foto de todo el equipo. TODO(cliente): esa foto mide 1080 px de ancho y se ve algo suave en pantallas de alta densidad; pedir el original en tamaño completo.
@@ -111,7 +112,7 @@ Mientras `demo: true`, la página muestra el aviso «Productos y precios de ejem
 
 Hecho en la fase A: sin intro ni cinta, sin animaciones (solo cambios de color de 150 ms al pasar el mouse y un fundido corto en el visor de fotos y el menú del celular), galería en mosaico fijo, sin el logo viejo con laurel ni su fondo repetido, y la banda rosada (champán `#F0E4D5`) reemplazada por arena `#C4B7A7` con detalles taupe `#837568`.
 
-- [ ] Monograma: ver «Material» arriba.
+- [x] Monograma: recibido, ver «Material» arriba.
 - [ ] Favicon e imagen para compartir: el fondo rosado `#FFF4EF` pasó a marfil. Se rehacen con el monograma cuando llegue.
 - [ ] **Palabras del titular** (banda chocolate bajo el video): «Creando momentos memorables · elegantes · inolvidables · únicos». En inglés la palabra tiene que ir al final para que nada se mueva, así que dice «Moments made memorable · elegant · unforgettable · unique» (antes «Creating memorable moments»). Aprobar ambas.
 - [ ] **Clip del hero:** 9,8 s de la película de la boda Gabriela & Abraham (mesas con velas y decoración de la recepción, sin audio, 0,9 MB). Confirmar que se puede usar en la portada o enviar un video propio de decoración. Las otras dos opciones (ceremonia con candelabros de flores, entrada de la novia) están en `originales/hero-clip/`.
@@ -121,8 +122,8 @@ Hecho en la fase A: sin intro ni cinta, sin animaciones (solo cambios de color d
 
 ### Lo que hay que pedir o confirmar con el cliente (resumen de la ronda 2)
 
-- [ ] **Monograma** (las letras entrelazadas) en SVG o PNG: para el favicon y la imagen para compartir.
-- [ ] **Pedir el monograma oficial en SVG para el favicon.** (El patrón de fondo usa la cápsula GC vectorizada desde `Patron-Impresion-19.png`; un SVG oficial la reemplazaría con trazo exacto.)
+- [x] **Monograma** (las letras entrelazadas): recibido en el Drive.
+- [x] **Monograma oficial para el favicon:** recibido (PDF y AI). (El patrón de fondo usa la cápsula GC vectorizada desde `Patron-Impresion-19.png`; un SVG oficial la reemplazaría con trazo exacto.)
 - [ ] **Aprobar las palabras del titular** (ES memorables · elegantes · inolvidables · únicos; EN «Moments made …») y **los textos de «Lo que hacemos»**.
 - [ ] **Días del horario de atención:** el cotizador muestra «8:00 a.m. – 5:00 p.m.» sin días (¿lunes a viernes? ¿sábados?).
 - [ ] **Permiso de las parejas de los testimonios** (Daviana & Manuel, Glory & Andrés) para usar su foto de boda junto a su testimonio.
@@ -135,11 +136,37 @@ Hecho en la fase A: sin intro ni cinta, sin animaciones (solo cambios de color d
 - [ ] **Aprobar las palabras de las tarjetas** (`whatWeDo.items[].accent`): «A tu medida», «Con cariño», «Impecables». En la ronda 3 la clienta pidió cambiarles la letra, no el texto.
 - [ ] **Fotos de Instagram:** hoy son tres fotos de la galería; si prefieren, enviar publicaciones recientes.
 - [ ] **Prensa, premios o destinos:** la referencia tiene logos de prensa, un reconocimiento y una lista de destinos. No se pusieron porque GIC no los ha enviado; si existen, se agregan.
-- [ ] **Permiso de las parejas** para usar su foto y su testimonio (ahora en óvalo y sobre foto) — mismo pendiente de la ronda 2.
+- [ ] **Permiso de las parejas** para usar su foto y su testimonio (en rectángulo y sobre foto) — mismo pendiente de la ronda 2.
 
 ## Ronda 3 (comentarios de la clienta, 22 de diciembre de 2026)
 
 Hecho: la página y el catálogo usan solo los cinco colores del manual (`#F2F2F2`, `#E2DFD8`, `#C4B7A7`, `#837568`, `#54483B`); se quitó el bloque «Nuestros eventos» con los números; la letra manuscrita pasó a Outfit, la del manual; «¿Conversamos?» ahora dice «Contáctanos».
 
-- [ ] **Letra del resto de la página:** el manual trae Outfit e Inter; los títulos van en Newsreader y los textos en Montserrat (del video de referencia). La clienta no lo comentó: preguntarle si los quiere también en la letra del manual.
-- [ ] **Manual de marca (`BRANDBOARD_GIC Events`) en PDF** y el monograma en SVG: hoy solo hay una captura.
+- [x] **Letra del resto de la página:** toda la página usa Outfit e Inter desde la ronda 4.
+- [ ] **Manual de marca (`BRANDBOARD_GIC Events`) en PDF:** hoy solo hay una captura.
+
+## Ronda 4 (26 de diciembre de 2026)
+
+Hecho: letras del manual (Outfit e Inter), fotos sin óvalos ni logo viejo, página quieta al bajar, una foto por tipo de evento, textos nuevos, preguntas frecuentes, aviso de privacidad, robots.txt y redirección de `/login`.
+
+- [ ] **Poner el monograma** en `apple-touch-icon.png` y `og-image.jpg`, y compararlo con las letras «GIC» para el favicon. No se pudo: falta copiar `material-cliente/drive/LOGOTIPO/PNG/` en el proyecto. La imagen para compartir también tiene letra Georgia: se cambia en ese momento.
+
+### Por aprobar (textos propuestos)
+
+- [ ] **Nosotros**, español e inglés («GIC Events & Weddings nació en agosto de 2020…»).
+- [ ] **Biografías** de Gabriela y Lissann en español, y la frase nueva de Lissann en inglés.
+- [ ] **Título y descripción para Google**, español e inglés.
+- [ ] **Preguntas frecuentes con respuesta:** «¿Qué tipo de eventos organizan?», «¿Qué incluye su servicio?», «¿Cómo pido una cotización?».
+- [ ] **Aviso de privacidad** (`/privacidad`, `/en/privacy`) y la frase junto al botón: «Al enviar aceptas nuestro aviso de privacidad». Debe aprobarlo GIC y, si se puede, un abogado.
+
+### Falta que el cliente responda
+
+- [ ] **Cuánto tiempo guardan los datos** de las solicitudes: el aviso no lo dice todavía.
+- [ ] **Cuatro preguntas frecuentes sin respuesta** (solo se ven en la vista previa, como «Borrador»): anticipación, ciudades donde trabajan, contratar un solo servicio y cómo se define el presupuesto.
+- [ ] **Retratos nuevos** de Gabriela y Lissann sin el logo viejo. Los de ahora son recortes provisionales.
+- [ ] **Foto de un evento social:** la de la tarjeta «Eventos sociales» (`servicio-lounge.jpg`) parece ser de la misma boda que la tarjeta «Bodas» (mismo arco de flores y mismas banquetas verdes). Y una corporativa de más de 500 px.
+
+### Para el desarrollador
+
+- Si se activa Cloudflare Web Analytics o el video de YouTube, y cuando exista el servidor de la fase 5, revisar el aviso de privacidad.
+- El enlace al catálogo en el menú, el pie y el mapa del sitio aparece solo al poner `demo: false` en `src/data/catalogo.ts`.

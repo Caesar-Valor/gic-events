@@ -2,10 +2,11 @@
 /**
  * Footer (home redesign after the reference video, section 15), marfil with the monogram pattern (taupe 7 %):
  * the dark logo, the tagline and contact in spaced capitals, a numbered menu between two lines, "Contáctanos" in Outfit
- * with the Instagram / WhatsApp / e-mail icons, the copyright with Login → /admin, and a full-width chocolate
+ * with the Instagram / WhatsApp / e-mail icons, the copyright with the privacy notice (and Login → /admin once it exists), and a full-width chocolate
  * "Volver arriba" bar.
  */
 import {ADMIN_ENABLED, BUSINESS} from '../config';
+import {CATALOGO_CONFIG} from '../data/catalogo';
 import {fill, routePath, sectionHref, useTranslations, withBase, type Locale} from '../i18n/utils';
 import {whatsappUrl, type WhatsappContext} from '../lib/whatsapp';
 import Icon from './Icon.astro';
@@ -24,6 +25,9 @@ const navLinks = [
 	{href: sectionHref('services', locale), label: t.nav.services},
 	{href: sectionHref('gallery', locale), label: t.nav.gallery},
 	{href: routePath('team', locale), label: t.nav.team},
+	// The catalog is linked only once it has the real products (not the example data).
+	...(CATALOGO_CONFIG.demo ? [] : [{href: routePath('catalog', locale), label: t.nav.catalog}]),
+	{href: sectionHref('faq', locale), label: t.faq.title},
 	{href: routePath('request', locale), label: t.nav.contact},
 ];
 ---
@@ -65,6 +69,7 @@ const navLinks = [
 		</ul>
 		<div class="footer__bottom">
 			<p>{fill(t.footer.copyright, {year})}</p>
+			<a class="footer__legal" href={routePath('privacy', locale)}>{t.privacy.title}</a>
 			{ADMIN_ENABLED && <a class="footer__login" href={withBase('/admin')} rel="nofollow">{t.nav.login}</a>}
 		</div>
 	</div>
@@ -73,7 +78,7 @@ const navLinks = [
 
 <script>
 	document.querySelector('[data-back-to-top]')?.addEventListener('click', () => {
-		window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+		window.scrollTo({top: 0, behavior: 'auto'});
 		document.querySelector<HTMLElement>('main, [tabindex="-1"]')?.focus({preventScroll: true});
 	});
 </script>
@@ -188,12 +193,15 @@ const navLinks = [
 		margin-top: 12px;
 		font-size: 12px;
 	}
+	.footer__legal,
 	.footer__login {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		letter-spacing: 0.08em;
+		letter-spacing: 0.02em;
 	}
+	.footer__legal:hover,
+	.footer__legal:focus-visible,
 	.footer__login:hover {
 		text-decoration: underline;
 	}

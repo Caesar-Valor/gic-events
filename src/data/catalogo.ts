@@ -29,7 +29,8 @@ import evento from '../assets/fotos/video-trabajo.jpg';
 export const CATALOGO_CONFIG = {
 	/**
 	 * true = example data: shows the lino notice "Productos y precios de ejemplo…" and keeps the page out of search
-	 * engines (noindex). Set it to false once the real list is in.
+	 * engines (noindex), the sitemap, the menu and the footer. Set it to false once the real list is in: the website then
+	 * links to it.
 	 */
 	demo: true,
 	/** Highest quantity of one product in an order. */

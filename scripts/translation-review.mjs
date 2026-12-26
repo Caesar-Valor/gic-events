@@ -15,7 +15,7 @@ const SECTIONS = {
 	footer: 'Pie de página', copyrightShort: 'Contacto › Barra de copyright', hero: 'Inicio › Portada', about: 'Inicio › Nosotros',
 	services: 'Inicio › Servicios', video: 'Inicio › Video', counters: 'Inicio › Contadores', marquee: 'Inicio › Marquesina',
 	gallery: 'Inicio › Galería', cta: 'Inicio › Llamado a la acción', testimonials: 'Inicio › Testimonios', faq: 'Inicio › Preguntas frecuentes',
-	common: 'General', floating: 'Botones flotantes', team: 'Nuestro Equipo', request: 'Contacto (formulario)',
+	common: 'General', floating: 'Botones flotantes', team: 'Nuestro Equipo', request: 'Contacto (formulario)', privacy: 'Aviso de privacidad',
 };
 const SKIP = new Set(['id', 'value', 'draft']);
 /** Friendly names for keys inside a section ('' hides the level). */
@@ -74,7 +74,8 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 - Generado con \`npm run traduccion\` a partir de los diccionarios (\`src/i18n/es.json\` y \`en.json\`): ${rows.length} textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
-- Las preguntas frecuentes son un borrador: faltan las preguntas y respuestas reales del cliente.
+- En las preguntas frecuentes, las que dicen «Respuesta pendiente de confirmar» son un borrador y no se publican hasta tener la respuesta.
+- El aviso de privacidad es un borrador: GIC Events debe aprobarlo.
 
 | Sección | Español | English |
 | --- | --- | --- |

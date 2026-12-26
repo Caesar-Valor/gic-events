@@ -1,0 +1,75 @@
+---
+/**
+ * Privacy notice, shared by /privacidad (es) and /en/privacy (en). It only says what the website really does: update it
+ * if a new service handles visitors' data (analytics, a YouTube video, the phase 5 backend).
+ * TODO(cliente): GIC (and a lawyer, if possible) must approve it and say how long the data is kept. Until then the
+ * preview copy labels it as a draft.
+ */
+import PageHeader from '../components/PageHeader.astro';
+import {BUSINESS, IS_PREVIEW} from '../config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {useTranslations, type Locale} from '../i18n/utils';
+import {whatsappUrl} from '../lib/whatsapp';
+
+interface Props {
+	locale: Locale;
+}
+const {locale} = Astro.props;
+const t = useTranslations(locale);
+const p = t.privacy;
+---
+
+<BaseLayout title={p.title} description={p.metaDescription}>
+	<PageHeader title={p.title} />
+	<div class="section">
+		<div class="container privacy">
+			{IS_PREVIEW && <p class="privacy__draft">{p.draftNote}</p>}
+			{
+				p.sections.map((s) => (
+					<section>
+						<h2>{s.title}</h2>
+						{s.text.map((text) => <p>{text}</p>)}
+						{s.contact && (
+							<ul>
+								<li>
+									{t.quote.email}: <a class="link" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+								</li>
+								<li>
+									{t.quote.whatsapp}: <a class="link" href={whatsappUrl(t.floating.messages.home)} target="_blank" rel="noopener noreferrer">{BUSINESS.whatsappDisplay}</a>
+								</li>
+							</ul>
+						)}
+					</section>
+				))
+			}
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.privacy {
+		display: grid;
+		gap: 48px;
+		max-width: 720px;
+	}
+	.privacy__draft {
+		justify-self: start;
+		padding: 8px 14px;
+		border: 1px solid var(--taupe);
+		font-size: var(--fs-body-sm);
+		font-weight: 500;
+	}
+	.privacy section {
+		display: grid;
+		gap: 12px;
+	}
+	.privacy h2 {
+		font-size: 24px;
+		line-height: 1.3;
+	}
+	.privacy a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+</style>

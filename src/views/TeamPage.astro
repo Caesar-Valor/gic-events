@@ -8,8 +8,8 @@ import PageHeader from '../components/PageHeader.astro';
 import TeamMember from '../components/TeamMember.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {useTranslations, type Locale} from '../i18n/utils';
-import gabriela from '../assets/fotos/equipo-gabriela.png';
-import lissann from '../assets/fotos/equipo-lissann.png';
+import gabriela from '../assets/fotos/retrato-gabriela.png';
+import lissann from '../assets/fotos/retrato-lissann.png';
 import teamPhoto from '../assets/fotos/equipo-gic.jpg';
 
 interface Props {
@@ -17,7 +17,8 @@ interface Props {
 }
 const {locale} = Astro.props;
 const t = useTranslations(locale);
-// TODO(cliente): confirm the photo of each member.
+// Provisional: cropped above the old laurel logo embroidered on the uniforms.
+// TODO(cliente): new portraits; confirm the photo of each member.
 const PHOTOS = {gabriela, lissann};
 ---
 
@@ -30,7 +31,7 @@ const PHOTOS = {gabriela, lissann};
 	</div>
 	<section class="section team-members">
 		<div class="container">
-			{t.team.members.map((m, i) => <TeamMember locale={locale} member={m} photo={PHOTOS[m.id as keyof typeof PHOTOS]} reverse={i % 2 === 1} />)}
+			{t.team.members.map((m) => <TeamMember locale={locale} member={m} photo={PHOTOS[m.id as keyof typeof PHOTOS]} />)}
 		</div>
 	</section>
 </BaseLayout>
@@ -45,7 +46,7 @@ const PHOTOS = {gabriela, lissann};
 		margin-top: -72px;
 	}
 	.team-photo__frame {
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 1080 / 715;
 		max-width: 1080px;
 		margin-inline: auto;
 	}

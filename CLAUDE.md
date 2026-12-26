@@ -7,12 +7,12 @@ gallery by event type, FAQ, request form with e-mail notice, WhatsApp button, ad
 
 The full brief lives in the prompt the owner gave (sections 0–12). Key rules are repeated here.
 
-**Current stage: round 3, the client's brand board** (22 Dec 2026, see "Round 3" in Phases). Her comments override everything below that
-disagrees: only the five colors of the brand board, no script lettering, no counters. It builds on the home redesign after the reference video (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
+**Current stage: round 4, back to what the client asked for** (26 Dec 2026, see "Round 4" in Phases). It overrides everything below that
+disagrees: only Outfit and Inter, nothing moves while scrolling, no ovals, no old laurel logo in any photo. Round 3 (22 Dec 2026) still
+holds: only the five colors of the brand board, no script lettering, no counters. It builds on the home redesign after the reference video (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
 `rediseno-marca`: the owner asked to recreate that page's layout, motion and look with GIC's palette, photos, video and texts
-(fonts and layout free). That overrides round 2's "nothing moves" for the motions listed under "Home redesign" in Phases.
-The client's round 2 comments override everything below that disagrees: **nothing moves on the page**, no intro,
-no laurel logo. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
+(fonts and layout free). The client's round 2 comments still hold: **nothing moves on the page** except the hero clip (with its entrance), the changing
+word and the hover colors; no intro, no laurel logo. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
 The previous "calco" version (replica of the current site, two themes) lives in the branch `version-calco`.
 The approved proposal is `docs/rediseno/referencia/*-equipo.dc.html` + `docs/rediseno/capturas/equipo-*.png`:
 treat its inline styles, sizes, texts, section order, keyframes and flower SVG as the exact spec
@@ -40,7 +40,7 @@ treat its inline styles, sizes, texts, section order, keyframes and flower SVG a
 | Part | Tech |
 | --- | --- |
 | Site | Astro + TypeScript, own CSS with custom properties (no Bootstrap, no jQuery) |
-| Animations | No library (GSAP stays uninstalled). Home only: hero entrance, changing word, sticky photo under the offer cards, slow parallax (`data-parallax`, script in `HomePage.astro`). Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades. All off with reduced motion |
+| Animations | No library (GSAP stays uninstalled). Home only: hero clip with its entrance, and the changing word. Nothing reacts to scrolling. Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades (lightbox, mobile menu). All off with reduced motion |
 | i18n | Astro i18n: Spanish at `/` (default), English at `/en/` |
 | Backend | Cloudflare Pages Functions (`/functions/api`) |
 | Database | Cloudflare D1 (SQLite), migrations in `/migrations` |
@@ -68,22 +68,21 @@ Only one design exists (no themes). All values are CSS variables in `src/styles/
 - Veils and shadows are chocolate with alpha (`rgb(84 72 59 / …)`), never black or another brown.
 - Logo as in the brand board: `--logo-light` = marfil on photos and chocolate, `--logo-dark` = chocolate on light backgrounds.
 - The old laurel logo is gone everywhere (logo variant, background pattern, provisional PNGs). The new monogram (interlaced letters)
-  must come from the client: never hand-draw it (PENDIENTES.md). Favicon = the "GIC" letters cut from the wordmark, on marfil.
+  is in the client's Drive (`material-cliente/drive/LOGOTIPO/PNG/Logo Digital-05.png`, once copied): never hand-draw it (PENDIENTES.md). Favicon = the "GIC" letters cut from the wordmark, on marfil.
 
-**Type** (Fontsource static files, latin, `src/lib/fonts.ts`), chosen to match the reference video (all render Spanish accents well):
-**Newsreader** 200 for thin uppercase titles and 300 italic for statements, quotes and the changing word (`--font-display`);
-**Montserrat** 300/400/500 for text, spaced labels and buttons (`--font-body`, `--font-heading`); **Outfit** 300, the brand board's
-display font (`--font-accent`, `.t-accent`), for one or two words only (card words, couple names, "Contáctanos"). **No script fonts**: the
-client found them "muy cursiva" (round 3). EB Garamond and Inter were removed.
-- `.t-hero` / `.t-section` / `.t-card`: Newsreader 200 uppercase. `.t-statement`: Newsreader 300 italic. `.t-kicker`: 11 px spaced
-  capitals (the small sentences of the reference).
-- Body 15 px, lh 1.75, Montserrat 300–400. Secondary text `.t-muted` = chocolate.
+**Type** (round 4: the two typefaces of the brand board. Fontsource static files, latin, `src/lib/fonts.ts`):
+**Outfit** 300 for titles, statements, the changing word and accent words (`--font-display`, `--font-heading`, `--font-accent`);
+**Inter** 400/500 for text, labels, menu, buttons and forms (`--font-body`); Inter 400 italic only for the testimonial quotes.
+No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the browser would fake it), nor italic Outfit. **No script fonts.**
+- `.t-hero` / `.t-section` / `.t-card`: Outfit 300 uppercase, `--ls-title` .04em, balanced lines. `.t-statement`: Outfit 300.
+  `.t-kicker` / `.t-label`: Inter 12 px spaced capitals (.16em). **12 px is the smallest size on the site.**
+- Body 15 px, lh 1.7. Secondary text `.t-muted` = chocolate.
 - Calls to action of the redesign: `.arrow-btn` (chocolate; `--light` marfil) and `.arrow-link` (line under text), both with a long
   thin `.arrow` (base.css). Solid buttons turn into outline ones on hover (marfil background, chocolate text and border).
 
 **Components**
 - Square corners everywhere; the only round element is the floating WhatsApp button.
-- `Button.astro`: min height 48 px (`size="sm"` = 44 px, header), padding 22–28 px, Montserrat 12 px.
+- `Button.astro`: min height 48 px (`size="sm"` = 44 px, header), padding 22–28 px, Inter 13 px.
   Variants `solid` (chocolate → outline on hover), `light` (marfil → lino, over photos), `outline` (taupe border → chocolate fill,
   marfil text), `outline-light` (marfil 70 % border → marfil fill). Hover is a plain 150 ms color change, nothing moves.
   The quote form's `.btn-like` result buttons copy it.
@@ -93,24 +92,29 @@ client found them "muy cursiva" (round 3). EB Garamond and Inter were removed.
   2 rows, `wide` 2 columns. Phones: 2 columns, 200 px rows. Filters (taupe chips, wrap onto a second line, never cut) hide cells.
   A click opens the lightbox (short fade). No autoplay, no counter, no captions under the photos (the lightbox shows the title).
 - Home sections live in `src/components/home/` (order in `HomePage.astro`): Intro (chocolate, H1 = hero.subtitle, sentence with the
-  changing italic word), About (`#nosotros`: framed collage climbing into the band above, kicker, title, text, arrow button), Team
-  (`#equipo`: label, italic statement, link, photo whose lower half rests on a taupe band without text), WorkVideo, Offer
-  (`#lo-que-hacemos`: marfil cards with an accent word over a sticky photo; "Cotizar este evento" sends
+  changing word), About (`#nosotros`: framed collage climbing into the band above, kicker, title, text, arrow button), Team
+  (`#equipo`: label, statement, link, `equipo-gic.jpg` — the photo without uniforms, 1080 px, never larger — whose lower half rests on a taupe band without text), WorkVideo, Offer
+  (`#lo-que-hacemos`: three still cards, photo on top and text below, columns from 860 px and stacked at 500 px max under it; "Cotizar este evento" sends
   `{kind: 'event', label, eventType}`, social events only add the note `whatWeDo.eventNote`), Services (`#servicios`, lino list
-  band, "Cotizar este servicio"), Stories (testimonials: oval photo + capitals quote + names in Outfit; wide photo + "Explora la
-  galería"; second text on a darkened photo), then Gallery, Manifesto (chocolate, values in large capitals), Instagram, QuoteSection.
+  band, "Cotizar este servicio"), Stories (testimonials: square-cornered portrait + capitals fragment + italic quote + names in Outfit; wide photo + "Explora la
+  galería"; second text on a darkened photo), then Gallery, Manifesto (chocolate, values in large capitals), Instagram, Faq, QuoteSection.
   New texts: dictionaries `home.*` and `whatWeDo.items[].accent`.
 - "Nuestro trabajo en video" (`WorkVideo.astro`, `#video`, after the team): `VIDEO_URL` (`PUBLIC_VIDEO_URL`). YouTube → a poster
   link that swaps in the youtube-nocookie player on click (nothing from YouTube loads before); MP4 → `<video controls preload="none">`;
   empty → not rendered (production until the client sends the unlisted link). Poster `video-trabajo.jpg` = a 1080p frame of the film.
+- `home/Faq.astro` (`#preguntas-frecuentes` / `#faq`, before the quote form, linked in the footer): native `<details>`. Items with `draft: true` in
+  the dictionaries show only in the preview copy (`IS_PREVIEW` in `src/config.ts` = `PUBLIC_NOINDEX`), labeled "Borrador". When an answer arrives:
+  write it in both dictionaries and set `draft: false`.
+- Privacy notice (`views/PrivacyPage.astro`, `/privacidad`, `/en/privacy`; texts `privacy.*`), linked in the footer and above "Enviar solicitud" (new
+  tab, so the form is not lost). It only says what the site really does: update it when a service that handles visitors' data is added.
 - Header: a thin fixed chocolate bar (64 px, 56 on phones) on every page, light logo left, spaced capital links, ES/EN and a
-  "Cotizar evento" outline box; below 860 px logo + "Menú ≡" → `MobileMenu.astro`. BaseLayout always adds the spacer under it.
+  "Cotizar evento" outline box; below 860 px logo + "Menú ≡" → `MobileMenu.astro`. From 860 to 1199 px the letter spacing and gaps tighten so that six links fit on one line and the logo keeps its size. BaseLayout always adds the spacer under it.
   `BaseLayout header="catalog"` switches it to the catalog variant (see "Catálogo").
 - Nav "Equipo" (header, mobile menu, footer) opens the Our Team page (marked `aria-current` there); the other nav items are
-  home sections. The website never links to the catalog (see "Catálogo"). Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
-  title band.
+  home sections. The website links to the catalog only with its real products (see "Catálogo"). Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
+  title band; each member has a 160 px square portrait (`retrato-*.png`, cropped above the laurel embroidered on the uniforms; provisional).
 - Footer (reference video): marfil with the monogram pattern (taupe 7 %), big dark logo, tagline and contact in spaced capitals,
-  numbered menu between two lines, "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons, copyright (+ Login only while `ADMIN_ENABLED` in `src/config.ts`: the panel does not exist yet), and a
+  numbered menu between two lines (with FAQ, and the catalog when it is not a demo), "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons, copyright, privacy notice (+ Login only while `ADMIN_ENABLED` in `src/config.ts`: the panel does not exist yet), and a
   full-width chocolate "Volver arriba" bar. Floating WhatsApp (56 px chocolate circle, line icon, the only shadow; taupe on hover) and a square back-to-top
   above it (taupe border, appears after 300 px without animation).
 
@@ -153,7 +157,7 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - Astro scopes component styles. A class passed to a child component is styled from the parent with `:global(.x)`,
   and when the child already sets the same property, raise specificity (`.parent :global(.x)`).
 - Home hero (`Hero.astro`): background clip under the header bar (100svh − header), `public/video/hero.mp4` (`HERO_VIDEO` in `src/config.ts`, how it was cut is
-  noted there) under a flat 80 % chocolate veil (like the cover of the brand board), the tagline in Newsreader capitals above the light logo, no buttons. Entrance: the
+  noted there) under a flat 80 % chocolate veil (like the cover of the brand board), the tagline in Outfit capitals above the light logo, no buttons. Entrance: the
   text fades in over an almost solid veil that lightens to 80 % once the clip plays (the clip is never hidden, so its poster counts
   for LCP). `<video autoplay muted loop
   playsinline preload="metadata" poster>` whose `<source>` only has `data-src`: the script gives it the URL after `load` +
@@ -164,9 +168,12 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - `home/Intro.astro`: the changing word (hero.titleWords) cross-fades every 2.6 s, only while on screen (IntersectionObserver) and
   while the hero clip plays (`hero:motion`); hidden words are also `visibility: hidden` so contrast checkers skip them. The full
   sentence is a visually hidden text, the visible parts are aria-hidden.
-- `home/Offer.astro`: the fixed photo is `position: sticky` (background-attachment: fixed does not work on phones); the cards sit
-  in a container pulled up by one screen height. Full-page screenshots cannot show the effect: check it in the viewport.
-- Parallax (`data-parallax="<speed>"`, HomePage script): transform only, one rAF per scroll, skipped off screen and with reduced motion.
+- `home/Offer.astro`: `servicio-logistica.png` is 500 px wide, so the cards never pass 500 px (3:2 photos).
+- Photos with the old laurel logo on the uniforms (`nosotros-equipo.jpg`, `equipo-gabriela.png`, `equipo-lissann.png`) were moved to
+  `originales/fotos-sin-uso/`: do not bring them back.
+- `astro.config.mjs` reads `CATALOGO_CONFIG.demo` from `src/data/catalogo.ts` as text (that file imports photos): keep the `demo: true,` line format.
+- `src/pages/robots.txt.ts` writes robots.txt with the sitemap of the current domain; `public/_redirects` (Cloudflare Pages) sends `/login` to `/`.
+- `celular` is `type="text" inputmode="tel"`: `autocomplete="tel-national"` is not valid on `type="tel"`.
 - `scripts/assets/og-photo.jpg` (the candles photo) is used only by `npm run icons` for og-image.jpg.
 - "Cotizar este servicio" / "Cotizar este evento" store `{kind, label, eventType?}` in `sessionStorage['gic-quote-service']` and fire
   `quote:service`; the quote form reads it (`noteIntent` in `QuoteForm.astro`).
@@ -246,18 +253,26 @@ The client reviewed the home on her phone and sent the brand board (`BRANDBOARD_
 - the counters block "Nuestros eventos" is not needed → `home/Proof.astro` and its texts deleted;
 - the script lettering is too cursive → Outfit; "¿Conversamos?" → "Contáctanos" / "Contact us".
 
+### Round 4 (26 Dec 2026, branch `rediseno-marca`)
+
+No new design: fixes what had drifted from the client's requests and from quote 002-2026. Brand board typefaces (Outfit + Inter) on the site, the
+catalog and the QR; no ovals; no laurel in any photo; no parallax, sticky photo or smooth scrolling; one photo per event type; new About, team and
+Google texts; FAQ; privacy notice; conditional catalog link; robots.txt and `_redirects`. Screenshots before/after: `docs/rediseno/ronda4/`.
+Pending: the monogram in apple-touch-icon, og-image and maybe the favicon (needs `material-cliente/drive/LOGOTIPO/PNG/`).
+Lighthouse (simulated mobile, local): home 95–98, other pages 99–100, accessibility / best practices / SEO 100 (catalog SEO 66 while `noindex`).
+
 ## Catálogo (phase 7, quote 003-2026)
 
 Rental / decoration catalog with orders sent by WhatsApp, after Fecafe's menu (`C:\dev\_referencias\fecafe-web`, reference only)
 without its table mode, open/closed state, dark mode or animations. Routes `/catalogo` and `/en/catalog` (`ROUTES.catalog`).
 
-**Separate product**: the catalog shares the repo, the build and the brand, but it is not connected to the website. No website page
-links to it (header, menu, footer) and it is not in the sitemap; the catalog links to nothing of the website (logo is not a link, no
-"back to the site", its own footer with only the logo and copyright: `BaseLayout header="catalog"` renders `<slot name="footer">`
-instead of the site footer and skips the mobile menu). It is reached only by its URL / the QR. Keep it that way.
+**Separate product, linked when real** (round 4: the client was told the main page would link to it): the header, mobile menu, footer and
+sitemap include the catalog only when `CATALOGO_CONFIG.demo` is `false`. While it is `true` it is reached only by its URL / the QR.
+The catalog itself links to nothing of the website (logo is not a link, no "back to the site", its own footer with only the logo and
+copyright: `BaseLayout header="catalog"` renders `<slot name="footer">` instead of the site footer and skips the mobile menu).
 
 **Changing products** — everything lives in `src/data/catalogo.ts`:
-- `CATALOGO_CONFIG.demo`: `true` while the data is the example (lino notice on top + `noindex`). Set `false` with the real list.
+- `CATALOGO_CONFIG.demo`: `true` while the data is the example (lino notice on top, `noindex`, not linked and not in the sitemap). Set `false` with the real list: the links appear by themselves.
 - `CATALOGO_CONFIG.maxCantidad` caps one line; `CATALOGO_CONFIG.foto` is the wide cover photo.
 - Categories: `{id, nombre {es,en}, foto {src, alt {es,en}, pos?}, prefijo? {es,en}, productos}`. The category order is the page order;
   `prefijo` is added to the name in the WhatsApp message ("Paquete Baby shower").
@@ -284,7 +299,7 @@ Data checks: the WhatsApp number must be 8–15 digits or the script does not st
 quantities 1…`maxCantidad`; free text (name 80, place 120, notes 500 characters) loses control characters and line breaks; guests
 1–5000; the date must be YYYY-MM-DD and not past. Everything the script writes as HTML is escaped (`esc`, `highlight`).
 
-**QR**: `npm run qr` (`scripts/generate-qr.mjs`, `qrcode` + `opentype.js` to draw "Catálogo · GIC Events" in Newsreader as outlines).
+**QR**: `npm run qr` (`scripts/generate-qr.mjs`, `qrcode` + `opentype.js` to draw "Catálogo · GIC Events" in Outfit as outlines).
 Regenerate with `CATALOGO_URL=https://gicevents.com.do/catalogo npm run qr` when the site moves to the final domain.
 
 QA (Dec 2026): Playwright flow at 1440 / 390 (ES + EN), keyboard (dialogs keep Tab inside, focus returns), axe-core clean except the

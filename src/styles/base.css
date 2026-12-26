@@ -38,6 +38,7 @@ h6 {
 
 p {
 	margin: 0;
+	text-wrap: pretty; /* no single word alone on the last line */
 }
 
 a {
@@ -188,7 +189,7 @@ textarea {
 	color: var(--marfil);
 	font-size: var(--fs-btn);
 	font-weight: 500;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.04em;
 	transition:
 		background-color var(--dur-ui) ease,
 		color var(--dur-ui) ease;
@@ -217,7 +218,7 @@ textarea {
 	border-bottom: 1px solid var(--rule);
 	font-size: var(--fs-btn);
 	font-weight: 500;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.03em;
 	transition: border-color var(--dur-ui) ease;
 }
 .arrow-link:hover,
@@ -237,35 +238,38 @@ textarea {
 
 /* ---------- Titles (no small labels above titles) ---------- */
 
-/* Display titles: thin uppercase serif (reference video). */
+/* Display titles: Outfit 300 in capitals. */
 .t-hero {
 	font-family: var(--font-display);
-	font-weight: 200;
+	font-weight: 300;
 	font-size: var(--fs-hero);
-	line-height: 1.08;
-	letter-spacing: 0.01em;
+	line-height: 1.2;
+	letter-spacing: var(--ls-title);
 	text-transform: uppercase;
+	text-wrap: balance;
 }
 .t-section {
 	font-family: var(--font-display);
-	font-weight: 200;
+	font-weight: 300;
 	font-size: var(--fs-h2);
-	line-height: 1.1;
-	letter-spacing: 0.01em;
+	line-height: 1.22;
+	letter-spacing: var(--ls-title);
 	text-transform: uppercase;
+	text-wrap: balance;
 }
 .t-statement {
 	font-family: var(--font-display);
-	font-style: italic;
 	font-weight: 300;
 	font-size: var(--fs-statement);
-	line-height: 1.3;
+	line-height: 1.35;
+	text-wrap: balance;
 }
 .t-card {
 	font-family: var(--font-display);
-	font-weight: 200;
+	font-weight: 300;
 	font-size: var(--fs-h3);
-	line-height: 1.1;
+	line-height: 1.25;
+	letter-spacing: var(--ls-title);
 	text-transform: uppercase;
 }
 /* Accent word (the word above each card, couple names, "Contáctanos"): Outfit, upright, never a script. */
@@ -276,13 +280,15 @@ textarea {
 	line-height: 1.2;
 	letter-spacing: 0.02em;
 }
-/* Small spaced sentence under titles (reference: "YOU'RE NOT JUST ANYONE…"). */
+/* Small spaced sentence above or under titles. */
 .t-kicker {
+	font-family: var(--font-body);
 	font-size: var(--fs-label);
 	font-weight: 400;
 	letter-spacing: var(--ls-label);
 	line-height: 1.9;
 	text-transform: uppercase;
+	text-wrap: balance;
 }
 /* Secondary text (captions, roles, descriptions): chocolate too; taupe is under AA at small sizes. */
 .t-muted {
