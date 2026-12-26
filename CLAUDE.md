@@ -11,7 +11,7 @@ The full brief lives in the prompt the owner gave (sections 0–12). Key rules a
 disagrees: only Outfit and Inter, nothing moves while scrolling, no ovals, no old laurel logo in any photo. Round 3 (22 Dec 2026) still
 holds: only the five colors of the brand board, no script lettering, no counters. It builds on the home redesign after the reference video (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
 `rediseno-marca`: the owner asked to recreate that page's layout, motion and look with GIC's palette, photos, video and texts
-(fonts and layout free). The client's round 2 comments still hold: **nothing moves on the page** except the hero clip (with its entrance), the changing
+(fonts and layout free). The client's round 2 comments still hold: **nothing moves on the page** except the hero clip, the changing
 word and the hover colors; no intro, no laurel logo. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
 The previous "calco" version (replica of the current site, two themes) lives in the branch `version-calco`.
 The approved proposal is `docs/rediseno/referencia/*-equipo.dc.html` + `docs/rediseno/capturas/equipo-*.png`:
@@ -40,7 +40,7 @@ treat its inline styles, sizes, texts, section order, keyframes and flower SVG a
 | Part | Tech |
 | --- | --- |
 | Site | Astro + TypeScript, own CSS with custom properties (no Bootstrap, no jQuery) |
-| Animations | No library (GSAP stays uninstalled). Home only: hero clip with its entrance, and the changing word. Nothing reacts to scrolling. Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades (lightbox, mobile menu). All off with reduced motion |
+| Animations | No library (GSAP stays uninstalled). Home only: hero clip and the changing word. Nothing reacts to scrolling. Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades (lightbox, mobile menu). All off with reduced motion |
 | i18n | Astro i18n: Spanish at `/` (default), English at `/en/` |
 | Backend | Two Cloudflare Workers in `backend/`: `gic-web` (page, requests, gallery, files) and `gic-panel` (React + Vite panel, behind Access). Hono, zod |
 | Database | Cloudflare D1 (SQLite) `gic-events`, migrations in `backend/migrations` |
@@ -67,13 +67,13 @@ Only one design exists (no themes). All values are CSS variables in `src/styles/
   `--rule` is arena. Lines use `var(--rule)` so they follow the band they sit on.
 - Veils and shadows are chocolate with alpha (`rgb(84 72 59 / …)`), never black or another brown.
 - Logo as in the brand board: `--logo-light` = marfil on photos and chocolate, `--logo-dark` = chocolate on light backgrounds.
-- The old laurel logo is gone everywhere (logo variant, background pattern, provisional PNGs). The new monogram (interlaced letters)
-  is in the client's Drive (`material-cliente/drive/LOGOTIPO/PNG/Logo Digital-05.png`, once copied): never hand-draw it (PENDIENTES.md). Favicon = the "GIC" letters cut from the wordmark, on marfil.
+- The old laurel logo is gone everywhere (logo variant, background pattern, provisional PNGs). The wordmark and the monogram (interlaced letters) in `src/assets/logo/`
+  are the exact outlines of the client's official PDF (Drive: `LOGOTIPO/PDF/Logo Digital.pdf`): never trace or redraw them. Favicon and apple-touch-icon = marfil monogram on chocolate; `og-image.jpg` = photo, chocolate veil and light wordmark, no text.
 
 **Type** (round 4: the two typefaces of the brand board. Fontsource static files, latin, `src/lib/fonts.ts`):
 **Outfit** 300 for titles, statements, the changing word and accent words (`--font-display`, `--font-heading`, `--font-accent`);
-**Inter** 400/500 for text, labels, menu, buttons and forms (`--font-body`); Inter 400 italic only for the testimonial quotes.
-No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the browser would fake it), nor italic Outfit. **No script fonts.**
+**Inter** 400/500 for text, labels, menu, buttons and forms (`--font-body`). **No italics anywhere** (the client finds slanted letters too cursive).
+No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the browser would fake it), nor any italic. **No script fonts.**
 - `.t-hero` / `.t-section` / `.t-card`: Outfit 300 uppercase, `--ls-title` .04em, balanced lines. `.t-statement`: Outfit 300.
   `.t-kicker` / `.t-label`: Inter 12 px spaced capitals (.16em). **12 px is the smallest size on the site.**
 - Body 15 px, lh 1.7. Secondary text `.t-muted` = chocolate.
@@ -96,7 +96,7 @@ No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the
   (`#equipo`: label, statement, link, `equipo-gic.jpg` — the photo without uniforms, 1080 px, never larger — whose lower half rests on a taupe band without text), WorkVideo, Offer
   (`#lo-que-hacemos`: three still cards, photo on top and text below, columns from 860 px and stacked at 500 px max under it; "Cotizar este evento" sends
   `{kind: 'event', label, eventType}`, social events only add the note `whatWeDo.eventNote`), Services (`#servicios`, lino list
-  band, "Cotizar este servicio"), Stories (testimonials: square-cornered portrait + capitals fragment + italic quote + names in Outfit; wide photo + "Explora la
+  band, "Cotizar este servicio"), Stories (testimonials: square-cornered portrait + capitals fragment + quote + names in Outfit; wide photo + "Explora la
   galería"; second text on a darkened photo), then Gallery, Manifesto (chocolate, values in large capitals), Instagram, Faq, QuoteSection.
   New texts: dictionaries `home.*` and `whatWeDo.items[].accent`.
 - "Nuestro trabajo en video" (`WorkVideo.astro`, `#video`, after the team): `VIDEO_URL` (`PUBLIC_VIDEO_URL`). YouTube → a poster
@@ -135,8 +135,7 @@ No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the
 | `npm run pruebas` | Types + `pruebas:api` (Vitest) + `pruebas:navegador` (Playwright at 390 and 1440) |
 | `npm run migrar` / `usuario` / `media:inicial` | Database, panel users and starting media; local, or Cloudflare with `-- --remoto` |
 | `npm run desplegar -- web` / `panel` | Publishes a Worker (the owner runs it) |
-| `npm run logo` | Vectorize the logos with potrace → `src/assets/logo/*.svg` (uses `material-cliente/` when present) |
-| `npm run icons` | Favicon (GIC letters of the wordmark, marfil background), apple-touch-icon and `og-image.jpg` from the vector logo |
+| `npm run icons` | Favicon and apple-touch-icon (monogram) and `og-image.jpg` from the vector logo |
 | `npm run qr` | Catalog QR → `docs/catalogo-qr.svg` + `.png` (1024 px, chocolate on marfil, level H). URL from `CATALOGO_URL` (default: the GitHub Pages preview) |
 
 Video compression uses the ffmpeg bundled with Remotion (not installed globally), called from its path:
@@ -150,7 +149,7 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - `docs/rediseno/` — approved redesign proposal: screenshots, reference HTML, cropped photos (git-ignored).
 - `material-cliente/` — official client material (not published as-is).
 - `originales/` — original/compressed video files (git-ignored, never in the repo).
-- `src/assets/logos-provisionales/` — wordmark PNGs from the current site: the `npm run logo` fallback when `material-cliente/` (git-ignored) is missing.
+- `src/assets/logo/` — official wordmark and monogram (SVG from the client's PDF).
 - `src/i18n/` — dictionaries (es/en must have the same keys; `en satisfies Dictionary` enforces it) and route helpers.
 - `src/lib/fonts.ts` — brand @font-face rules + preloads.
 - `PENDIENTES.md` — data still missing from the client.
@@ -162,9 +161,8 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - Astro scopes component styles. A class passed to a child component is styled from the parent with `:global(.x)`,
   and when the child already sets the same property, raise specificity (`.parent :global(.x)`).
 - Home hero (`Hero.astro`): background clip under the header bar (100svh − header), `public/video/hero.mp4` (`HERO_VIDEO` in `src/config.ts`, how it was cut is
-  noted there) under a flat 80 % chocolate veil (like the cover of the brand board), the tagline in Outfit capitals above the light logo, no buttons. Entrance: the
-  text fades in over an almost solid veil that lightens to 80 % once the clip plays (the clip is never hidden, so its poster counts
-  for LCP). `<video autoplay muted loop
+  noted there) under a flat 80 % chocolate veil (like the cover of the brand board), the tagline in Outfit capitals above the light logo, no buttons. No entrance: logo,
+  tagline and veil are there from the first paint. `<video autoplay muted loop
   playsinline preload="metadata" poster>` whose `<source>` only has `data-src`: the script gives it the URL after `load` +
   `requestIdleCallback`, so the clip never competes with the first paint (with reduced motion it is never attached until the
   visitor presses play; without JS the poster stays). The poster is preloaded (`HomePage.astro`); the LCP is the clip (≈3 s simulated mobile). "Pausar video" sits bottom right, left of the WhatsApp circle,
@@ -184,7 +182,7 @@ Do not copy it into this project. Original and compressed videos live in `origin
   `quote:service`; the quote form reads it (`noteIntent` in `QuoteForm.astro`).
 - Request form: option values live in `src/lib/request-options.ts` (the server imports it: never copy it); labels in the dictionaries.
 - Logo: the wordmark is defined once per page as `<symbol id="gic-wordmark">` (`LogoSprite.astro`, in `BaseLayout`) and `Logo.astro`
-  draws it with `<use>`. `src/lib/svg.ts` rounds the potrace path data to whole units (half the size, invisible at the sizes used).
+  draws it with `<use>`. `src/lib/svg.ts` compacts its path data.
 - CSS is inlined into each page (`build.inlineStylesheets: always`) to avoid render-blocking requests.
 - Security: `security.csp` in `astro.config.mjs` writes a Content-Security-Policy `<meta>` on every page with the hashes of Astro's
   scripts and styles. Consequences: no `style="…"` attributes and no inline `<script>`/`<style>` that Astro does not process (use
@@ -207,6 +205,8 @@ Do not copy it into this project. Original and compressed videos live in `origin
 - Formats per language via `src/lib/format.ts` (es-DO / en-US). Form default currency: DOP (es), USD (en).
 - `npm run traduccion` regenerates `docs/traduccion-revision.md` from the dictionaries; run it after changing any text.
 - Links must go through `routePath`/`sectionHref`/`withBase` (the GitHub Pages preview lives under `/gic-events`).
+- GitHub Pages publishes the preview from `main`. To publish, the owner pushes both branches: `git push origin rediseno-marca rediseno-marca:main`.
+- Below 860 px the floating WhatsApp / back-to-top hide while the quote form is on screen (`html.has-form-on-screen`, `FloatingActions.astro`).
 
 ## Phases
 
@@ -263,7 +263,6 @@ The client reviewed the home on her phone and sent the brand board (`BRANDBOARD_
 No new design: fixes what had drifted from the client's requests and from quote 002-2026. Brand board typefaces (Outfit + Inter) on the site, the
 catalog and the QR; no ovals; no laurel in any photo; no parallax, sticky photo or smooth scrolling; one photo per event type; new About, team and
 Google texts; FAQ; privacy notice; conditional catalog link; robots.txt and `_redirects`. Screenshots before/after: `docs/rediseno/ronda4/`.
-Pending: the monogram in apple-touch-icon, og-image and maybe the favicon (needs `material-cliente/drive/LOGOTIPO/PNG/`).
 Lighthouse (simulated mobile, local): home 95–98, other pages 99–100, accessibility / best practices / SEO 100 (catalog SEO 66 while `noindex`).
 
 ## Backend (phase 5, quote 002-2026)

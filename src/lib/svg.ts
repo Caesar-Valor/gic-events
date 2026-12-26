@@ -1,7 +1,6 @@
 /**
- * Shrinks the path data of the potrace logos (the source files keep 3 decimals): coordinates are rounded to whole
- * units and the spaces around commands removed. The wordmark viewBox is 4500 units wide and is never shown wider than
- * ~460 px, so one unit is ~0.1 px: the rounding is invisible and the markup is half the size.
+ * Shrinks the path data of a vector logo: coordinates are rounded to whole units and the spaces around commands removed.
+ * The official wordmark already comes in whole units (viewBox 4758 wide, never shown wider than ~460 px), so it is not altered.
  */
 export const compactPathData = (d: string) =>
 	d

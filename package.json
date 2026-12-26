@@ -8,7 +8,6 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "logo": "node scripts/vectorize-logo.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "pattern": "node scripts/generate-pattern.mjs",
     "qr": "node scripts/generate-qr.mjs",

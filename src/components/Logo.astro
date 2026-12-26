@@ -1,6 +1,6 @@
 ---
 /**
- * GIC wordmark (vectorized by scripts/vectorize-logo.mjs). The color comes from CSS (`color`), so the same mark serves
+ * GIC wordmark (the official outline, from the client's PDF). The color comes from CSS (`color`), so the same mark serves
  * the dark header logo and the light logo over photos. It is drawn from the page's <symbol> (LogoSprite.astro, in BaseLayout).
  */
 import wordmark from '../assets/logo/gic-wordmark.svg?raw';
@@ -10,7 +10,7 @@ interface Props {
 	class?: string;
 }
 const {label, class: className} = Astro.props;
-const viewBox = wordmark.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 4500 1575';
+const viewBox = wordmark.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 4758 1699';
 ---
 
 <span class:list={['logo', className]}>

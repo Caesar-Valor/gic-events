@@ -4,7 +4,7 @@ Datos que faltan. En el código aparecen como `TODO(cliente)`.
 
 ## Material
 
-- [x] `material-cliente/` recibido (logo-oscuro, logo-claro, membrete, swatches-digital.svg). El logo se vectoriza desde `logo-oscuro.png`; `logo-claro.png` (gris claro sobre blanco) solo sirve de respaldo.
+- [x] `material-cliente/` recibido (logo-oscuro, logo-claro, membrete, swatches-digital.svg). El logo y el monograma de la página son los del PDF oficial (`LOGOTIPO/PDF/Logo Digital.pdf`), sin calcar.
 - [x] **Monograma** (las letras entrelazadas): recibido en el Drive de GIC (`LOGOTIPO/PNG/Logo Digital-05.png`, también en PDF y AI). Falta ponerlo en la página: ver «Ronda 4».
 - [x] **Logo** en PNG, PDF y AI: recibido en el Drive de GIC (carpeta `LOGOTIPO`).
 - [x] **Colores:** los cinco del manual, recibidos y en uso.
@@ -113,7 +113,7 @@ Mientras `demo: true`, la página muestra el aviso «Productos y precios de ejem
 Hecho en la fase A: sin intro ni cinta, sin animaciones (solo cambios de color de 150 ms al pasar el mouse y un fundido corto en el visor de fotos y el menú del celular), galería en mosaico fijo, sin el logo viejo con laurel ni su fondo repetido, y la banda rosada (champán `#F0E4D5`) reemplazada por arena `#C4B7A7` con detalles taupe `#837568`.
 
 - [x] Monograma: recibido, ver «Material» arriba.
-- [ ] Favicon e imagen para compartir: el fondo rosado `#FFF4EF` pasó a marfil. Se rehacen con el monograma cuando llegue.
+- [x] Favicon e imagen para compartir: rehechos con el monograma y el logo oficiales.
 - [ ] **Palabras del titular** (banda chocolate bajo el video): «Creando momentos memorables · elegantes · inolvidables · únicos». En inglés la palabra tiene que ir al final para que nada se mueva, así que dice «Moments made memorable · elegant · unforgettable · unique» (antes «Creating memorable moments»). Aprobar ambas.
 - [ ] **Clip del hero:** 9,8 s de la película de la boda Gabriela & Abraham (mesas con velas y decoración de la recepción, sin audio, 0,9 MB). Confirmar que se puede usar en la portada o enviar un video propio de decoración. Las otras dos opciones (ceremonia con candelabros de flores, entrada de la novia) están en `originales/hero-clip/`.
 - [ ] **Textos de «Lo que hacemos»** (borradores, en `docs/traduccion-revision.md`): título «Lo que hacemos»; Bodas «Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día.»; Eventos sociales «Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda.»; Corporativos «Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin.»; enlace «Cotizar este evento →». Aprobar o corregir.
@@ -134,7 +134,7 @@ Hecho en la fase A: sin intro ni cinta, sin animaciones (solo cambios de color d
 
 - [ ] **Aprobar los textos nuevos** (diccionarios `home.*`): la frase de la banda oscura («Bodas y eventos hay todos los días. Nosotros creamos momentos … — celebraciones que tus invitados recordarán por años.»), «No eres un cliente más…», «Somos GIC Events & Weddings», «Cuando planificamos tu evento, se ve más o menos así —», el texto de Instagram.
 - [ ] **Aprobar las palabras de las tarjetas** (`whatWeDo.items[].accent`): «A tu medida», «Con cariño», «Impecables». En la ronda 3 la clienta pidió cambiarles la letra, no el texto.
-- [ ] **Fotos de Instagram:** hoy son tres fotos de la galería; si prefieren, enviar publicaciones recientes.
+- [ ] **Fotos de Instagram:** hoy son tres fotos del proyecto que la galería no tiene; si prefieren, enviar publicaciones recientes.
 - [ ] **Prensa, premios o destinos:** la referencia tiene logos de prensa, un reconocimiento y una lista de destinos. No se pusieron porque GIC no los ha enviado; si existen, se agregan.
 - [ ] **Permiso de las parejas** para usar su foto y su testimonio (en rectángulo y sobre foto) — mismo pendiente de la ronda 2.
 
@@ -149,7 +149,7 @@ Hecho: la página y el catálogo usan solo los cinco colores del manual (`#F2F2F
 
 Hecho: letras del manual (Outfit e Inter), fotos sin óvalos ni logo viejo, página quieta al bajar, una foto por tipo de evento, textos nuevos, preguntas frecuentes, aviso de privacidad, robots.txt y redirección de `/login`.
 
-- [ ] **Poner el monograma** en `apple-touch-icon.png` y `og-image.jpg`, y compararlo con las letras «GIC» para el favicon. No se pudo: falta copiar `material-cliente/drive/LOGOTIPO/PNG/` en el proyecto. La imagen para compartir también tiene letra Georgia: se cambia en ese momento.
+- [x] **Monograma** en el favicon y en `apple-touch-icon.png`; `og-image.jpg` lleva el logo oficial, sin letra Georgia. La portada ya no tiene entrada y no queda cursiva en la página.
 
 ### Por aprobar (textos propuestos)
 

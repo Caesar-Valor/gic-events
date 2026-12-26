@@ -175,7 +175,7 @@
         "photoAlt": "Daviana y Manuel caminando entre palmas el día de su boda",
         "name": "Daviana & Manuel",
         "highlight": "Todo salió tan hermoso y perfecto.",
-        "text": "“Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes. Ojalá todas las parejas se dejan llevar por tu confianza y la de tu equipazo.”"
+        "text": "“Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes. Ojalá todas las parejas se dejen llevar por tu confianza y la de tu equipazo.”"
       },
       {
         "id": "glory-andres",
@@ -307,28 +307,28 @@
     "fields": {
       "nombre": {
         "label": "Nombre(s):",
-        "placeholder": "Ingrese su nombre"
+        "placeholder": "Escribe tu nombre"
       },
       "apellido": {
         "label": "Apellido(s):",
-        "placeholder": "Ingrese su apellido"
+        "placeholder": "Escribe tu apellido"
       },
       "celular": {
         "label": "WhatsApp:",
-        "placeholder": "Ingrese su número",
+        "placeholder": "Escribe tu número",
         "countryLabel": "Código de país"
       },
       "correo": {
         "label": "Correo electrónico:",
-        "placeholder": "Ingrese su correo electrónico"
+        "placeholder": "Escribe tu correo"
       },
       "tipoEvento": {
         "label": "Tipo de evento:",
-        "placeholder": "Seleccione un tipo de evento..."
+        "placeholder": "Elige un tipo de evento…"
       },
       "lugar": {
-        "label": "Venue/lugar:",
-        "placeholder": "Ingrese el lugar del evento"
+        "label": "Lugar:",
+        "placeholder": "Escribe el lugar del evento"
       },
       "fecha": {
         "label": "Fecha estimada:"
@@ -337,13 +337,13 @@
         "label": "Hora estimada:"
       },
       "invitados": {
-        "label": "Cantidad invitados:"
+        "label": "Cantidad de invitados:"
       },
       "moneda": {
         "label": "Moneda:"
       },
       "presupuesto": {
-        "label": "Presupuesto Estimado:"
+        "label": "Presupuesto estimado:"
       },
       "mensaje": {
         "label": "Mensaje:"
@@ -367,8 +367,8 @@
       "cumpleanos": "Cumpleaños",
       "bautizo": "Bautizo",
       "corporativo": "Corporativo",
-      "propuesta": "Propuesta de Matrimonio",
-      "baby-shower": "Baby Shower/Gender Reveal",
+      "propuesta": "Propuesta de matrimonio",
+      "baby-shower": "Baby shower / Gender reveal",
       "fiestas-corporativas": "Fiestas corporativas",
       "otros": "Otros"
     },
@@ -431,7 +431,7 @@
       "kicker": "No eres un cliente más, y nosotros no somos un equipo más.",
       "title": "Somos GIC Events & Weddings",
       "photoAlt": "Mesa de banquete con candelabros, velas y flores blancas",
-      "detailAlt": "Arco floral blanco preparado para una ceremonia"
+      "detailAlt": "La novia camina bajo un arco de flores, vista desde arriba"
     },
     "team": {
       "label": "Nuestro equipo",
@@ -452,9 +452,9 @@
       "title": "En Instagram",
       "text": "Síguenos para ver más bodas, eventos y lo que pasa detrás de escena.",
       "photoAlt": [
-        "Salón con techo de flores y candelabros",
-        "Anillos e invitaciones sobre una mesa de madera",
-        "Novios sentados en una escalinata de piedra"
+        "Mesa de banquete con velas y flores blancas",
+        "Ceremonia de boda al aire libre entre muros de flores",
+        "La novia camina bajo un arco de flores"
       ]
     },
     "footer": {
@@ -593,6 +593,7 @@
         "title": "Cookies y datos guardados en tu navegador",
         "text": [
           "Esta página no usa cookies de publicidad.",
+          "Si la galería muestra un video, su imagen de portada viene de YouTube, y el video se abre en el reproductor de YouTube cuando lo tocas.",
           "El catálogo guarda tu pedido solo en tu navegador, para que no lo pierdas si cierras la página. Nosotros lo recibimos únicamente si nos lo envías por WhatsApp."
         ],
         "contact": false

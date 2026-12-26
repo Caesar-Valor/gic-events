@@ -7,7 +7,7 @@
 import {Image} from 'astro:assets';
 import {SECTIONS, sectionHref, useTranslations, type Locale} from '../../i18n/utils';
 import velas from '../../assets/fotos/servicio-velas.jpg';
-import arco from '../../assets/fotos/servicio-decoracion.jpg';
+import novia from '../../assets/fotos/video-trabajo.jpg';
 
 interface Props {
 	locale: Locale;
@@ -23,7 +23,7 @@ const a = t.home.about;
 			<Image src={velas} alt={a.photoAlt} widths={[400, 640, 900]} sizes="(max-width: 575px) 76vw, 460px" />
 		</div>
 		<div class="about__photo about__photo--detail">
-			<Image src={arco} alt={a.detailAlt} widths={[240, 400]} sizes="(max-width: 575px) 34vw, 210px" />
+			<Image src={novia} alt={a.detailAlt} widths={[480, 960]} sizes="(max-width: 575px) 73vw, 470px" />
 		</div>
 	</div>
 	<div class="container about__text">

@@ -2,9 +2,7 @@
 /**
  * Home hero (redesign after the reference video): the background clip (HERO_VIDEO in config.ts, no audio) fills the
  * screen under the thin header, with a flat chocolate veil (the cover of the brand board); in the center the tagline in thin capitals above the light logo.
- * Entrance: the text fades in over an almost solid chocolate veil, then the veil lightens to its normal 80 % once the clip plays
- * (900 ms / 1.4 s). The clip itself is never hidden, so its poster counts as painted from the start (LCP). Without JS,
- * with reduced motion or when autoplay is refused, the veil starts at 80 %.
+ * No entrance (the client asked for everything still): the logo, the tagline and the 80 % veil are there from the first paint.
  * The H1 lives in the chocolate band right below (home/Intro.astro).
  * - The poster (first frame of the clip) is preloaded from <head> (HomePage.astro). The clip's <source> gets its URL only
  *   after the page has loaded and the browser is idle, so its 0.9 MB and its decoding never compete with the poster,
@@ -67,22 +65,16 @@ const [role, place] = t.hero.tagline.split(' · ');
 			source.src = source.dataset.src ?? '';
 			video.load();
 		};
-		/** Shows the clip (it fades in over the dark background) or, failing that, its poster. */
-		const reveal = () => root.classList.add('is-video');
-		video.addEventListener('playing', reveal, {once: true});
 		const start = () => {
 			attach();
 			video.play().catch(() => {
 				// Browsers that refuse autoplay (e.g. power saving): show "Reproducir video" instead of a dead pause button.
 				playing = false;
 				render();
-				reveal();
 			});
 		};
 		// Reduced motion starts paused; after that the visitor's choice wins.
 		let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		root.classList.add('is-ready'); // the text fades in
-		if (!playing) reveal();
 		const render = () => {
 			toggle.classList.toggle('is-paused', !playing);
 			label.textContent = (playing ? toggle.dataset.labelPause : toggle.dataset.labelPlay) ?? '';
@@ -124,21 +116,6 @@ const [role, place] = t.hero.tagline.split(' · ');
 		max-width: none;
 		height: 100%;
 		object-fit: cover;
-	}
-	/* Entrance (only with JS; html.js is set in <head>): text first, then the veil lightens over the clip. */
-	:global(html.js) .hero__brand {
-		opacity: 0;
-		transition: opacity var(--dur-fade) ease;
-	}
-	:global(html.js) .hero.is-ready .hero__brand {
-		opacity: 1;
-	}
-	:global(html.js) .hero__veil {
-		background: rgb(84 72 59 / 0.96);
-		transition: background-color 1400ms ease;
-	}
-	:global(html.js) .hero.is-video .hero__veil {
-		background: rgb(84 72 59 / 0.8);
 	}
 	/* Functional veil (flat, not decorative): keeps the light logo and the tagline readable over every frame. */
 	.hero__veil {

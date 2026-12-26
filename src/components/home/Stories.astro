@@ -2,9 +2,9 @@
 /**
  * Testimonials, told like the reference video (sections 9 and 11):
  * - the first couple: their photo in a square-cornered portrait, the fragment in capitals, the full
- *   text in italics and their names in Outfit (.t-accent);
+ *   text and their names in Outfit (.t-accent);
  * - a wide photo with "Explora la galería →" under it (to the gallery that follows);
- * - the second couple: their text in italics over a darkened photo, names in Outfit.
+ * - the second couple: their text over a darkened photo, names in Outfit.
  * TODO(cliente): confirm the fragments and the permission to show each couple's photo next to their words (PENDIENTES.md).
  */
 import {Image} from 'astro:assets';
@@ -90,7 +90,6 @@ const st = t.home.stories;
 	}
 	.story__text {
 		max-width: 34em;
-		font-style: italic;
 		text-align: center;
 	}
 	.story__names {
@@ -140,7 +139,7 @@ const st = t.home.stories;
 		height: 100%;
 		object-fit: cover;
 	}
-	/* Functional veil: keeps the italic text readable over the photo. */
+	/* Functional veil: keeps the text readable over the photo. */
 	.story-dark__veil {
 		background: rgb(84 72 59 / 0.82);
 	}
@@ -152,7 +151,6 @@ const st = t.home.stories;
 	.story-dark__quote {
 		max-width: 36em;
 		margin: 0;
-		font-style: italic;
 		font-size: clamp(1rem, 1.4vw, 1.1875rem);
 		line-height: 1.7;
 	}

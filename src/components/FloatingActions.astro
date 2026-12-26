@@ -3,7 +3,7 @@
  * Always visible on public pages:
  * - WhatsApp: 56 px chocolate circle with a line icon (the only round element of the design, soft shadow).
  * - Back to top: square button with a taupe border above it, shown after 300 px of scroll (no animation).
- * Both are positioned so they never overlap.
+ * Both are positioned so they never overlap, and leave below 860 px while the quote form is on screen.
  */
 import {useTranslations, type Locale} from '../i18n/utils';
 import {whatsappUrl, type WhatsappContext} from '../lib/whatsapp';
@@ -52,6 +52,11 @@ const t = useTranslations(locale);
 			document.getElementById('main')?.focus({preventScroll: true});
 		});
 	}
+	// Phones and tablets: both buttons leave while the quote form is on screen; the circle covered «Continuar» and «Enviar solicitud».
+	const form = document.querySelector('[data-quote-form]');
+	if (form) {
+		new IntersectionObserver(([entry]) => document.documentElement.classList.toggle('has-form-on-screen', entry.isIntersecting)).observe(form);
+	}
 </script>
 
 <style>
@@ -93,6 +98,12 @@ const t = useTranslations(locale);
 	}
 	.scroll-top.is-visible {
 		visibility: visible;
+	}
+	@media (max-width: 859px) {
+		:global(.has-form-on-screen) .float-wa,
+		:global(.has-form-on-screen) .scroll-top {
+			display: none;
+		}
 	}
 	@media (max-width: 575px) {
 		.float-wa {

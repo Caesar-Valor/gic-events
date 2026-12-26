@@ -45,7 +45,7 @@
       },
       {
         "title": "Detail",
-        "text": "Every supplier, every table and every flower, checked by our team."
+        "text": "Every vendor, every table and every flower, checked by our team."
       },
       {
         "title": "Elegance",
@@ -158,7 +158,7 @@
     "counter": "{current} of {total}"
   },
   "workVideo": {
-    "title": "See how we live every event",
+    "title": "See how we bring every event to life",
     "play": "Play the video: {title}",
     "label": "Video of a wedding organized by GIC Events"
   },
@@ -175,7 +175,7 @@
         "photoAlt": "Daviana and Manuel walking among palm trees on their wedding day",
         "name": "Daviana & Manuel",
         "highlight": "Everything turned out so beautiful and perfect.",
-        "text": "“We were very afraid because we had so little time, and of finding someone who understood us and made the process so easy. People tell us everything turned out so beautiful and perfect, and that was thanks to you. We hope every couple lets themselves be guided by your trust and your amazing team.”"
+        "text": "“We were so worried about having so little time, and about finding someone who understood us and made the process this easy. People tell us everything turned out so beautiful and perfect, but that was thanks to you. We hope every couple lets themselves be carried by the confidence you and your amazing team give.”"
       },
       {
         "id": "glory-andres",
@@ -189,7 +189,7 @@
     "next": "Next testimonial"
   },
   "teamBand": {
-    "title": "A team that cares for every detail",
+    "title": "A team that takes care of every detail",
     "button": "Meet the team",
     "photoAlt": "The six members of the GIC Events team, smiling, by a pool"
   },
@@ -259,8 +259,8 @@
         "name": "Gabriela",
         "role": "FOUNDER AND CREATOR",
         "bio": [
-          "She is the lead event planner and founded the company in 2020. God has been present every step of the way.",
-          "Her greatest passion is bringing events to life, seeing dreams come true and enjoying the process, handling any setback calmly, confidently and peacefully. Few things stress or worry Gabriela; even so, she always makes sure the whole team can grow with excellence, be happy in what they do, think optimistically and always aspire to and believe in excellence. Her dedication and love show in everyone who is part of this wonderful family. Gabriela loves good food and trying new restaurants!"
+          "She founded GIC Events in 2020 and is its lead planner. God has been present in every moment.",
+          "Her greatest passion is seeing dreams come true and enjoying the process, handling any setback with calm, confidence and peace. Few things stress her; even so, she always makes sure the whole team grows with excellence, is happy in what they do and thinks optimistically. Her dedication and love show in every person in this wonderful family. Gabriela loves good food and discovering new restaurants!"
         ]
       },
       {
@@ -268,8 +268,8 @@
         "name": "Lissann",
         "role": "LOGISTICS DIRECTOR",
         "bio": [
-          "Lissann is the ultimate proof of organization and planning.",
-          "Since joining the GIC team she has been Gabriela’s ideal complement, making processes work and reach the highest standard. She makes sure the program runs from start to finish, that vendors are always there and that schedules are respected. She thinks of everything that could go wrong and, with her precautions, prevents any surprise. Her sense of responsibility stands out wherever she goes. Lissann loves dogs!"
+          "Lissann is organization and planning at their best.",
+          "Since her beginnings at GIC she has been Gabriela’s ideal complement: she makes processes work and reach the highest standard. She makes sure the program runs from start to finish, that vendors are there and that schedules are respected. She thinks of everything that could go wrong and, with her precautions, prevents any surprise. Her sense of responsibility shows wherever she goes. Lissann loves dogs!"
         ]
       }
     ]
@@ -368,7 +368,7 @@
       "bautizo": "Baptism",
       "corporativo": "Corporate",
       "propuesta": "Marriage proposal",
-      "baby-shower": "Baby Shower/Gender Reveal",
+      "baby-shower": "Baby shower / Gender reveal",
       "fiestas-corporativas": "Corporate parties",
       "otros": "Other"
     },
@@ -424,14 +424,14 @@
   },
   "home": {
     "intro": {
-      "lead": "Weddings and events happen every day. We create moments",
+      "lead": "Weddings and events happen every day. We create moments that are",
       "tail": "— celebrations your guests will remember for years."
     },
     "about": {
       "kicker": "You are not just another client, and we are not just another team.",
       "title": "We are GIC Events & Weddings",
       "photoAlt": "Banquet table with candelabras, candles and white flowers",
-      "detailAlt": "White floral arch set up for a ceremony"
+      "detailAlt": "The bride walks under a floral arch, seen from above"
     },
     "team": {
       "label": "Our team",
@@ -452,9 +452,9 @@
       "title": "On Instagram",
       "text": "Follow along for more weddings, events and what happens behind the scenes.",
       "photoAlt": [
-        "Ballroom with a ceiling of flowers and chandeliers",
-        "Rings and invitations on a wooden table",
-        "Bride and groom sitting on stone steps"
+        "Banquet table with candles and white flowers",
+        "Outdoor wedding ceremony between walls of flowers",
+        "The bride walks under a floral arch"
       ]
     },
     "footer": {
@@ -593,6 +593,7 @@
         "title": "Cookies and information kept in your browser",
         "text": [
           "This website does not use advertising cookies.",
+          "If the gallery shows a video, its cover image comes from YouTube, and the video opens in YouTube’s player when you tap it.",
           "The catalog keeps your order only in your browser, so you do not lose it if you close the page. We receive it only if you send it to us on WhatsApp."
         ],
         "contact": false

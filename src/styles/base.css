@@ -170,7 +170,7 @@ textarea {
 	content: "";
 	position: absolute;
 	right: 0;
-	top: -3px;
+	top: 0.5px;
 	width: 7px;
 	height: 7px;
 	border-top: 1px solid currentColor;

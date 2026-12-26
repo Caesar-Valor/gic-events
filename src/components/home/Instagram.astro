@@ -2,14 +2,14 @@
 /**
  * "En Instagram" (reference video, section 14): title in thin capitals, the handle spaced out, one line and three
  * photos that open the client's Instagram.
- * TODO(cliente): replace the three photos with recent posts if they prefer (they are gallery photos).
+ * TODO(cliente): replace the three photos with recent posts if they prefer (these are the ones the gallery right above does not have).
  */
 import {Image} from 'astro:assets';
 import {BUSINESS} from '../../config';
 import {useTranslations, type Locale} from '../../i18n/utils';
-import salon from '../../assets/fotos/galeria-1.png';
-import anillos from '../../assets/fotos/galeria-2.png';
-import piedra from '../../assets/fotos/galeria-boda-piedra.jpg';
+import velas from '../../assets/fotos/servicio-velas.jpg';
+import ceremonia from '../../assets/fotos/servicio-ceremonia.jpg';
+import novia from '../../assets/fotos/video-trabajo.jpg';
 
 interface Props {
 	locale: Locale;
@@ -17,7 +17,7 @@ interface Props {
 const {locale} = Astro.props;
 const t = useTranslations(locale);
 const ig = t.home.instagram;
-const photos = [salon, anillos, piedra];
+const photos = [velas, ceremonia, novia];
 const handle = new URL(BUSINESS.instagramUrl).pathname.replaceAll('/', '');
 ---
 
@@ -31,7 +31,7 @@ const handle = new URL(BUSINESS.instagramUrl).pathname.replaceAll('/', '');
 				photos.map((p, i) => (
 					<li>
 						<a href={BUSINESS.instagramUrl} target="_blank" rel="noopener" aria-label={`${ig.photoAlt[i]} · Instagram @${handle}`}>
-							<Image src={p} alt="" widths={[240, 420]} sizes="(max-width: 575px) 30vw, 300px" />
+							<Image src={p} alt="" widths={[420, 840]} sizes="(max-width: 575px) 54vw, 560px" />
 						</a>
 					</li>
 				))

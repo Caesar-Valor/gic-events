@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 400 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 401 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - En las preguntas frecuentes, las que dicen «Respuesta pendiente de confirmar» son un borrador y no se publican hasta tener la respuesta.
@@ -44,7 +44,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Nosotros › values › Disciplina › título | Disciplina | Discipline |
 | Inicio › Nosotros › values › Disciplina › texto | Cronogramas, ensayos y logística resueltos antes del gran día. | Schedules, rehearsals and logistics sorted out before the big day. |
 | Inicio › Nosotros › values › Detalle › título | Detalle | Detail |
-| Inicio › Nosotros › values › Detalle › texto | Cada proveedor, cada mesa y cada flor, revisados por nuestro equipo. | Every supplier, every table and every flower, checked by our team. |
+| Inicio › Nosotros › values › Detalle › texto | Cada proveedor, cada mesa y cada flor, revisados por nuestro equipo. | Every vendor, every table and every flower, checked by our team. |
 | Inicio › Nosotros › values › Elegancia › título | Elegancia | Elegance |
 | Inicio › Nosotros › values › Elegancia › texto | Diseños sobrios y atemporales que se sienten tuyos. | Understated, timeless designs that feel like yours. |
 | whatWeDo › título | Lo que hacemos | What we do |
@@ -111,7 +111,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Galería › next | Siguiente | Next |
 | Inicio › Galería › close | Cerrar | Close |
 | Inicio › Galería › counter | {current} de {total} | {current} of {total} |
-| workVideo › título | Mira cómo vivimos cada evento | See how we live every event |
+| workVideo › título | Mira cómo vivimos cada evento | See how we bring every event to life |
 | workVideo › play | Reproducir el video: {title} | Play the video: {title} |
 | workVideo › etiqueta | Video de una boda organizada por GIC Events | Video of a wedding organized by GIC Events |
 | Inicio › Llamado a la acción › subtítulo | LET US KNOW IF YOU COMING | LET US KNOW IF YOU'RE COMING |
@@ -121,14 +121,14 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Testimonios › Daviana & Manuel › texto alternativo de la foto | Daviana y Manuel caminando entre palmas el día de su boda | Daviana and Manuel walking among palm trees on their wedding day |
 | Inicio › Testimonios › Daviana & Manuel › nombre | Daviana & Manuel | Daviana & Manuel |
 | Inicio › Testimonios › Daviana & Manuel › highlight | Todo salió tan hermoso y perfecto. | Everything turned out so beautiful and perfect. |
-| Inicio › Testimonios › Daviana & Manuel › texto | “Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes. Ojalá todas las parejas se dejan llevar por tu confianza y la de tu equipazo.” | “We were very afraid because we had so little time, and of finding someone who understood us and made the process so easy. People tell us everything turned out so beautiful and perfect, and that was thanks to you. We hope every couple lets themselves be guided by your trust and your amazing team.” |
+| Inicio › Testimonios › Daviana & Manuel › texto | “Teníamos mucho miedo al tener tan poco tiempo, y encontrar a alguien que nos entendiera e hiciera el proceso tan fácil. La gente nos dice que todo salió tan hermoso y perfecto pero eso fue gracias a ustedes. Ojalá todas las parejas se dejen llevar por tu confianza y la de tu equipazo.” | “We were so worried about having so little time, and about finding someone who understood us and made the process this easy. People tell us everything turned out so beautiful and perfect, but that was thanks to you. We hope every couple lets themselves be carried by the confidence you and your amazing team give.” |
 | Inicio › Testimonios › Glory & Andrés › texto alternativo de la foto | Glory y Andrés sentados sobre la piedra el día de su boda | Glory and Andrés sitting on the stone steps on their wedding day |
 | Inicio › Testimonios › Glory & Andrés › nombre | Glory & Andrés | Glory & Andrés |
 | Inicio › Testimonios › Glory & Andrés › highlight | Fue un sueño hecho realidad. | It was a dream come true. |
 | Inicio › Testimonios › Glory & Andrés › texto | “Fue un sueño hecho realidad, la decoración estaba preciosa, la organización en su punto, tu paciencia conmigo y el presupuesto, el trato con el dueño del local, la fiesta fue lo que yo y cualquier mujer siempre soñaría. Estamos tan felices que no podemos describirlo con palabras, todo salió perfecto y no hay nada de lo que nos podamos quejar. La mejor elección fue elegirlos a ustedes para la organización de nuestro día tan especial.” | “It was a dream come true: the decor was gorgeous, the organization was spot on, your patience with me and with the budget, the way you dealt with the venue owner… the party was everything I, and any woman, could ever dream of. We are so happy we cannot put it into words; everything went perfectly and there is nothing we could complain about. Choosing you to organize our special day was the best decision.” |
 | Inicio › Testimonios › prev | Testimonio anterior | Previous testimonial |
 | Inicio › Testimonios › next | Testimonio siguiente | Next testimonial |
-| teamBand › título | Un equipo que cuida cada detalle | A team that cares for every detail |
+| teamBand › título | Un equipo que cuida cada detalle | A team that takes care of every detail |
 | teamBand › botón | Conoce al equipo | Meet the team |
 | teamBand › texto alternativo de la foto | Las seis personas del equipo de GIC Events, sonrientes, junto a una piscina | The six members of the GIC Events team, smiling, by a pool |
 | Inicio › Preguntas frecuentes › subtítulo | FAQ | FAQ |
@@ -161,12 +161,12 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Nuestro Equipo › texto alternativo de la foto | Foto de {name}, {role} | Photo of {name}, {role} |
 | Nuestro Equipo › Gabriela › nombre | Gabriela | Gabriela |
 | Nuestro Equipo › Gabriela › cargo | FUNDADORA Y CREADORA | FOUNDER AND CREATOR |
-| Nuestro Equipo › Gabriela › párrafo › 1 | Fundó GIC Events en 2020 y es su principal planificadora. Dios ha estado presente en cada momento. | She is the lead event planner and founded the company in 2020. God has been present every step of the way. |
-| Nuestro Equipo › Gabriela › párrafo › 2 | Su mayor pasión es ver los sueños cumplidos y disfrutar del proceso, resolviendo con tranquilidad, seguridad y paz las adversidades que puedan surgir. Pocas cosas le causan estrés; aun así, siempre está pendiente de que todo el equipo se desarrolle con excelencia, sea feliz en lo que hace y piense con optimismo. Su entrega y su amor se reflejan en cada persona de esta maravillosa familia. ¡A Gabriela le encanta comer y descubrir restaurantes nuevos! | Her greatest passion is bringing events to life, seeing dreams come true and enjoying the process, handling any setback calmly, confidently and peacefully. Few things stress or worry Gabriela; even so, she always makes sure the whole team can grow with excellence, be happy in what they do, think optimistically and always aspire to and believe in excellence. Her dedication and love show in everyone who is part of this wonderful family. Gabriela loves good food and trying new restaurants! |
+| Nuestro Equipo › Gabriela › párrafo › 1 | Fundó GIC Events en 2020 y es su principal planificadora. Dios ha estado presente en cada momento. | She founded GIC Events in 2020 and is its lead planner. God has been present in every moment. |
+| Nuestro Equipo › Gabriela › párrafo › 2 | Su mayor pasión es ver los sueños cumplidos y disfrutar del proceso, resolviendo con tranquilidad, seguridad y paz las adversidades que puedan surgir. Pocas cosas le causan estrés; aun así, siempre está pendiente de que todo el equipo se desarrolle con excelencia, sea feliz en lo que hace y piense con optimismo. Su entrega y su amor se reflejan en cada persona de esta maravillosa familia. ¡A Gabriela le encanta comer y descubrir restaurantes nuevos! | Her greatest passion is seeing dreams come true and enjoying the process, handling any setback with calm, confidence and peace. Few things stress her; even so, she always makes sure the whole team grows with excellence, is happy in what they do and thinks optimistically. Her dedication and love show in every person in this wonderful family. Gabriela loves good food and discovering new restaurants! |
 | Nuestro Equipo › Lissann › nombre | Lissann | Lissann |
 | Nuestro Equipo › Lissann › cargo | DIRECTORA DE LOGÍSTICA | LOGISTICS DIRECTOR |
-| Nuestro Equipo › Lissann › párrafo › 1 | Lissann es la mejor prueba de organización y planificación. | Lissann is the ultimate proof of organization and planning. |
-| Nuestro Equipo › Lissann › párrafo › 2 | Desde sus inicios en GIC ha sido el complemento ideal de Gabriela: hace que los procesos funcionen y alcancen el más alto estándar. Se encarga de que el programa se cumpla de principio a fin, de que los suplidores estén presentes y de que se respeten los horarios. Piensa en todo lo que podría fallar y, con sus medidas de precaución, previene cualquier imprevisto. Su responsabilidad se nota dondequiera que llega. ¡Lissann ama a los perros! | Since joining the GIC team she has been Gabriela’s ideal complement, making processes work and reach the highest standard. She makes sure the program runs from start to finish, that vendors are always there and that schedules are respected. She thinks of everything that could go wrong and, with her precautions, prevents any surprise. Her sense of responsibility stands out wherever she goes. Lissann loves dogs! |
+| Nuestro Equipo › Lissann › párrafo › 1 | Lissann es la mejor prueba de organización y planificación. | Lissann is organization and planning at their best. |
+| Nuestro Equipo › Lissann › párrafo › 2 | Desde sus inicios en GIC ha sido el complemento ideal de Gabriela: hace que los procesos funcionen y alcancen el más alto estándar. Se encarga de que el programa se cumpla de principio a fin, de que los suplidores estén presentes y de que se respeten los horarios. Piensa en todo lo que podría fallar y, con sus medidas de precaución, previene cualquier imprevisto. Su responsabilidad se nota dondequiera que llega. ¡Lissann ama a los perros! | Since her beginnings at GIC she has been Gabriela’s ideal complement: she makes processes work and reach the highest standard. She makes sure the program runs from start to finish, that vendors are there and that schedules are respected. She thinks of everything that could go wrong and, with her precautions, prevents any surprise. Her sense of responsibility shows wherever she goes. Lissann loves dogs! |
 | quote › título | Cotiza tu evento | Get a quote for your event |
 | quote › lead | Cuéntanos qué celebras y te enviaremos una propuesta a tu medida. Son tres pasos. | Tell us what you are celebrating and we will send you a tailor-made proposal. It takes three steps. |
 | quote › contactLabel | Datos de contacto | Contact details |
@@ -193,23 +193,23 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Contacto (formulario) › requiredNote | Los datos obligatorios están indicados con este símbolo: | Required fields are marked with this symbol: |
 | Contacto (formulario) › formLabel | Formulario de solicitud | Request form |
 | Contacto (formulario) › nombre › etiqueta | Nombre(s): | First name(s): |
-| Contacto (formulario) › nombre › texto de ayuda | Ingrese su nombre | Enter your first name |
+| Contacto (formulario) › nombre › texto de ayuda | Escribe tu nombre | Enter your first name |
 | Contacto (formulario) › apellido › etiqueta | Apellido(s): | Last name(s): |
-| Contacto (formulario) › apellido › texto de ayuda | Ingrese su apellido | Enter your last name |
+| Contacto (formulario) › apellido › texto de ayuda | Escribe tu apellido | Enter your last name |
 | Contacto (formulario) › celular › etiqueta | WhatsApp: | WhatsApp: |
-| Contacto (formulario) › celular › texto de ayuda | Ingrese su número | Enter your number |
+| Contacto (formulario) › celular › texto de ayuda | Escribe tu número | Enter your number |
 | Contacto (formulario) › celular › countryLabel | Código de país | Country code |
 | Contacto (formulario) › correo › etiqueta | Correo electrónico: | Email: |
-| Contacto (formulario) › correo › texto de ayuda | Ingrese su correo electrónico | Enter your email |
+| Contacto (formulario) › correo › texto de ayuda | Escribe tu correo | Enter your email |
 | Contacto (formulario) › tipoEvento › etiqueta | Tipo de evento: | Event type: |
-| Contacto (formulario) › tipoEvento › texto de ayuda | Seleccione un tipo de evento... | Select an event type… |
-| Contacto (formulario) › lugar › etiqueta | Venue/lugar: | Venue: |
-| Contacto (formulario) › lugar › texto de ayuda | Ingrese el lugar del evento | Enter the event venue |
+| Contacto (formulario) › tipoEvento › texto de ayuda | Elige un tipo de evento… | Select an event type… |
+| Contacto (formulario) › lugar › etiqueta | Lugar: | Venue: |
+| Contacto (formulario) › lugar › texto de ayuda | Escribe el lugar del evento | Enter the event venue |
 | Contacto (formulario) › fecha › etiqueta | Fecha estimada: | Estimated date: |
 | Contacto (formulario) › hora › etiqueta | Hora estimada: | Estimated time: |
-| Contacto (formulario) › invitados › etiqueta | Cantidad invitados: | Number of guests: |
+| Contacto (formulario) › invitados › etiqueta | Cantidad de invitados: | Number of guests: |
 | Contacto (formulario) › moneda › etiqueta | Moneda: | Currency: |
-| Contacto (formulario) › presupuesto › etiqueta | Presupuesto Estimado: | Estimated budget: |
+| Contacto (formulario) › presupuesto › etiqueta | Presupuesto estimado: | Estimated budget: |
 | Contacto (formulario) › mensaje › etiqueta | Mensaje: | Message: |
 | Contacto (formulario) › código de país › +1 | República Dominicana / EE. UU. (+1) | Dominican Republic / USA (+1) |
 | Contacto (formulario) › código de país › +34 | España (+34) | Spain (+34) |
@@ -226,8 +226,8 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Contacto (formulario) › tipo de evento › cumpleanos | Cumpleaños | Birthday |
 | Contacto (formulario) › tipo de evento › bautizo | Bautizo | Baptism |
 | Contacto (formulario) › tipo de evento › corporativo | Corporativo | Corporate |
-| Contacto (formulario) › tipo de evento › propuesta | Propuesta de Matrimonio | Marriage proposal |
-| Contacto (formulario) › tipo de evento › baby-shower | Baby Shower/Gender Reveal | Baby Shower/Gender Reveal |
+| Contacto (formulario) › tipo de evento › propuesta | Propuesta de matrimonio | Marriage proposal |
+| Contacto (formulario) › tipo de evento › baby-shower | Baby shower / Gender reveal | Baby shower / Gender reveal |
 | Contacto (formulario) › tipo de evento › fiestas-corporativas | Fiestas corporativas | Corporate parties |
 | Contacto (formulario) › tipo de evento › otros | Otros | Other |
 | Contacto (formulario) › moneda › DOP | Peso dominicano | Dominican peso |
@@ -265,12 +265,12 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | notFound › texto | Puede que el enlace esté mal escrito o que la página haya cambiado de dirección. | The link may be mistyped, or the page may have moved. |
 | notFound › home | Ir al inicio | Go to the home page |
 | notFound › quote | Cotizar evento | Get a quote |
-| home › saludo › lead | Bodas y eventos hay todos los días. Nosotros creamos momentos | Weddings and events happen every day. We create moments |
+| home › saludo › lead | Bodas y eventos hay todos los días. Nosotros creamos momentos | Weddings and events happen every day. We create moments that are |
 | home › saludo › tail | — celebraciones que tus invitados recordarán por años. | — celebrations your guests will remember for years. |
 | home › about › kicker | No eres un cliente más, y nosotros no somos un equipo más. | You are not just another client, and we are not just another team. |
 | home › about › título | Somos GIC Events & Weddings | We are GIC Events & Weddings |
 | home › about › texto alternativo de la foto | Mesa de banquete con candelabros, velas y flores blancas | Banquet table with candelabras, candles and white flowers |
-| home › about › detailAlt | Arco floral blanco preparado para una ceremonia | White floral arch set up for a ceremony |
+| home › about › detailAlt | La novia camina bajo un arco de flores, vista desde arriba | The bride walks under a floral arch, seen from above |
 | home › team › etiqueta | Nuestro equipo | Our team |
 | home › team › texto alternativo de la foto | Las seis personas del equipo de GIC Events, sonrientes, junto a una piscina | The six members of the GIC Events team, smiling, by a pool |
 | home › services › etiqueta | Nuestros servicios | Our services |
@@ -280,9 +280,9 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | home › manifesto › kicker | Cuando planificamos tu evento, se ve más o menos así: | When we plan your event, it goes a little something like this: |
 | home › instagram › título | En Instagram | On Instagram |
 | home › instagram › texto | Síguenos para ver más bodas, eventos y lo que pasa detrás de escena. | Follow along for more weddings, events and what happens behind the scenes. |
-| home › instagram › texto alternativo de la foto › 1 | Salón con techo de flores y candelabros | Ballroom with a ceiling of flowers and chandeliers |
-| home › instagram › texto alternativo de la foto › 2 | Anillos e invitaciones sobre una mesa de madera | Rings and invitations on a wooden table |
-| home › instagram › texto alternativo de la foto › 3 | Novios sentados en una escalinata de piedra | Bride and groom sitting on stone steps |
+| home › instagram › texto alternativo de la foto › 1 | Mesa de banquete con velas y flores blancas | Banquet table with candles and white flowers |
+| home › instagram › texto alternativo de la foto › 2 | Ceremonia de boda al aire libre entre muros de flores | Outdoor wedding ceremony between walls of flowers |
+| home › instagram › texto alternativo de la foto › 3 | La novia camina bajo un arco de flores | The bride walks under a floral arch |
 | home › footer › connect | Contáctanos | Contact us |
 | home › footer › backToTop | Volver arriba | Back to top |
 | catalog › título en Google | Catálogo de alquiler y decoración | Rental and decor catalog |
@@ -380,7 +380,8 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Aviso de privacidad › sections › Si nos escribes por WhatsApp › texto › 1 | Si eliges WhatsApp para enviarnos tu solicitud, tu pedido o una pregunta, el mensaje pasa por esa aplicación, que tiene sus propias condiciones de privacidad. | If you choose WhatsApp to send us your request, your order or a question, the message goes through that app, which has its own privacy terms. |
 | Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › título | Cookies y datos guardados en tu navegador | Cookies and information kept in your browser |
 | Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › texto › 1 | Esta página no usa cookies de publicidad. | This website does not use advertising cookies. |
-| Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › texto › 2 | El catálogo guarda tu pedido solo en tu navegador, para que no lo pierdas si cierras la página. Nosotros lo recibimos únicamente si nos lo envías por WhatsApp. | The catalog keeps your order only in your browser, so you do not lose it if you close the page. We receive it only if you send it to us on WhatsApp. |
+| Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › texto › 2 | Si la galería muestra un video, su imagen de portada viene de YouTube, y el video se abre en el reproductor de YouTube cuando lo tocas. | If the gallery shows a video, its cover image comes from YouTube, and the video opens in YouTube’s player when you tap it. |
+| Aviso de privacidad › sections › Cookies y datos guardados en tu navegador › texto › 3 | El catálogo guarda tu pedido solo en tu navegador, para que no lo pierdas si cierras la página. Nosotros lo recibimos únicamente si nos lo envías por WhatsApp. | The catalog keeps your order only in your browser, so you do not lose it if you close the page. We receive it only if you send it to us on WhatsApp. |
 | Aviso de privacidad › sections › Tus derechos › título | Tus derechos | Your rights |
 | Aviso de privacidad › sections › Tus derechos › texto › 1 | Puedes pedirnos ver, corregir o borrar tus datos, según la Ley 172-13 de República Dominicana sobre protección de datos personales. Escríbenos por correo o por WhatsApp. | You can ask us to see, correct or delete your information, under Dominican Republic Law 172-13 on personal data protection. Write to us by email or on WhatsApp. |
 | Inicio › Galería › foto g1 › título | Boda entre palmas | Wedding among palm trees |
