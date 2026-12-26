@@ -21,6 +21,9 @@ await main(() => {
 	if (leaked.length) throw new UsageError(`${leaked.join(', ')} no va en wrangler.jsonc. No se desplegó nada.`);
 	if (!/^[0-9a-f-]{36}$/.test(d1_databases[0]?.database_id ?? '')) throw new UsageError(`Falta el database_id en ${path.relative(ROOT, config)}. No se desplegó nada.`);
 
+	// Without it the notices would go out without the link to the request.
+	if (!/^https:\/\/[^/]+$/.test(String(vars.URL_PANEL))) throw new UsageError(`Falta URL_PANEL en ${path.relative(ROOT, config)}: la dirección del panel, con https:// y sin barra al final. No se desplegó nada.`);
+
 	if (worker === 'web') {
 		// From .env.production, or from the window where this runs.
 		const env = loadEnv('production', ROOT, ['PUBLIC_', 'SITE_URL']);

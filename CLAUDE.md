@@ -268,7 +268,7 @@ Lighthouse (simulated mobile, local): home 95–98, other pages 99–100, access
 
 ## Backend (phase 5, quote 002-2026)
 
-Part A (everything local) is done; Part B puts it online (`DESPLIEGUE.md`, not written yet). The pattern comes from `C:\dev\panel-catalogo`.
+Part A (everything local) is done; Part B puts it online (steps for the owner in `DESPLIEGUE.md`; not deployed yet). The pattern comes from `C:\dev\panel-catalogo`.
 
 - `backend/site` — `gic-web`: `POST /api/solicitudes`, `GET /api/galeria`, `GET /media/…` and the cron (`scheduled.ts`, every 15 min: retries
   notices, cleans `limites`, erases old data at 08:00 UTC). **It has no route that reads requests.** Only `/api/*` and `/media/*` run the Worker.

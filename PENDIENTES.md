@@ -184,6 +184,6 @@ Hecho (parte A, en local): el formulario guarda cada solicitud y avisa por corre
 
 ### Para el desarrollador
 
-- [ ] Parte B: `DESPLIEGUE.md` y publicar en Cloudflare con la dirección gratis.
+- [ ] Parte B: seguir `DESPLIEGUE.md` (ya escrito) y publicar en Cloudflare con la dirección gratis.
 - [ ] Verificar un dominio en Resend: sin él, los avisos solo llegan al correo de la cuenta de Resend.
 - [ ] Poner este repositorio en privado cuando el cliente use el enlace nuevo.
