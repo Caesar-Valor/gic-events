@@ -1,6 +1,6 @@
 ---
 /**
- * Footer (home redesign after the reference video, section 15), marfil with the monogram pattern (taupe 7 %):
+ * Footer (home redesign after the reference video, section 15), on the page background (arena with the logo pattern):
  * the dark logo, the tagline and contact in spaced capitals, a numbered menu between two lines, "Contáctanos" in Outfit
  * with the Instagram / WhatsApp / e-mail icons, the copyright with the privacy notice (and Login → /admin once it exists), and a full-width chocolate
  * "Volver arriba" bar.
@@ -32,7 +32,7 @@ const navLinks = [
 ];
 ---
 
-<footer class="footer pattern-monogram">
+<footer class="footer">
 	<div class="container footer__inner">
 		<a href={routePath('home', locale)} class="footer__logo"><Logo label={t.a11y.home} /></a>
 		<p class="t-kicker footer__tagline">{t.footer.tagline}</p>
@@ -85,8 +85,6 @@ const navLinks = [
 <style>
 	.footer {
 		position: relative;
-		--pattern-color: var(--taupe);
-		--pattern-opacity: 0.07;
 		border-top: 1px solid var(--rule);
 		text-align: center;
 	}
@@ -163,7 +161,6 @@ const navLinks = [
 	}
 	.footer__connect {
 		margin-top: 24px;
-		color: var(--taupe);
 	}
 	.footer__icons {
 		display: flex;
@@ -177,11 +174,11 @@ const navLinks = [
 		place-items: center;
 		width: 44px;
 		height: 44px;
-		transition: color var(--dur-ui) ease;
+		transition: background-color var(--dur-ui) ease;
 	}
 	.footer__icons a:hover,
 	.footer__icons a:focus-visible {
-		color: var(--taupe);
+		background: var(--lino);
 	}
 	.footer__bottom {
 		display: flex;

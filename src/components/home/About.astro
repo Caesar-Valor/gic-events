@@ -1,7 +1,7 @@
 ---
 /**
  * #nosotros (reference video, sections 4–5): a collage that climbs into the chocolate band above — a large photo with a
- * marfil frame and a smaller one overlapping its lower right corner — then the spaced kicker, the title, the about text and
+ * marfil frame and a smaller one overlapping its lower right corner — then the title, the about text and
  * "Cotizar mi evento →". Nothing moves while scrolling (round 4).
  */
 import {Image} from 'astro:assets';
@@ -27,7 +27,6 @@ const a = t.home.about;
 		</div>
 	</div>
 	<div class="container about__text">
-		<p class="t-kicker about__kicker">{a.kicker}</p>
 		<h2 class="t-section" id="about-title">{a.title}</h2>
 		<p class="about__lead">{t.about.text}</p>
 		<a class="arrow-btn" href={sectionHref('quote', locale)}>{t.hero.quote}<span class="arrow" aria-hidden="true"></span></a>
@@ -73,9 +72,6 @@ const a = t.home.about;
 		align-items: center;
 		gap: 28px;
 		margin-top: 136px;
-	}
-	.about__kicker {
-		max-width: 30em;
 	}
 	.about__lead {
 		max-width: 36em;

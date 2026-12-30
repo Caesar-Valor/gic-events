@@ -9,8 +9,7 @@
  *   the fonts and the text (Lighthouse).
  * - Reduced motion: the clip is never attached, only the poster shows (until the visitor presses "Reproducir video").
  *   Without JS the poster stays.
- * - "Pausar video" / "Reproducir video" (WCAG 2.2.2) also pauses the changing word of the headline band
- *   (event `hero:motion`).
+ * - "Pausar video" / "Reproducir video" (WCAG 2.2.2) stops and starts the clip.
  */
 import {HERO_VIDEO} from '../config';
 import {useTranslations, withBase, type Locale} from '../i18n/utils';
@@ -78,7 +77,6 @@ const [role, place] = t.hero.tagline.split(' · ');
 		const render = () => {
 			toggle.classList.toggle('is-paused', !playing);
 			label.textContent = (playing ? toggle.dataset.labelPause : toggle.dataset.labelPlay) ?? '';
-			window.dispatchEvent(new CustomEvent('hero:motion', {detail: {playing}}));
 		};
 		toggle.addEventListener('click', () => {
 			playing = !playing;

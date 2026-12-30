@@ -2,7 +2,8 @@
 // one capsule with its GC monogram is cut from material-cliente/Patron-Impresion-19.png, traced with potrace and laid out
 // in a tile with the same stagger as the original (columns 298.4 px apart, rows 429.6 px, every other column half a row
 // lower; the capsule is 199 × 330 px). The SVG is black: the site uses it as a CSS mask and colors it there.
-// Output: src/assets/patterns/gic-capsulas.svg (tile) and src/assets/patterns/gic-capsula.svg (one capsule).
+// The -lino copy is already colored (lino, 70 %) for the page background: a page-high mask is too heavy for phones.
+// Output: src/assets/patterns/gic-capsulas.svg (tile), gic-capsulas-lino.svg (colored tile) and src/assets/patterns/gic-capsula.svg (one capsule).
 // Usage: npm run pattern
 import {writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -65,5 +66,6 @@ const tile = [
 const single = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}"><path d="${d}"/></svg>`;
 
 await writeFile(path.join(out, 'gic-capsulas.svg'), tile + '\n');
+await writeFile(path.join(out, 'gic-capsulas-lino.svg'), tile.replace('<svg ', '<svg fill="#e2dfd8" fill-opacity="0.7" ') + '\n');
 await writeFile(path.join(out, 'gic-capsula.svg'), single + '\n');
-console.log(`✔ gic-capsulas.svg (${(tile.length / 1024).toFixed(1)} KB), gic-capsula.svg (${(single.length / 1024).toFixed(1)} KB)`);
+console.log(`✔ gic-capsulas.svg (${(tile.length / 1024).toFixed(1)} KB) and its lino copy, gic-capsula.svg (${(single.length / 1024).toFixed(1)} KB)`);

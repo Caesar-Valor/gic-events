@@ -1,7 +1,8 @@
 ---
 /**
  * Base document for every public page: SEO basics, brand fonts, header (+ mobile menu), footer,
- * floating WhatsApp and back-to-top buttons.
+ * floating WhatsApp and back-to-top buttons. Site pages get the arena background with the logo pattern (.page-arena);
+ * the catalog keeps its own.
  */
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -72,7 +73,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<slot name="head" />
 		{analyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token: analyticsToken})} />}
 	</head>
-	<body>
+	<body class:list={[header === 'site' && 'page-arena']}>
 		<LogoSprite />
 		<a class="skip-link" href="#main">{t.a11y.skipToContent}</a>
 		<Header locale={locale} variant={header} />

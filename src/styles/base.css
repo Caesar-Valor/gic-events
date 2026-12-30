@@ -121,6 +121,17 @@ textarea {
 	padding-block: var(--section-y);
 }
 
+/* Site pages (client, 29 Dec): the brand's own «Patrón Digital-07», lino (70 %) on arena, wherever the page used to be white. */
+.page-arena {
+	--rule: var(--taupe);
+	background: var(--arena) url("../assets/patterns/gic-capsulas-lino.svg") 50% 0 / 126.6px 91.1px;
+}
+@media (max-width: 575px) {
+	.page-arena {
+		background-size: 90.4px 65.1px;
+	}
+}
+
 /* Light band: lines turn taupe. */
 .band-lino {
 	--rule: var(--taupe);
@@ -302,7 +313,7 @@ textarea {
 	text-transform: uppercase;
 }
 
-/* Quiet links: a thin line under the text at rest (arena on marfil, taupe on lino), chocolate and thicker on
+/* Quiet links: a thin line under the text at rest (--rule: taupe on the site, arena on the catalog), chocolate and thicker on
    hover/focus. */
 .link {
 	text-decoration: underline;

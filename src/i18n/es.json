@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "GIC Events & Weddings",
     "defaultTitle": "Bodas y eventos en República Dominicana | GIC Events",
-    "defaultDescription": "Organizamos bodas y eventos sociales y corporativos en República Dominicana: diseño y decoración, logística, catering y coctelería. Pide tu cotización."
+    "defaultDescription": "Organizamos bodas y eventos sociales y corporativos en República Dominicana: diseño y decoración, logística y servicio de bebidas. Pide tu cotización."
   },
   "a11y": {
     "skipToContent": "Saltar al contenido",
@@ -83,14 +83,7 @@
     ]
   },
   "hero": {
-    "titleLead": "Creando momentos",
-    "titleWords": [
-      "memorables",
-      "elegantes",
-      "inolvidables",
-      "únicos"
-    ],
-    "subtitle": "Planificación de bodas y eventos sociales y corporativos en República Dominicana.",
+    "subtitle": "Planificación de bodas, eventos sociales y corporativos en República Dominicana.",
     "quote": "Cotizar mi evento",
     "tagline": "Events & Wedding Planners · República Dominicana",
     "pauseVideo": "Pausar video",
@@ -128,7 +121,7 @@
       },
       {
         "id": "catering",
-        "title": "Catering y coctelería",
+        "title": "Servicio de bebidas",
         "alt": "Montaje de mesa con candelabros, velas y orquídeas blancas",
         "points": [
           "Servicios de postres.",
@@ -205,7 +198,7 @@
       },
       {
         "q": "¿Qué incluye su servicio?",
-        "a": "Diseño y decoración, logística, y catering y coctelería.",
+        "a": "Diseño y decoración, logística y servicio de bebidas.",
         "draft": false
       },
       {
@@ -424,11 +417,11 @@
   },
   "home": {
     "intro": {
-      "lead": "Bodas y eventos hay todos los días. Nosotros creamos momentos",
-      "tail": "— celebraciones que tus invitados recordarán por años."
+      "lead": "Creamos experiencias",
+      "words": "únicas, memorables e inolvidables.",
+      "tail": "Celebraciones que tus invitados recordarán por siempre."
     },
     "about": {
-      "kicker": "No eres un cliente más, y nosotros no somos un equipo más.",
       "title": "Somos GIC Events & Weddings",
       "photoAlt": "Mesa de banquete con candelabros, velas y flores blancas",
       "detailAlt": "La novia camina bajo un arco de flores, vista desde arriba"
@@ -446,7 +439,7 @@
       "quoteAlt": "Novia caminando hacia un arco de flores en una ceremonia al aire libre"
     },
     "manifesto": {
-      "kicker": "Cuando planificamos tu evento, se ve más o menos así:"
+      "kicker": "Cuando planificamos tu evento, se ve así:"
     },
     "instagram": {
       "title": "En Instagram",

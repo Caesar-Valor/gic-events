@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 401 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 396 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - En las preguntas frecuentes, las que dicen «Respuesta pendiente de confirmar» son un borrador y no se publican hasta tener la respuesta.
@@ -13,7 +13,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | --- | --- | --- |
 | SEO (título y descripción en Google) › nombre del sitio | GIC Events & Weddings | GIC Events & Weddings |
 | SEO (título y descripción en Google) › título por defecto | Bodas y eventos en República Dominicana \| GIC Events | Weddings & events in the Dominican Republic \| GIC Events |
-| SEO (título y descripción en Google) › descripción por defecto | Organizamos bodas y eventos sociales y corporativos en República Dominicana: diseño y decoración, logística, catering y coctelería. Pide tu cotización. | We plan weddings, social and corporate events in the Dominican Republic: design and decor, logistics, catering and cocktails. Request your quote. |
+| SEO (título y descripción en Google) › descripción por defecto | Organizamos bodas y eventos sociales y corporativos en República Dominicana: diseño y decoración, logística y servicio de bebidas. Pide tu cotización. | We plan weddings, social and corporate events in the Dominican Republic: design and decor, logistics and beverage service. Request your quote. |
 | Accesibilidad (lectores de pantalla) › skipToContent | Saltar al contenido | Skip to content |
 | Accesibilidad (lectores de pantalla) › mainNav | Navegación principal | Main navigation |
 | Accesibilidad (lectores de pantalla) › languageSwitcher | Cambiar idioma | Change language |
@@ -63,12 +63,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | whatWeDo › Corporativos › título | Corporativos | Corporate |
 | whatWeDo › Corporativos › texto | Lanzamientos, fiestas de empresa y encuentros corporativos, con la logística resuelta de principio a fin. | Product launches, company parties and corporate gatherings, with the logistics handled from start to finish. |
 | whatWeDo › Corporativos › texto alternativo de la foto | Evento corporativo con invitados, mesas altas, una barra y un árbol decorativo | Corporate event with guests, high tables, a bar and a decorative tree |
-| Inicio › Portada › titleLead | Creando momentos | Moments made |
-| Inicio › Portada › titleWords › 1 | memorables | memorable |
-| Inicio › Portada › titleWords › 2 | elegantes | elegant |
-| Inicio › Portada › titleWords › 3 | inolvidables | unforgettable |
-| Inicio › Portada › titleWords › 4 | únicos | unique |
-| Inicio › Portada › subtítulo | Planificación de bodas y eventos sociales y corporativos en República Dominicana. | Wedding, social and corporate event planning in the Dominican Republic. |
+| Inicio › Portada › subtítulo | Planificación de bodas, eventos sociales y corporativos en República Dominicana. | Wedding, social and corporate event planning in the Dominican Republic. |
 | Inicio › Portada › quote | Cotizar mi evento | Request a quote |
 | Inicio › Portada › tagline | Events & Wedding Planners · República Dominicana | Events & Wedding Planners · Dominican Republic |
 | Inicio › Portada › pauseVideo | Pausar video | Pause video |
@@ -91,12 +86,12 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Servicios › Logística › punto › 4 | Logística previa y el día del evento. | Logistics before and on the event day. |
 | Inicio › Servicios › Logística › punto › 5 | Producción, ejecución y ensayo del programa. | Program production, execution and rehearsal. |
 | Inicio › Servicios › Logística › punto › 6 | Seguimiento directo de novios o anfitriones. | Direct support for the couple or hosts. |
-| Inicio › Servicios › Catering y coctelería › título | Catering y coctelería | Catering and mixology |
-| Inicio › Servicios › Catering y coctelería › texto alternativo de la foto | Montaje de mesa con candelabros, velas y orquídeas blancas | Table setting with candlesticks, candles and white orchids |
-| Inicio › Servicios › Catering y coctelería › punto › 1 | Servicios de postres. | Dessert services. |
-| Inicio › Servicios › Catering y coctelería › punto › 2 | Servicios de camarería y bar. | Waitstaff and bar services. |
-| Inicio › Servicios › Catering y coctelería › punto › 3 | Elaboración de brunch y desayunos. | Brunch and breakfast catering. |
-| Inicio › Servicios › Catering y coctelería › punto › 4 | Montajes de mesa. | Table settings. |
+| Inicio › Servicios › Servicio de bebidas › título | Servicio de bebidas | Beverage service |
+| Inicio › Servicios › Servicio de bebidas › texto alternativo de la foto | Montaje de mesa con candelabros, velas y orquídeas blancas | Table setting with candlesticks, candles and white orchids |
+| Inicio › Servicios › Servicio de bebidas › punto › 1 | Servicios de postres. | Dessert services. |
+| Inicio › Servicios › Servicio de bebidas › punto › 2 | Servicios de camarería y bar. | Waitstaff and bar services. |
+| Inicio › Servicios › Servicio de bebidas › punto › 3 | Elaboración de brunch y desayunos. | Brunch and breakfast preparation. |
+| Inicio › Servicios › Servicio de bebidas › punto › 4 | Montajes de mesa. | Table settings. |
 | Inicio › Galería › título | Momentos inolvidables | Unforgettable moments |
 | Inicio › Galería › filtersLabel | Filtrar la galería por tipo de evento | Filter the gallery by event type |
 | Inicio › Galería › filtro › todas | Todas | All |
@@ -137,7 +132,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | Inicio › Preguntas frecuentes › ¿Qué tipo de eventos organizan? › pregunta | ¿Qué tipo de eventos organizan? | What kind of events do you organize? |
 | Inicio › Preguntas frecuentes › ¿Qué tipo de eventos organizan? › respuesta | Bodas, eventos sociales como cumpleaños, bautizos, baby showers y propuestas de matrimonio, y eventos corporativos. | Weddings, social events such as birthdays, baptisms, baby showers and marriage proposals, and corporate events. |
 | Inicio › Preguntas frecuentes › ¿Qué incluye su servicio? › pregunta | ¿Qué incluye su servicio? | What does your service include? |
-| Inicio › Preguntas frecuentes › ¿Qué incluye su servicio? › respuesta | Diseño y decoración, logística, y catering y coctelería. | Design and decor, logistics, and catering and mixology. |
+| Inicio › Preguntas frecuentes › ¿Qué incluye su servicio? › respuesta | Diseño y decoración, logística y servicio de bebidas. | Design and decor, logistics and beverage service. |
 | Inicio › Preguntas frecuentes › ¿Cómo pido una cotización? › pregunta | ¿Cómo pido una cotización? | How do I request a quote? |
 | Inicio › Preguntas frecuentes › ¿Cómo pido una cotización? › respuesta | Completa el formulario de tres pasos o escríbenos por WhatsApp y te enviamos una propuesta a tu medida. | Fill in the three-step form or message us on WhatsApp and we will send you a tailor-made proposal. |
 | Inicio › Preguntas frecuentes › ¿Con cuánta anticipación debo contactarlos para mi evento? › pregunta | ¿Con cuánta anticipación debo contactarlos para mi evento? | How far in advance should I contact you for my event? |
@@ -265,9 +260,9 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | notFound › texto | Puede que el enlace esté mal escrito o que la página haya cambiado de dirección. | The link may be mistyped, or the page may have moved. |
 | notFound › home | Ir al inicio | Go to the home page |
 | notFound › quote | Cotizar evento | Get a quote |
-| home › saludo › lead | Bodas y eventos hay todos los días. Nosotros creamos momentos | Weddings and events happen every day. We create moments that are |
-| home › saludo › tail | — celebraciones que tus invitados recordarán por años. | — celebrations your guests will remember for years. |
-| home › about › kicker | No eres un cliente más, y nosotros no somos un equipo más. | You are not just another client, and we are not just another team. |
+| home › saludo › lead | Creamos experiencias | We create experiences that are |
+| home › saludo › words | únicas, memorables e inolvidables. | unique, memorable and unforgettable. |
+| home › saludo › tail | Celebraciones que tus invitados recordarán por siempre. | Celebrations your guests will remember forever. |
 | home › about › título | Somos GIC Events & Weddings | We are GIC Events & Weddings |
 | home › about › texto alternativo de la foto | Mesa de banquete con candelabros, velas y flores blancas | Banquet table with candelabras, candles and white flowers |
 | home › about › detailAlt | La novia camina bajo un arco de flores, vista desde arriba | The bride walks under a floral arch, seen from above |
@@ -277,7 +272,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | home › stories › galleryLink | Explora la galería | Explore the gallery |
 | home › stories › galleryAlt | Novios junto al pastel en una recepción nocturna decorada con flores | Bride and groom next to the cake at an evening reception decorated with flowers |
 | home › stories › quoteAlt | Novia caminando hacia un arco de flores en una ceremonia al aire libre | Bride walking towards a floral arch at an outdoor ceremony |
-| home › manifesto › kicker | Cuando planificamos tu evento, se ve más o menos así: | When we plan your event, it goes a little something like this: |
+| home › manifesto › kicker | Cuando planificamos tu evento, se ve así: | When we plan your event, it looks like this: |
 | home › instagram › título | En Instagram | On Instagram |
 | home › instagram › texto | Síguenos para ver más bodas, eventos y lo que pasa detrás de escena. | Follow along for more weddings, events and what happens behind the scenes. |
 | home › instagram › texto alternativo de la foto › 1 | Mesa de banquete con velas y flores blancas | Banquet table with candles and white flowers |

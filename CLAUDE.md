@@ -9,10 +9,10 @@ The full brief lives in the prompt the owner gave (sections 0–12). Key rules a
 
 **Current stage: round 4, back to what the client asked for** (26 Dec 2026, see "Round 4" in Phases). It overrides everything below that
 disagrees: only Outfit and Inter, nothing moves while scrolling, no ovals, no old laurel logo in any photo. Round 3 (22 Dec 2026) still
-holds: only the five colors of the brand board, no script lettering, no counters. It builds on the home redesign after the reference video (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
+holds: only the five colors of the brand board, no script lettering, no counters. The owner's corrections of 29 Dec 2026 (end of Phases) come on top of both. It builds on the home redesign after the reference video (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
 `rediseno-marca`: the owner asked to recreate that page's layout, motion and look with GIC's palette, photos, video and texts
-(fonts and layout free). The client's round 2 comments still hold: **nothing moves on the page** except the hero clip, the changing
-word and the hover colors; no intro, no laurel logo. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
+(fonts and layout free). The client's round 2 comments still hold: **nothing moves on the page** except the videos
+and the hover colors; no intro, no laurel logo. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
 The previous "calco" version (replica of the current site, two themes) lives in the branch `version-calco`.
 The approved proposal is `docs/rediseno/referencia/*-equipo.dc.html` + `docs/rediseno/capturas/equipo-*.png`:
 treat its inline styles, sizes, texts, section order, keyframes and flower SVG as the exact spec
@@ -40,7 +40,7 @@ treat its inline styles, sizes, texts, section order, keyframes and flower SVG a
 | Part | Tech |
 | --- | --- |
 | Site | Astro + TypeScript, own CSS with custom properties (no Bootstrap, no jQuery) |
-| Animations | No library (GSAP stays uninstalled). Home only: hero clip and the changing word. Nothing reacts to scrolling. Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades (lightbox, mobile menu). All off with reduced motion |
+| Animations | No library (GSAP stays uninstalled). The only things that move are the videos (hero clip, work video). Nothing reacts to scrolling. Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades (lightbox, mobile menu). All off with reduced motion |
 | i18n | Astro i18n: Spanish at `/` (default), English at `/en/` |
 | Backend | Two Cloudflare Workers in `backend/`: `gic-web` (page, requests, gallery, files) and `gic-panel` (React + Vite panel, behind Access). Hono, zod |
 | Database | Cloudflare D1 (SQLite) `gic-events`, migrations in `backend/migrations` |
@@ -58,20 +58,23 @@ Only one design exists (no themes). All values are CSS variables in `src/styles/
 | Variable | Hex | Brand board | Use |
 | --- | --- | --- | --- |
 | `--chocolate` | `#54483B` | Pantone 404 C (her brown, one of her two favorites) | all small text, solid buttons, header, dark bands (intro, manifesto), mobile menu, lightbox, photo veils |
-| `--taupe` | `#837568` | Pantone 402 C (her other favorite) | band under the home team photo, title band of inner pages, accent words (`.t-accent`), borders, icons, lines on lino. Text only from 24 px up (4.0:1 with marfil, 3.4:1 on lino) |
+| `--taupe` | `#837568` | Pantone 402 C (her other favorite) | band under the home team photo, title band of inner pages, borders, icons, lines on arena and lino. Never text on arena (2.3:1); elsewhere text only from 24 px up (4.0:1 with marfil, 3.4:1 on lino) |
 | `--lino` | `#E2DFD8` | Warm Gray 1 C | light bands: services and quote (`.band-lino`), light hovers, photo placeholders |
-| `--arena` | `#C4B7A7` | Warm Gray 3 C, **the one she wants least** | only 1 px lines on marfil (`--rule`) and the catalog's search highlight. Never a band |
-| `--marfil` | `#F2F2F2` | first swatch | page background, cards, text on chocolate, taupe and photos |
+| `--arena` | `#C4B7A7` | Warm Gray 3 C | page background of the site, under the logo pattern (`.page-arena`; the client asked for it on 29 Dec). In the catalog: 1 px lines (`--rule`) and the search highlight |
+| `--marfil` | `#F2F2F2` | first swatch | quote form panel, catalog background, solid buttons on hover, text on chocolate, taupe and photos. No longer the page background |
 
-- Small text on light backgrounds is always chocolate (7.9:1 on marfil, 6.7:1 on lino). `.band-lino` sets `--rule: var(--taupe)`; on marfil
-  `--rule` is arena. Lines use `var(--rule)` so they follow the band they sit on.
+- Small text on light backgrounds is always chocolate (7.9:1 on marfil, 6.7:1 on lino, 4.5:1 on arena). `.page-arena` and `.band-lino` set `--rule: var(--taupe)`;
+  in the catalog (marfil) `--rule` is arena. Lines use `var(--rule)` so they follow the band they sit on.
+- **Page background** (client, 29 Dec): `.page-arena` (base.css), set on `<body>` by `BaseLayout` for every page except the catalog: the brand board's
+  "Patrón Digital-07", the logo capsules in lino 70 % on arena. It is a plain background image (`src/assets/patterns/gic-capsulas-lino.svg`, written by
+  `npm run pattern`), never the `.pattern-monogram` mask: a page-high mask is too heavy for phones. Sections without a color of their own let it through.
 - Veils and shadows are chocolate with alpha (`rgb(84 72 59 / …)`), never black or another brown.
 - Logo as in the brand board: `--logo-light` = marfil on photos and chocolate, `--logo-dark` = chocolate on light backgrounds.
 - The old laurel logo is gone everywhere (logo variant, background pattern, provisional PNGs). The wordmark and the monogram (interlaced letters) in `src/assets/logo/`
   are the exact outlines of the client's official PDF (Drive: `LOGOTIPO/PDF/Logo Digital.pdf`): never trace or redraw them. Favicon and apple-touch-icon = marfil monogram on chocolate; `og-image.jpg` = photo, chocolate veil and light wordmark, no text.
 
 **Type** (round 4: the two typefaces of the brand board. Fontsource static files, latin, `src/lib/fonts.ts`):
-**Outfit** 300 for titles, statements, the changing word and accent words (`--font-display`, `--font-heading`, `--font-accent`);
+**Outfit** 300 for titles, statements, the words of the intro and accent words (`--font-display`, `--font-heading`, `--font-accent`);
 **Inter** 400/500 for text, labels, menu, buttons and forms (`--font-body`). **No italics anywhere** (the client finds slanted letters too cursive).
 No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the browser would fake it), nor any italic. **No script fonts.**
 - `.t-hero` / `.t-section` / `.t-card`: Outfit 300 uppercase, `--ls-title` .04em, balanced lines. `.t-statement`: Outfit 300.
@@ -91,8 +94,8 @@ No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the
 - Gallery (`Gallery.astro`): fixed mosaic (round 2). Desktop 4 columns, 240 px rows, `grid-auto-flow: dense`; `formato: tall` spans
   2 rows, `wide` 2 columns. Phones: 2 columns, 200 px rows. Filters (taupe chips, wrap onto a second line, never cut) hide cells.
   A click opens the lightbox (short fade). No autoplay, no counter, no captions under the photos (the lightbox shows the title).
-- Home sections live in `src/components/home/` (order in `HomePage.astro`): Intro (chocolate, H1 = hero.subtitle, sentence with the
-  changing word), About (`#nosotros`: framed collage climbing into the band above, kicker, title, text, arrow button), Team
+- Home sections live in `src/components/home/` (order in `HomePage.astro`): Intro (chocolate, H1 = hero.subtitle, fixed sentence:
+  small line, three large words, small line), About (`#nosotros`: framed collage climbing into the band above, title, text, arrow button), Team
   (`#equipo`: label, statement, link, `equipo-gic.jpg` — the photo without uniforms, 1080 px, never larger — whose lower half rests on a taupe band without text), WorkVideo, Offer
   (`#lo-que-hacemos`: three still cards, photo on top and text below, columns from 860 px and stacked at 500 px max under it; "Cotizar este evento" sends
   `{kind: 'event', label, eventType}`, social events only add the note `whatWeDo.eventNote`), Services (`#servicios`, lino list
@@ -113,8 +116,8 @@ No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the
 - Nav "Equipo" (header, mobile menu, footer) opens the Our Team page (marked `aria-current` there); the other nav items are
   home sections. The website links to the catalog only with its real products (see "Catálogo"). Our Team opens with the whole-team photo (`equipo-gic.jpg`, same as the home team band) rising into the
   title band; each member has a 160 px square portrait (`retrato-*.png`, cropped above the laurel embroidered on the uniforms; provisional).
-- Footer (reference video): marfil with the monogram pattern (taupe 7 %), big dark logo, tagline and contact in spaced capitals,
-  numbered menu between two lines (with FAQ, and the catalog when it is not a demo), "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons, copyright, privacy notice, and a
+- Footer (reference video): no background of its own (the page's arena pattern shows), big dark logo, tagline and contact in spaced capitals,
+  numbered menu between two lines (with FAQ, and the catalog when it is not a demo), "Contáctanos" in Outfit, Instagram / WhatsApp / e-mail icons (lino square on hover/focus), copyright, privacy notice, and a
   full-width chocolate "Volver arriba" bar. Floating WhatsApp (56 px chocolate circle, line icon, the only shadow; taupe on hover) and a square back-to-top
   above it (taupe border, appears after 300 px without animation).
 
@@ -166,11 +169,9 @@ Do not copy it into this project. Original and compressed videos live in `origin
   playsinline preload="metadata" poster>` whose `<source>` only has `data-src`: the script gives it the URL after `load` +
   `requestIdleCallback`, so the clip never competes with the first paint (with reduced motion it is never attached until the
   visitor presses play; without JS the poster stays). The poster is preloaded (`HomePage.astro`); the LCP is the clip (≈3 s simulated mobile). "Pausar video" sits bottom right, left of the WhatsApp circle,
-  and fires `hero:motion`, which also stops the changing word. The ffmpeg bundled with Remotion is minimal (no fps, tile or
+  and only stops the clip. The ffmpeg bundled with Remotion is minimal (no fps, tile or
   setpts filters): cut segments with `-ss/-t` and join them with the concat demuxer (`-f concat -c copy`).
-- `home/Intro.astro`: the changing word (hero.titleWords) cross-fades every 2.6 s, only while on screen (IntersectionObserver) and
-  while the hero clip plays (`hero:motion`); hidden words are also `visibility: hidden` so contrast checkers skip them. The full
-  sentence is a visually hidden text, the visible parts are aria-hidden.
+- `home/Intro.astro`: the sentence is fixed (`home.intro.lead` / `words` / `tail`), no script.
 - `home/Offer.astro`: `servicio-logistica.png` is 500 px wide, so the cards never pass 500 px (3:2 photos).
 - Photos with the old laurel logo on the uniforms (`nosotros-equipo.jpg`, `equipo-gabriela.png`, `equipo-lissann.png`) were moved to
   `originales/fotos-sin-uso/`: do not bring them back.
@@ -231,7 +232,7 @@ E. Our Team, 404, legal pages, English review; QA (Playwright 1440/390 vs `docs/
 ### Round 2 (client comments, branch `rediseno-marca`)
 
 The client's comments override the earlier phases: no movement, no intro, no laurel logo, arena + taupe instead of champán.
-The only motion accepted: the hero background video, one changing word in the headline and a work video further down.
+The only motion accepted: the hero background video, one changing word in the headline (fixed since 29 Dec) and a work video further down.
 
 A. Remove the intro, every animation (GSAP uninstalled), the carousel (fixed mosaic), the laurel logo and pattern; arena + taupe palette.
 B. Full-screen hero with a background clip (`public/video/`, poster, pause button, poster only with reduced motion), header without
@@ -264,6 +265,11 @@ No new design: fixes what had drifted from the client's requests and from quote 
 catalog and the QR; no ovals; no laurel in any photo; no parallax, sticky photo or smooth scrolling; one photo per event type; new About, team and
 Google texts; FAQ; privacy notice; conditional catalog link; robots.txt and `_redirects`. Screenshots before/after: `docs/rediseno/ronda4/`.
 Lighthouse (simulated mobile, local): home 95–98, other pages 99–100, accessibility / best practices / SEO 100 (catalog SEO 66 while `noindex`).
+
+### Owner's corrections (29 Dec 2026, branch `rediseno-marca`)
+
+Seven comments on the live preview: new H1, a fixed intro sentence instead of the changing word, no "No eres un cliente más…" kicker, "se ve así",
+"Servicio de bebidas" instead of catering and cocktails (the service keeps `id: "catering"`), and the brand's light logo pattern wherever the page was white.
 
 ## Backend (phase 5, quote 002-2026)
 

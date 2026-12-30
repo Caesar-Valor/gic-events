@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "GIC Events & Weddings",
     "defaultTitle": "Weddings & events in the Dominican Republic | GIC Events",
-    "defaultDescription": "We plan weddings, social and corporate events in the Dominican Republic: design and decor, logistics, catering and cocktails. Request your quote."
+    "defaultDescription": "We plan weddings, social and corporate events in the Dominican Republic: design and decor, logistics and beverage service. Request your quote."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -83,13 +83,6 @@
     ]
   },
   "hero": {
-    "titleLead": "Moments made",
-    "titleWords": [
-      "memorable",
-      "elegant",
-      "unforgettable",
-      "unique"
-    ],
     "subtitle": "Wedding, social and corporate event planning in the Dominican Republic.",
     "quote": "Request a quote",
     "tagline": "Events & Wedding Planners · Dominican Republic",
@@ -128,12 +121,12 @@
       },
       {
         "id": "catering",
-        "title": "Catering and mixology",
+        "title": "Beverage service",
         "alt": "Table setting with candlesticks, candles and white orchids",
         "points": [
           "Dessert services.",
           "Waitstaff and bar services.",
-          "Brunch and breakfast catering.",
+          "Brunch and breakfast preparation.",
           "Table settings."
         ]
       }
@@ -205,7 +198,7 @@
       },
       {
         "q": "What does your service include?",
-        "a": "Design and decor, logistics, and catering and mixology.",
+        "a": "Design and decor, logistics and beverage service.",
         "draft": false
       },
       {
@@ -424,11 +417,11 @@
   },
   "home": {
     "intro": {
-      "lead": "Weddings and events happen every day. We create moments that are",
-      "tail": "— celebrations your guests will remember for years."
+      "lead": "We create experiences that are",
+      "words": "unique, memorable and unforgettable.",
+      "tail": "Celebrations your guests will remember forever."
     },
     "about": {
-      "kicker": "You are not just another client, and we are not just another team.",
       "title": "We are GIC Events & Weddings",
       "photoAlt": "Banquet table with candelabras, candles and white flowers",
       "detailAlt": "The bride walks under a floral arch, seen from above"
@@ -446,7 +439,7 @@
       "quoteAlt": "Bride walking towards a floral arch at an outdoor ceremony"
     },
     "manifesto": {
-      "kicker": "When we plan your event, it goes a little something like this:"
+      "kicker": "When we plan your event, it looks like this:"
     },
     "instagram": {
       "title": "On Instagram",

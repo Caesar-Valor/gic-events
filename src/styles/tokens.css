@@ -11,20 +11,20 @@
 	--chocolate: #54483b; /* Pantone 404 C: text, solid buttons, dark bands */
 	--taupe: #837568; /* Pantone 402 C: accent words, borders, icons, lines on lino */
 	--lino: #e2dfd8; /* Warm Gray 1 C: light bands */
-	--arena: #c4b7a7; /* Warm Gray 3 C: the client's least favorite, only 1 px lines on marfil and the search highlight */
-	--marfil: #f2f2f2; /* page background, cards, text on photos and chocolate */
+	--arena: #c4b7a7; /* Warm Gray 3 C: page background under the logo pattern (client, 29 Dec); in the catalog, 1 px lines and the search highlight */
+	--marfil: #f2f2f2; /* form panel, catalog background, text on photos and chocolate */
 	--marfil-70: rgb(242 242 242 / 0.7); /* outline buttons over photos and chocolate */
 
 	/* Logo, as in the brand board: light on photos and chocolate, dark on light backgrounds. */
 	--logo-light: var(--marfil);
 	--logo-dark: var(--chocolate);
 
-	/* 1 px lines: arena on marfil; inside .band-lino it becomes taupe (base.css). */
+	/* 1 px lines: arena on the marfil catalog; taupe on site pages (.page-arena) and inside .band-lino (base.css). */
 	--rule: var(--arena);
 
 	/* ---------- Type ---------- */
 	/* Round 4: the brand board's own typefaces. Outfit only has weight 300 here, Inter 400 and 500. */
-	--font-display: 'Outfit', system-ui, sans-serif; /* 300: titles (uppercase), statements, the changing word */
+	--font-display: 'Outfit', system-ui, sans-serif; /* 300: titles (uppercase), statements, the intro words */
 	--font-heading: 'Outfit', system-ui, sans-serif; /* 300: small headings (form steps) */
 	--font-body: 'Inter', system-ui, sans-serif; /* 400/500: text, labels, menu, buttons, forms */
 	--font-accent: 'Outfit', system-ui, sans-serif; /* 300: the word above each card, couple names, "Contáctanos" */
@@ -53,7 +53,6 @@
 	--btn-h-sm: 44px;
 
 	--dur-ui: 150ms; /* colors on hover/focus */
-	--dur-fade: 900ms; /* changing word */
 	--ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
 	--z-header: 50;

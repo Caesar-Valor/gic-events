@@ -1,7 +1,7 @@
 /**
  * Self-hosted brand fonts (Fontsource static files, latin subset, only the weights the design uses). Round 4: the two
  * typefaces of the GIC brand board, nothing else.
- * - Outfit 300: titles, statements, the changing word and accent words;
+ * - Outfit 300: titles, statements, the intro words and accent words;
  * - Inter 400/500: text, labels, menu, buttons and forms. No italics anywhere.
  */
 import outfit300 from '@fontsource/outfit/files/outfit-latin-300-normal.woff2?url';
