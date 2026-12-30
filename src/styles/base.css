@@ -124,6 +124,7 @@ textarea {
 /* Site pages (client, 29 Dec): the brand's own «Patrón Digital-07», lino (70 %) on arena, wherever the page used to be white. */
 .page-arena {
 	--rule: var(--taupe);
+	color: var(--tinta);
 	background: var(--arena) url("../assets/patterns/gic-capsulas-lino.svg") 50% 0 / 126.6px 91.1px;
 }
 @media (max-width: 575px) {
@@ -136,6 +137,7 @@ textarea {
 .band-lino {
 	--rule: var(--taupe);
 	background: var(--lino);
+	color: var(--chocolate);
 }
 /*
  * Monogram pattern (round 2): the GC capsule from the client's print pattern (npm run pattern), fixed, never animated.

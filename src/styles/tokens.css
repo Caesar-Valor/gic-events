@@ -9,6 +9,7 @@
 :root {
 	/* ---------- Palette ---------- */
 	--chocolate: #54483b; /* Pantone 404 C: text, solid buttons, dark bands */
+	--tinta: #322b23; /* the same brown, darker: only text on arena */
 	--taupe: #837568; /* Pantone 402 C: accent words, borders, icons, lines on lino */
 	--lino: #e2dfd8; /* Warm Gray 1 C: light bands */
 	--arena: #c4b7a7; /* Warm Gray 3 C: page background under the logo pattern (client, 29 Dec); in the catalog, 1 px lines and the search highlight */

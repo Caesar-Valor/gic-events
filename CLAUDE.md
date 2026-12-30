@@ -58,6 +58,7 @@ Only one design exists (no themes). All values are CSS variables in `src/styles/
 | Variable | Hex | Brand board | Use |
 | --- | --- | --- | --- |
 | `--chocolate` | `#54483B` | Pantone 404 C (her brown, one of her two favorites) | all small text, solid buttons, header, dark bands (intro, manifesto), mobile menu, lightbox, photo veils |
+| `--tinta` | `#322B23` | not in the board: the same brown, darker (owner's request) | only text on arena (7.1:1; chocolate there is 4.5:1). Set by `.page-arena`; `.band-lino` goes back to chocolate |
 | `--taupe` | `#837568` | Pantone 402 C (her other favorite) | band under the home team photo, title band of inner pages, borders, icons, lines on arena and lino. Never text on arena (2.3:1); elsewhere text only from 24 px up (4.0:1 with marfil, 3.4:1 on lino) |
 | `--lino` | `#E2DFD8` | Warm Gray 1 C | light bands: services and quote (`.band-lino`), light hovers, photo placeholders |
 | `--arena` | `#C4B7A7` | Warm Gray 3 C | page background of the site, under the logo pattern (`.page-arena`; the client asked for it on 29 Dec). In the catalog: 1 px lines (`--rule`) and the search highlight |
