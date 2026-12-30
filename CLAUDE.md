@@ -11,8 +11,8 @@ The full brief lives in the prompt the owner gave (sections 0–12). Key rules a
 disagrees: only Outfit and Inter, nothing moves while scrolling, no ovals, no old laurel logo in any photo. Round 3 (22 Dec 2026) still
 holds: only the five colors of the brand board, no script lettering, no counters. The owner's corrections of 29 Dec 2026 (end of Phases) come on top of both. It builds on the home redesign after the reference video (`copiaesto.mp4`, frames in `docs/rediseno/referencia-video/`) on branch
 `rediseno-marca`: the owner asked to recreate that page's layout, motion and look with GIC's palette, photos, video and texts
-(fonts and layout free). The client's round 2 comments still hold: **nothing moves on the page** except the videos
-and the hover colors; no intro, no laurel logo. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
+(fonts and layout free). The client's round 2 comments still hold: **nothing moves on the page** except the videos,
+the changing word of the intro and the hover colors; no intro, no laurel logo. Before that: brand redesign phases A–E (brief in `docs/rediseno/PROMPT-rediseno-marca.md`).
 The previous "calco" version (replica of the current site, two themes) lives in the branch `version-calco`.
 The approved proposal is `docs/rediseno/referencia/*-equipo.dc.html` + `docs/rediseno/capturas/equipo-*.png`:
 treat its inline styles, sizes, texts, section order, keyframes and flower SVG as the exact spec
@@ -40,7 +40,7 @@ treat its inline styles, sizes, texts, section order, keyframes and flower SVG a
 | Part | Tech |
 | --- | --- |
 | Site | Astro + TypeScript, own CSS with custom properties (no Bootstrap, no jQuery) |
-| Animations | No library (GSAP stays uninstalled). The only things that move are the videos (hero clip, work video). Nothing reacts to scrolling. Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades (lightbox, mobile menu). All off with reduced motion |
+| Animations | No library (GSAP stays uninstalled). The only things that move are the videos (hero clip, work video) and the changing word of the intro. Nothing reacts to scrolling. Elsewhere 150 ms color transitions (`--dur-ui`) and short opacity fades (lightbox, mobile menu). All off with reduced motion |
 | i18n | Astro i18n: Spanish at `/` (default), English at `/en/` |
 | Backend | Two Cloudflare Workers in `backend/`: `gic-web` (page, requests, gallery, files) and `gic-panel` (React + Vite panel, behind Access). Hono, zod |
 | Database | Cloudflare D1 (SQLite) `gic-events`, migrations in `backend/migrations` |
@@ -94,8 +94,8 @@ No other family or weight is loaded: never ask for Outfit 400+ or Inter 300 (the
 - Gallery (`Gallery.astro`): fixed mosaic (round 2). Desktop 4 columns, 240 px rows, `grid-auto-flow: dense`; `formato: tall` spans
   2 rows, `wide` 2 columns. Phones: 2 columns, 200 px rows. Filters (taupe chips, wrap onto a second line, never cut) hide cells.
   A click opens the lightbox (short fade). No autoplay, no counter, no captions under the photos (the lightbox shows the title).
-- Home sections live in `src/components/home/` (order in `HomePage.astro`): Intro (chocolate, H1 = hero.subtitle, fixed sentence:
-  small line, three large words, small line), About (`#nosotros`: framed collage climbing into the band above, title, text, arrow button), Team
+- Home sections live in `src/components/home/` (order in `HomePage.astro`): Intro (chocolate, H1 = hero.subtitle, sentence with the
+  changing word), About (`#nosotros`: framed collage climbing into the band above, title, text, arrow button), Team
   (`#equipo`: label, statement, link, `equipo-gic.jpg` — the photo without uniforms, 1080 px, never larger — whose lower half rests on a taupe band without text), WorkVideo, Offer
   (`#lo-que-hacemos`: three still cards, photo on top and text below, columns from 860 px and stacked at 500 px max under it; "Cotizar este evento" sends
   `{kind: 'event', label, eventType}`, social events only add the note `whatWeDo.eventNote`), Services (`#servicios`, lino list
@@ -169,9 +169,10 @@ Do not copy it into this project. Original and compressed videos live in `origin
   playsinline preload="metadata" poster>` whose `<source>` only has `data-src`: the script gives it the URL after `load` +
   `requestIdleCallback`, so the clip never competes with the first paint (with reduced motion it is never attached until the
   visitor presses play; without JS the poster stays). The poster is preloaded (`HomePage.astro`); the LCP is the clip (≈3 s simulated mobile). "Pausar video" sits bottom right, left of the WhatsApp circle,
-  and only stops the clip. The ffmpeg bundled with Remotion is minimal (no fps, tile or
+  and fires `hero:motion`, which also stops the changing word. The ffmpeg bundled with Remotion is minimal (no fps, tile or
   setpts filters): cut segments with `-ss/-t` and join them with the concat demuxer (`-f concat -c copy`).
-- `home/Intro.astro`: the sentence is fixed (`home.intro.lead` / `words` / `tail`), no script.
+- `home/Intro.astro`: the large word (`home.intro.changing`) cross-fades every 2.6 s, only while on screen and while the hero clip plays (`hero:motion`).
+  Screen readers, reduced motion and no JS get the full sentence (`home.intro.words`): keep both keys in step.
 - `home/Offer.astro`: `servicio-logistica.png` is 500 px wide, so the cards never pass 500 px (3:2 photos).
 - Photos with the old laurel logo on the uniforms (`nosotros-equipo.jpg`, `equipo-gabriela.png`, `equipo-lissann.png`) were moved to
   `originales/fotos-sin-uso/`: do not bring them back.
@@ -232,7 +233,7 @@ E. Our Team, 404, legal pages, English review; QA (Playwright 1440/390 vs `docs/
 ### Round 2 (client comments, branch `rediseno-marca`)
 
 The client's comments override the earlier phases: no movement, no intro, no laurel logo, arena + taupe instead of champán.
-The only motion accepted: the hero background video, one changing word in the headline (fixed since 29 Dec) and a work video further down.
+The only motion accepted: the hero background video, one changing word in the headline and a work video further down.
 
 A. Remove the intro, every animation (GSAP uninstalled), the carousel (fixed mosaic), the laurel logo and pattern; arena + taupe palette.
 B. Full-screen hero with a background clip (`public/video/`, poster, pause button, poster only with reduced motion), header without
@@ -268,7 +269,7 @@ Lighthouse (simulated mobile, local): home 95–98, other pages 99–100, access
 
 ### Owner's corrections (29 Dec 2026, branch `rediseno-marca`)
 
-Seven comments on the live preview: new H1, a fixed intro sentence instead of the changing word, no "No eres un cliente más…" kicker, "se ve así",
+Seven comments on the live preview: new H1, a new intro sentence (its three words change one at a time: the owner asked for the animation back), no "No eres un cliente más…" kicker, "se ve así",
 "Servicio de bebidas" instead of catering and cocktails (the service keeps `id: "catering"`), and the brand's light logo pattern wherever the page was white.
 
 ## Backend (phase 5, quote 002-2026)

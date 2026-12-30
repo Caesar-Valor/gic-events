@@ -419,6 +419,11 @@
     "intro": {
       "lead": "Creamos experiencias",
       "words": "únicas, memorables e inolvidables.",
+      "changing": [
+        "únicas",
+        "memorables",
+        "inolvidables"
+      ],
       "tail": "Celebraciones que tus invitados recordarán por siempre."
     },
     "about": {

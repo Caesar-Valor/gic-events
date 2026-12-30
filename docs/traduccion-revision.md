@@ -3,7 +3,7 @@
 Todos los textos de la web, en español y en inglés, para que GIC Events apruebe el inglés.
 Para pedir un cambio, marca la fila y escribe la versión correcta en la columna **English**.
 
-- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 396 textos.
+- Generado con `npm run traduccion` a partir de los diccionarios (`src/i18n/es.json` y `en.json`): 399 textos.
 - Los textos que el sitio actual ya tiene en inglés (por ejemplo «FIND YOUR SPOT») se mantienen igual en ambas versiones.
 - En la versión en inglés el formulario usa dólares (USD) por defecto; en la española, pesos (DOP).
 - En las preguntas frecuentes, las que dicen «Respuesta pendiente de confirmar» son un borrador y no se publican hasta tener la respuesta.
@@ -262,6 +262,9 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | notFound › quote | Cotizar evento | Get a quote |
 | home › saludo › lead | Creamos experiencias | We create experiences that are |
 | home › saludo › words | únicas, memorables e inolvidables. | unique, memorable and unforgettable. |
+| home › saludo › changing › 1 | únicas | unique |
+| home › saludo › changing › 2 | memorables | memorable |
+| home › saludo › changing › 3 | inolvidables | unforgettable |
 | home › saludo › tail | Celebraciones que tus invitados recordarán por siempre. | Celebrations your guests will remember forever. |
 | home › about › título | Somos GIC Events & Weddings | We are GIC Events & Weddings |
 | home › about › texto alternativo de la foto | Mesa de banquete con candelabros, velas y flores blancas | Banquet table with candelabras, candles and white flowers |
