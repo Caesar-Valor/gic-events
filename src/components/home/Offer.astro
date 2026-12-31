@@ -96,6 +96,7 @@ const PHOTOS: Record<string, ImageMetadata> = {bodas: ceremonia, sociales: loung
 	.offer__accent {
 		margin-top: 12px;
 		margin-bottom: -8px;
+		min-height: 1lh;
 	}
 	.offer__text {
 		max-width: 30em;
@@ -107,6 +108,9 @@ const PHOTOS: Record<string, ImageMetadata> = {bodas: ceremonia, sociales: loung
 	}
 	/* One under another; 500 px is the real width of the corporate photo. */
 	@media (max-width: 859px) {
+		.offer__accent:empty {
+			display: none;
+		}
 		.offer__cards {
 			grid-template-columns: minmax(0, 500px);
 			justify-content: center;

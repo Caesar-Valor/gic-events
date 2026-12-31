@@ -55,7 +55,7 @@ Para pedir un cambio, marca la fila y escribe la versión correcta en la columna
 | whatWeDo › Bodas › título | Bodas | Weddings |
 | whatWeDo › Bodas › texto | Diseñamos y coordinamos tu boda de principio a fin: la ceremonia, la recepción y cada detalle del día. | We design and coordinate your wedding from start to finish: the ceremony, the reception and every detail of the day. |
 | whatWeDo › Bodas › texto alternativo de la foto | Novios ante el altar en una ceremonia al aire libre, bajo un marco de follaje y flores blancas | Bride and groom at the altar of an outdoor ceremony, under a frame of greenery and white flowers |
-| whatWeDo › Eventos sociales › accent | Con cariño | With care |
+| whatWeDo › Eventos sociales › accent |  |  |
 | whatWeDo › Eventos sociales › título | Eventos sociales | Social events |
 | whatWeDo › Eventos sociales › texto | Cumpleaños, bautizos, baby showers y propuestas de matrimonio, con el mismo cuidado que una boda. | Birthdays, baptisms, baby showers and marriage proposals, with the same care as a wedding. |
 | whatWeDo › Eventos sociales › texto alternativo de la foto | Mesa blanca con arreglos de flores y banquetas verdes en un jardín | White table with flower arrangements and green ottomans in a garden |
